@@ -1,0 +1,48 @@
+# Smart Search next to an existing slskd.
+# 1. cp .env.example .env   and fill in SLSKD_USER / SLSKD_PASS / SECRET
+# 2. docker compose up -d --build
+# 3. open http://<your-server>:5031 and sign in with your slskd login
+#
+# If slskd runs in another compose project, put both on the same Docker network
+# (see the "networks" note at the bottom) or point SLSKD_URL at http://<host-ip>:5030.
+
+services:
+  smartsearch:
+    build: .
+    container_name: smartsearch
+    restart: unless-stopped
+    env_file: .env
+    ports:
+      - "5031:5031"
+    volumes:
+      - ./data:/data                  # search history, download intents, auto-retry state
+      # Optional, read-only: your media library, for the "already in your library" badges.
+      # Folders looked at: Movies, Videos, TV, Music, music, Audiobooks, audiobooks, Books, books
+      # - /path/to/media:/media:ro
+      # Optional: an organizer log to show on the Downloads page (ORGANIZER=1)
+      # - /path/to/organizer.log:/organizer/organizer.log:ro
+    mem_limit: 384m
+
+  # Uncomment if you don't run slskd yet (see https://github.com/slskd/slskd for its own settings).
+  # slskd:
+  #   image: slskd/slskd
+  #   container_name: slskd
+  #   restart: unless-stopped
+  #   ports:
+  #     - "5030:5030"
+  #     - "50300:50300"
+  #   environment:
+  #     - SLSKD_REMOTE_CONFIGURATION=true
+  #     - SLSKD_SLSK_USERNAME=your-soulseek-username
+  #     - SLSKD_SLSK_PASSWORD=your-soulseek-password
+  #     - SLSKD_USERNAME=slskd
+  #     - SLSKD_PASSWORD=change-me
+  #   volumes:
+  #     - ./slskd:/app
+  #     - /path/to/downloads:/downloads
+
+# Joining an slskd that lives in another compose project:
+# networks:
+#   default:
+#     name: slskd_default
+#     external: true

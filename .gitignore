@@ -1,0 +1,6 @@
+.env
+data/
+slskd/
+__pycache__/
+*.pyc
+*.bak*
