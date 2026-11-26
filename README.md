@@ -38,7 +38,7 @@ Pure Python standard library, no dependencies. One container.
 ## Quick start (Docker)
 
 ```bash
-git clone https://github.com/<you>/smartsearch.git
+git clone https://github.com/paulsergiupopescu-afk/smartsearch.git
 cd smartsearch
 cp .env.example .env
 # edit .env: SLSKD_URL, SLSKD_USER, SLSKD_PASS and a SECRET (openssl rand -hex 32)
