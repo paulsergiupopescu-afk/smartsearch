@@ -1,6 +1,10 @@
 FROM python:3.13-slim
 
 # Standard library only: nothing to pip install.
+# Optional: build with  --build-arg WITH_YTDLP=1  to add yt-dlp for the YouTube source (also set YOUTUBE=1).
+ARG WITH_YTDLP=0
+RUN if [ "$WITH_YTDLP" = "1" ]; then pip install --no-cache-dir yt-dlp; fi
+
 WORKDIR /app
 COPY app/ /app/
 

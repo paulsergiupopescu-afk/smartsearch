@@ -993,7 +993,7 @@ _TAPE = {"mt": 0, "data": {}}
 
 def tape_catalog_hits(it):
     """Cassette folders from the local index (tape-harvest.py) that match the artist (and title words) as pseudo search responses."""
-    path = os.path.join("/data", "tape-catalog.json")
+    path = os.path.join(os.environ.get("DATA_DIR", "/data"), "tape-catalog.json")
     try:
         mt = os.path.getmtime(path)
         if mt != _TAPE["mt"]:
@@ -1983,6 +1983,9 @@ def download(user, directory, files):
 
 
 # ---------------------------------------------------------------- web
+LOGIN_FAILS = {}      # ip -> [failure times]
+
+
 def make_cookie():
     exp = str(int(time.time()) + 30 * 86400)
     return exp + "." + hmac.new(SECRET, exp.encode(), hashlib.sha256).hexdigest()
@@ -2020,7 +2023,7 @@ class H(BaseHTTPRequestHandler):
 
     def body(self):
         n = int(self.headers.get("Content-Length") or 0)
-        if n > 1_000_000:
+        if n > (20_000_000 if self.path.startswith("/api/x/ctl/upload") else 1_000_000):     # a cover picture may be large
             raise ValueError("body too large")
         return json.loads(self.rfile.read(n) or b"{}") if n else {}
 
@@ -2045,6 +2048,31 @@ location.replace("/#/album" + (Object.keys(q).length ? "?" + new URLSearchParams
         if p.path in ("/", "/index.html", "/v2", "/v2/"):
             with open(os.path.join(HERE, "index.html"), "rb") as f:
                 return self.send(200, f.read(), "text/html")
+        if p.path == "/deck/cover":       # Deck: an album's own cover.jpg from the library (read-only mount), exact and fast
+            if not self.authed():
+                return self.send(401, {"error": "login"})
+            n = os.path.basename(urllib.parse.parse_qs(p.query).get("n", [""])[0])
+            for f in ("cover.jpg", "cover.png", "folder.jpg", "front.jpg"):
+                fp = os.path.join(os.environ.get("LIBRARY_DIR", "/media"), "music", n, f)
+                if n and os.path.isfile(fp):
+                    with open(fp, "rb") as fh:
+                        return self.send(200, fh.read(), "image/png" if fp.endswith(".png") else "image/jpeg", {"Cache-Control": "private, max-age=600"})
+            return self.send(404, {"error": "no cover"})
+        if p.path in ("/hub", "/hub/") or p.path.startswith("/hub/"):   # Media Hub (renamed Deck, 2026-11-30): /hub/ = same app as /deck/
+            p = p._replace(path="/deck" + p.path[4:])
+        if p.path == "/deck" or p.path.startswith("/deck/"):     # Media Hub (was Deck): the iPhone Home Screen app (2026-11-30), files in ./deck
+            name = p.path[6:] or "index.html"
+            types = {".html": "text/html", ".png": "image/png", ".webmanifest": "application/manifest+json", ".svg": "image/svg+xml"}
+            ext = os.path.splitext(name)[1]
+            if p.path == "/deck" or "/" in name or ext not in types:
+                if p.path == "/deck":
+                    self.send_response(301); self.send_header("Location", "/deck/"); self.send_header("Content-Length", "0"); return self.end_headers()
+                name, ext = "index.html", ".html"
+            try:
+                with open(os.path.join(HERE, "deck", name), "rb") as f:
+                    return self.send(200, f.read(), types[ext])
+            except OSError:
+                return self.send(404, {"error": "not found"})
         if p.path == "/favicon.svg":
             return self.send(200, b'<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 64 64"><rect width="64" height="64" rx="14" fill="#6d5dfc"/><circle cx="28" cy="28" r="13" fill="none" stroke="#fff" stroke-width="6"/><path d="M38 38l12 12" stroke="#fff" stroke-width="7" stroke-linecap="round"/></svg>', "image/svg+xml")
         if p.path in ("/apple-touch-icon.png", "/apple-touch-icon-precomposed.png", "/icon-512.png"):
@@ -2079,6 +2107,12 @@ location.replace("/#/album" + (Object.keys(q).length ? "?" + new URLSearchParams
             return self.send_job(job, {k: v[0] for k, v in urllib.parse.parse_qs(p.query).items()})
         self.send(404, {"error": "not found"})
 
+    def client_ip(self):
+        ip = self.client_address[0]
+        if ip in ("127.0.0.1", "::1"):           # behind Caddy: the real address is the last X-Forwarded-For hop
+            ip = (self.headers.get("X-Forwarded-For") or ip).split(",")[-1].strip()
+        return ip
+
     def do_POST(self):
         p = urllib.parse.urlparse(self.path)
         if p.path not in ("/api/login", "/api/logout") and not self.authed():
@@ -2088,11 +2122,18 @@ location.replace("/#/album" + (Object.keys(q).length ? "?" + new URLSearchParams
         except Exception:
             return self.send(400, {"error": "bad request"})
         if p.path == "/api/login":
+            ip = self.client_ip()
+            fails = [t for t in LOGIN_FAILS.get(ip, []) if time.time() - t < 900]
+            LOGIN_FAILS[ip] = fails
+            if len(fails) >= 5:                 # 5 wrong passwords -> 15 min lockout per address
+                return self.send(429, {"error": "Too many wrong passwords — try again in 15 minutes"})
             try:
                 slskd.login(b.get("username", ""), b.get("password", ""))
             except urllib.error.HTTPError as e:
                 time.sleep(1)
                 if e.code in (400, 401, 403):
+                    LOGIN_FAILS.setdefault(ip, []).append(time.time())
+                    print(f"login failed from {ip}", flush=True)
                     return self.send(403, {"error": "Wrong username or password"})
                 return self.send(502, {"error": f"slskd answered {e.code} — try again in a moment"})
             except Exception:

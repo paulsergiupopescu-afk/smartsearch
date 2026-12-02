@@ -22,6 +22,16 @@ from concurrent.futures import ThreadPoolExecutor
 import music
 import films
 import dcpp
+import ytsrc
+import reel
+import japan
+import want as wantmod
+import cass
+import art
+import wii
+import ctl
+import report
+import shoplink
 
 S = None            # server module, set by bind()
 DATA = os.environ.get("DATA_DIR", "/data")
@@ -39,6 +49,7 @@ SAVE_ROOT = os.environ.get("SAVE_ROOT", "/downloads").rstrip("/")
 INCOMPLETE_DIR = os.environ.get("INCOMPLETE_DIR", "").rstrip("/")     # optional qBit "keep incomplete torrents in"
 ORGANIZER = _flag("ORGANIZER")          # an external organizer watches DATA_DIR/sync-request (see README)
 SPORTS_SORTER = _flag("SPORTS_SORTER")  # an external sorter watches DATA_DIR/sports-request
+HOST_TOOLS = _flag("HOST_TOOLS")        # a host-side runner handles DATA_DIR/control requests (Tape Lab, library tools; see README)
 PROTECTED_PATHS = tuple(x.strip().rstrip("/") for x in os.environ.get("PROTECTED_PATHS", "").split(",") if x.strip())
 POOL = ThreadPoolExecutor(max_workers=10)
 SUBPOOL = ThreadPoolExecutor(max_workers=8)      # sub-queries of a POOL task (a pool waiting on itself can deadlock)
@@ -325,6 +336,7 @@ RX = [  # (group, label, regex, tone)  tone: q=quality, g=good, w=warning
     ("aud", "5.1", r"\b(5\.1|ddp?5\.1|ac3)\b", ""),
     ("mus", "Hi-Res", r"\b(24[ -]?bit|24[-/]\d{2,3}|hi-?res|dsd|sacd)\b", "q"), ("mus", "FLAC", r"\b(flac|lossless|alac|ape)\b", "g"),
     ("mus", "MP3 320", r"\b320\b", ""), ("mus", "MP3", r"\bmp3\b", ""), ("mus", "Vinyl", r"\b(vinyl|lp|needle ?drop)\b", ""),
+    ("mus", "Reel-to-reel", r"reel[\s_-]*to[\s_-]*reel|(?<![a-z0-9])r2r(?![a-z0-9])|\d\s?[½¾]?\s?ips\b|[½¾]\s?ips\b|tape[\s_-]?project|\bquad[\s_-]?reel|[\[(]\s*reel\s*[\])]", "q"),
     ("mus", "Cassette", r"\b(cassette|tape ?rip|\[mc\])\b", ""), ("mus", "Discography", r"\b(discography|discografia|дискография)\b", "q"),
     ("book", "EPUB", r"\bepub\b", "g"), ("book", "PDF", r"\bpdf\b", ""), ("book", "MOBI", r"\b(mobi|azw3?)\b", ""),
     ("book", "Comic", r"\b(cbr|cbz)\b", ""), ("book", "M4B", r"\bm4b\b", "g"), ("book", "Unabridged", r"\bunabridged\b", "g"),
@@ -352,6 +364,9 @@ def parse_release(title):
                 continue
             seen.add(g)
             tags.append({"t": l, "c": tone})
+    # 2026-11-29: Dolby-Vision-only releases (DV, no HDR10 base layer = profile 5) do not play on many TVs: flag them, rank them last
+    if re.search(r"\b(dv|dovi|dolby vision)\b", flat, re.I) and not re.search(r"\bhdr(10)?\+?\b", flat, re.I):
+        tags.append({"t": "DV only — no HDR10, may not play", "c": "bad"})
     info = {"tags": tags}
     m = EP_RX.search(flat)
     if m:
@@ -834,6 +849,8 @@ def health(it):
     if it["src"] == "torrent":
         s = it["seeders"]
         return 0 if s <= 0 else min(1.0, 0.25 + 0.75 * (min(s, 200) ** 0.5) / 14.1)
+    if it["src"] == "yt":
+        return ytsrc.health(it)
     if it.get("locked"):
         return 0
     if it["src"] == "dc":
@@ -844,7 +861,7 @@ def health(it):
 
 
 QUAL_BONUS = {"2160p": 6, "1080p": 8, "Remux": 4, "BluRay": 5, "WEB-DL": 4, "FLAC": 6, "Hi-Res": 5, "EPUB": 5, "M4B": 5,
-              "Unabridged": 3, "CAM": -25, "Abridged": -6, "480p": -3}
+              "Unabridged": 3, "DV only — no HDR10, may not play": -40, "CAM": -25, "Abridged": -6, "480p": -3}
 
 
 def score(it, q, want=None):
@@ -1006,12 +1023,12 @@ def vhs_filter(items, want=None):
 JOBS = {}
 
 
-def new_job(q, cat, src, imdb=None, filt=None, vhs=False, finder=None):
+def new_job(q, cat, src, imdb=None, filt=None, vhs=False, finder=None, yt=False):
     jid = uuid.uuid4().hex[:12]
     JOBS[jid] = {"id": jid, "q": q, "cat": cat, "src": src, "state": "running", "stage": "Starting…", "progress": {},
-                 "torrent": {"state": "pending"}, "slsk": {"state": "pending"}, "dc": {"state": "pending"}, "results": [], "created": time.time(),
+                 "torrent": {"state": "pending"}, "slsk": {"state": "pending"}, "dc": {"state": "pending"}, "yt": {"state": "pending"}, "yt_on": bool(yt), "results": [], "created": time.time(),
                  "want": {}, "indexers": [], "imdb": imdb, "_filt": filt, "vhs": vhs, "finder": finder,
-                 "errors": [], "cancelled": False, "_t": [], "_s": [], "_d": []}
+                 "errors": [], "cancelled": False, "_t": [], "_s": [], "_d": [], "_y": []}
     for k in [k for k, v in list(JOBS.items()) if time.time() - v["created"] > 2 * 3600]:
         JOBS.pop(k, None)
     threading.Thread(target=run_job_safe, args=(jid,), daemon=True).start()
@@ -1019,7 +1036,7 @@ def new_job(q, cat, src, imdb=None, filt=None, vhs=False, finder=None):
 
 
 def publish(job):
-    items = job["_t"] + job["_s"] + job.get("_d", [])
+    items = job["_t"] + job["_s"] + job.get("_d", []) + job.get("_y", [])
     for it in items:
         it["score"] = score(it, job["q"], job["want"])
     items = [it for it in items if it.get("rel", 1) >= 0.5 or len(tokens(job["q"])) == 0]
@@ -1032,7 +1049,7 @@ def publish(job):
             hit = in_library(it["clean"], it.get("year"), it["cat"])
             it["lib"] = hit and {"name": hit["name"], "path": hit["path"], "kind": hit["kind"]}
     job["results"] = [{k: v for k, v in it.items() if not k.startswith("_")} for it in items[:400]]
-    job["counts"] = {"torrent": len(job["_t"]), "slsk": len(job["_s"]), "dc": len(job.get("_d", []))}
+    job["counts"] = {"torrent": len(job["_t"]), "slsk": len(job["_s"]), "dc": len(job.get("_d", [])), "yt": len(job.get("_y", []))}
 
 
 def run_job_safe(jid):
@@ -1046,7 +1063,7 @@ def run_job_safe(jid):
         job["errors"].append(str(e) or e.__class__.__name__)
     finally:
         job["_closed"] = True
-        for part in ("torrent", "slsk", "dc"):
+        for part in ("torrent", "slsk", "dc", "yt"):
             if job.get(part, {}).get("state") in ("pending", "running"):
                 job[part] = dict(job[part], state="cancelled" if job.get("cancelled") else "error")
         job["state"] = "cancelled" if job.get("cancelled") else "done"
@@ -1058,7 +1075,7 @@ def run_job_safe(jid):
 def run_job(jid):
     job = JOBS[jid]
     q, cat, src = job["q"], job["cat"], job["src"]
-    job["_t"], job["_s"], job["_d"] = [], [], []
+    job["_t"], job["_s"], job["_d"], job["_y"] = [], [], [], []
     info = parse_release(q)
     job["want"] = {k: info.get(k) for k in ("year", "season", "episode") if info.get(k)}
     if job.get("imdb"):
@@ -1224,7 +1241,26 @@ def run_job(jid):
             job["dc"] = {"state": "error", "error": str(e)}
             job["errors"].append("DC++: " + str(e))
 
+    def do_yt():
+        job["yt"] = {"state": "running"}
+        try:
+            items = ytsrc.search(q if not job.get("vhs") else qbare, cat, bool(job.get("vhs")), job)
+            for it in items:
+                if "y:" in it["ref"] and not it.get("_pl"):
+                    alt_rel(it, it["title"])
+            with lock:
+                job["_y"] = items
+                publish(job)
+            job["yt"] = {"state": "done", "results": len(items)}
+        except Exception as e:
+            job["yt"] = {"state": "error", "error": str(e)[:200]}
+            job["errors"].append("YouTube: " + str(e)[:200])
+
     futs = []
+    if (src == "yt" or src == "all" and job.get("yt_on")) and ytsrc.ENABLED and not job.get("finder"):
+        futs.append(POOL.submit(do_yt))
+    else:
+        job["yt"] = {"state": "off"}
     if src in ("all", "torrent") and S.JACKETT and S.JACKETT_KEY:
         futs.append(POOL.submit(do_torrents))
     else:
@@ -1304,6 +1340,8 @@ def resolve(ref):
         return "slsk", (user, d, files)
     if ref.startswith("d:"):
         return "dc", dcpp.parse_ref(ref)
+    if ref.startswith("y:"):
+        return "yt", ytsrc.parse_ref(ref)
     raise ValueError("bad ref")
 
 
@@ -1316,6 +1354,8 @@ def detail(b):
     kind, val = resolve(b.get("ref"))
     if kind == "dc":
         return dcpp.detail(val)
+    if kind == "yt":
+        return ytsrc.detail(val)
     out = {"kind": kind}
     if kind == "torrent":
         flink = b.get("flink")
@@ -1413,6 +1453,8 @@ def qbit_category(cat):
 
 def grab(b):
     kind, val = resolve(b.get("ref"))
+    if b.get("reel"):
+        reel.mark(b.get("title") or "")
     cat = b.get("cat") if b.get("cat") in CATS else "other"
     title = b.get("title") or ""
     if kind == "torrent":
@@ -1423,6 +1465,11 @@ def grab(b):
         if prio:
             POOL.submit(_prio_soon)
         return {"ok": True, "status": st, "where": c["dest"], "via": "qBittorrent", "category": name, "prio": prio}
+    if kind == "yt":
+        r = ytsrc.grab(val, cat, title)
+        remember_intent(r["folder"], cat, title)
+        r["where"] = CATS.get(cat, CATS["other"])["dest"]
+        return r
     if kind == "dc":
         sel = [{"name": f["path"].rsplit("/", 1)[-1], "size": f.get("size", 0)} for f in (b.get("files") or [])] or None
         r = dcpp.grab(val, sel, cat, title)
@@ -1705,7 +1752,11 @@ def _slsk_rate(user, d, done, state, avg):
 
 
 def _downloads():
-    out = {"torrents": [], "slsk": [], "dc": [], "log": [], "errors": []}
+    out = {"torrents": [], "slsk": [], "dc": [], "yt": [], "log": [], "errors": []}
+    try:
+        out["yt"] = ytsrc.downloads()
+    except Exception as e:
+        out["errors"].append(f"YouTube: {e}")
     if dcpp.ENABLED:
         out["dc"], err = dcpp.bundles()
         if err:
@@ -1716,7 +1767,7 @@ def _downloads():
     if S.QBIT:
         try:
             ts = qbit_get("/api/v2/torrents/info", {"sort": "added_on", "reverse": "true"}) or []
-            for t in ts[:150]:
+            for t in ts[:500]:
                 out["torrents"].append({
                     "hash": t["hash"], "name": t["name"], "cat": t.get("category"), "progress": t.get("progress", 0),
                     "state": TSTATE.get(t.get("state"), t.get("state")), "raw": t.get("state"), "size": t.get("size", 0),
@@ -1796,6 +1847,8 @@ def _dlkey(name):
 def dlaction(b):
     if str(b.get("action", "")).startswith("dc_"):
         return dcpp.action(b)
+    if str(b.get("action", "")).startswith("yt_"):
+        return ytsrc.action(b)
     a = b.get("action")
     if a in ("prio_on", "prio_off"):
         hs = b.get("hashes") or []
@@ -1948,7 +2001,8 @@ def _autoretry_loop():
 def cats_view():
     return {"cats": [{"key": k, "label": v["label"], "icon": v["icon"], "dest": v["dest"],
                       "subs": [{"label": l, "id": i} for l, i in v["subs"]], "leagues": v.get("leagues", [])} for k, v in CATS.items()],
-            "indexers": _indexers["list"], "jackett": bool(S.JACKETT and S.JACKETT_KEY), "qbit": bool(S.QBIT), "organizer": ORGANIZER, "sorter": SPORTS_SORTER}
+            "indexers": _indexers["list"], "jackett": bool(S.JACKETT and S.JACKETT_KEY), "qbit": bool(S.QBIT), "organizer": ORGANIZER, "sorter": SPORTS_SORTER, "host": HOST_TOOLS,
+            "youtube": bool(ytsrc.ENABLED)}
 
 
 def warm_indexers():
@@ -1968,6 +2022,15 @@ def warm_indexers():
             attempt += 1
             print("indexer list failed", e, "- retrying", flush=True)
             time.sleep(min(30 * attempt, 600))
+
+
+def _queue_view():
+    """Tape Lab queue view + exists: is the album folder still in the library? (a renamed / deleted album leaves a stale entry)"""
+    v = _load("tapelab-queue-view.json", {}) or {}
+    for x in v.get("items") or []:
+        n = os.path.basename(str(x.get("name") or ""))
+        x["exists"] = bool(n) and os.path.isdir(os.path.join(os.environ.get("LIBRARY_DIR", "/media"), "music", n))
+    return v
 
 
 # ---------------------------------------------------------------- HTTP glue
@@ -2001,10 +2064,36 @@ def handle(h, method, path, qs, body):
                 st = _load("sports-status.json", {})
                 st["pending"] = os.path.exists(os.path.join(DATA, "sports-request"))
                 return 200, st
+            if p.startswith("wii/"):    # Wii games section (wii.py, 2026-11-29)
+                return wii.handle_get(p[4:], qs)
+            if p == "linkinfo":             # Amazon / eBay link -> exact item + search queries (2026-11-30)
+                return shoplink.handle(qs, S)
+            if p in ("report", "reports"):   # Tape Lab correction reports for Media Hub (report.py, 2026-11-30)
+                return report.handle(p, qs)
+            if p.startswith("ctl/"):     # control panel: buttons for every job (ctl.py, 2026-11-30)
+                return ctl.handle_get(p[4:], qs)
+            if p == "art":          # Progress page artwork (art.py, 2026-11-28)
+                return art.handle(qs)
             if p.startswith("music/"):
                 return music.handle(p[6:], qs)
             if p.startswith("films/"):
                 return films.handle(p[6:], qs)
+            if p.startswith("reel/"):
+                return reel.handle_get(p[5:], qs)
+            if p.startswith("japan/"):
+                return japan.handle_get(p[6:], qs)
+            if p == "wanted":
+                return 200, wantmod.view()
+            if p.startswith("tape/"):
+                return cass.handle_get(p[5:], qs)
+            if p == "procstatus":            # ETA: organizer (organize.py) + Tape Lab / Colab queue (proc-eta.py)
+                org = _load("organizer-progress.json", {})
+                if org.get("state") == "running" and time.time() - org.get("updated", 0) > 6 * 3600:
+                    org["state"] = "stale"
+                return 200, {"now": time.time(), "organizer": org, "tapelab": _load("tapelab-status.json", {}), "jobs": _load("jobs-status.json", {}),
+                             "queue": _queue_view(), "watchers": _load("watchers-view.json", {}), "lyrics": _load("lyrics-view.json", {}),
+                             "ctl": ctl.brief(), "wanted_video": [{k: w.get(k) for k in ("name", "state", "origin", "grabbed", "added", "last", "episode")}
+                                              for w in list(wantmod.ITEMS) if str(w.get("origin") or "").startswith(("Plex watchlist", "TV follow"))]}
             if p == "library":
                 ql = S.norm(qs.get("q", ""))
                 return 200, [{k: v for k, v in x.items() if k in ("kind", "name", "path")} for x in library() if ql and ql in x["n"]][:50]
@@ -2012,7 +2101,7 @@ def handle(h, method, path, qs, body):
             if p == "search":
                 q = (body.get("q") or "").strip()[:200]
                 cat = body.get("cat") if body.get("cat") in CATS else "all"
-                src = body.get("src") if body.get("src") in ("all", "torrent", "slsk", "dc") else "all"
+                src = body.get("src") if body.get("src") in ("all", "torrent", "slsk", "dc", "yt") else "all"
                 if not q and not body.get("vhs") and not isinstance(body.get("finder"), dict):
                     return 400, {"error": "empty"}
                 imdb = None
@@ -2046,7 +2135,15 @@ def handle(h, method, path, qs, body):
                     jid = new_job(q, "sports", "torrent", finder=finder, filt=lambda items, f=finder: finder_filter(items, f))
                     return 200, {"id": jid, "q": q, "cat": "sports", "vhs": False, "finder": finder}
                 add_history(q, cat)
-                return 200, {"id": new_job(q, cat, src, imdb, vhs=vhs), "q": q, "cat": cat, "vhs": vhs}
+                return 200, {"id": new_job(q, cat, src, imdb, vhs=vhs, yt=bool(body.get("yt"))), "q": q, "cat": cat, "vhs": vhs}
+            if p in ("ctl/upload", "ctl", "tlorder") and not HOST_TOOLS:
+                return 409, {"error": "Host tools are off (set HOST_TOOLS=1 and run a host runner, see README)"}
+            if p == "ctl/upload":   # Media Hub: picture for "Set cover"
+                return ctl.upload(body)
+            if p == "ctl":          # control panel button press (ctl.py -> your host runner)
+                return ctl.post(body)
+            if p == "tlorder":      # Progress page: Tape Lab queue order / pause / delete (art.py)
+                return 200, art.tl_order(body)
             if p == "detail":
                 return 200, detail(body)
             if p == "grab":
@@ -2056,6 +2153,14 @@ def handle(h, method, path, qs, body):
                 return 200, dlaction(body)
             if p == "music/avail":
                 return 200, music.avail(body)
+            if p.startswith("reel/"):
+                return reel.handle_post(p[5:], body)
+            if p.startswith("japan/"):
+                return japan.handle_post(p[6:], body)
+            if p == "wanted":
+                return 200, wantmod.action(body)
+            if p.startswith("tape/"):
+                return cass.handle_post(p[5:], body)
             if p == "sync":
                 # an external organizer (ORGANIZER=1) watches this file and files finished downloads right away
                 opts = {"subs": bool(body.get("subs")), "max": max(1, min(int(body.get("max") or 20), 100)), "t": time.time()}
@@ -2089,8 +2194,15 @@ def bind(server_module):
     global S
     S = server_module
     music.bind(server_module, sys.modules[__name__])
+    art.bind(server_module, sys.modules[__name__], music)
     films.bind(server_module, sys.modules[__name__])
     dcpp.bind(sys.modules[__name__])
+    ytsrc.bind(sys.modules[__name__])
+    reel.bind(server_module, sys.modules[__name__])
+    japan.bind(server_module, sys.modules[__name__])
+    wantmod.bind(server_module, sys.modules[__name__])
+    cass.bind(server_module, sys.modules[__name__])
+    ctl.bind(sys.modules[__name__])
     threading.Thread(target=warm_indexers, daemon=True).start()
     threading.Thread(target=prio_loop, daemon=True).start()
     threading.Thread(target=_prune_loop, daemon=True).start()

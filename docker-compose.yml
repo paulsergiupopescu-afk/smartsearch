@@ -8,7 +8,10 @@
 
 services:
   smartsearch:
-    build: .
+    build:
+      context: .
+      # args:
+      #   WITH_YTDLP: "1"            # only if you want the optional YouTube source (also set YOUTUBE=1 in .env)
     container_name: smartsearch
     restart: unless-stopped
     env_file: .env
@@ -21,6 +24,9 @@ services:
       # - /path/to/media:/media:ro
       # Optional: an organizer log to show on the Downloads page (ORGANIZER=1)
       # - /path/to/organizer.log:/organizer/organizer.log:ro
+      # Optional: your games folder, for "already have it" on the Wii games page (GAMES_DIR=/media/Games by default)
+      # Optional, advanced (HOST_TOOLS=1): Tape Lab reports written by your own host scripts
+      # - /path/to/tapelab-reports:/tlreports:ro
     mem_limit: 384m
 
   # Uncomment if you don't run slskd yet (see https://github.com/slskd/slskd for its own settings).

@@ -94,7 +94,7 @@ h2 small{font-weight:400;color:var(--dim)}
 button.pz{padding:7px 10px}
 button.pz.on{background:linear-gradient(135deg,#f0b44c,#ff7a3d);color:#1a0d00;font-weight:700;border-color:transparent}
 .badge{font-size:10px;font-weight:750;letter-spacing:.05em;padding:2px 6px;border-radius:5px;margin-right:6px;vertical-align:1.5px}
-.badge.slsk{background:rgba(124,108,255,.2);color:var(--accent)}.badge.dc{background:rgba(255,159,10,.2);color:#ff9f0a}
+.badge.slsk{background:rgba(124,108,255,.2);color:var(--accent)}.badge.dc{background:rgba(255,159,10,.2);color:#ff9f0a}.badge.yt{background:rgba(255,59,48,.2);color:#ff453a}.alb.fmtpend{opacity:.45}
 .badge.torrent{background:rgba(62,207,142,.16);color:var(--good)}
 .badge.aa{background:rgba(240,180,76,.18);color:var(--warn)}
 .res .cov{float:left;width:42px;height:60px;object-fit:cover;border-radius:4px;margin:2px 10px 4px 0;background:var(--line)}
@@ -370,7 +370,7 @@ h2 small a{color:var(--accent)}
 .tag{font-size:12px;padding:2px 8px;border-radius:6px;background:var(--fill);color:var(--muted);font-weight:500}
 .tag.g{background:rgba(48,209,88,.16)}.tag.q{background:rgba(10,132,255,.16);color:var(--accent)}.tag.w{background:rgba(255,159,10,.16)}.tag.b{background:rgba(255,69,58,.16)}
 .badge{font-size:10px;padding:2px 6px;border-radius:5px;font-weight:700}
-.badge.torrent{background:rgba(48,209,88,.18);color:var(--good)}.badge.slsk{background:rgba(10,132,255,.18);color:var(--accent)}.badge.dc{background:rgba(255,159,10,.18);color:#ff9f0a}
+.badge.torrent{background:rgba(48,209,88,.18);color:var(--good)}.badge.slsk{background:rgba(10,132,255,.18);color:var(--accent)}.badge.dc{background:rgba(255,159,10,.18);color:#ff9f0a}.badge.yt{background:rgba(255,59,48,.18);color:#ff453a}
 .stat{font-size:13px;color:var(--muted)}
 .stat b{color:var(--text)}
 /* App Store style GET capsule */
@@ -429,7 +429,7 @@ button.pz{border-radius:50%;width:34px;height:34px;padding:0}
 .cov{border-radius:10px}
 @media (max-width:820px){
   header{justify-content:flex-end}
-  nav.tabs{position:fixed;left:0;right:0;bottom:0;z-index:15;display:grid;grid-template-columns:repeat(6,1fr);gap:0;margin:0;width:auto;order:0;
+  nav.tabs{position:fixed;left:0;right:0;bottom:0;z-index:15;display:grid;grid-template-columns:repeat(7,minmax(0,1fr));gap:0;margin:0;width:auto;order:0;
     padding:5px 4px calc(env(safe-area-inset-bottom) + 2px);background:var(--bar);backdrop-filter:saturate(1.8) blur(20px);-webkit-backdrop-filter:saturate(1.8) blur(20px);border-top:var(--hair) solid var(--line)}
   nav.tabs a{flex-direction:column;gap:2px;font-size:10px;font-weight:500;padding:2px 0 3px;justify-content:center;border-radius:0;position:relative;color:#8e8e93}
   nav.tabs a svg{width:25px;height:25px;stroke-width:1.7}
@@ -560,7 +560,9 @@ body.noscroll{overflow:hidden}
 @media (max-width:820px){
   .toolbar label{display:flex;background:var(--fill);border-radius:999px;padding:6px 11px;color:var(--text)}
   input,select,textarea{font-size:16px!important}
-  nav.tabs{grid-template-columns:repeat(6,1fr)}
+  nav.tabs{grid-template-columns:repeat(7,minmax(0,1fr))}
+  nav.tabs a span:not(.cnt){font-size:10px;overflow:hidden;text-overflow:ellipsis;max-width:100%}
+  nav.tabs a svg{width:23px!important;height:23px!important}
   .syncbig{margin-right:10px}
 }
 @media (pointer:coarse){.pill{padding:8px 13px}.sheet .x{width:40px;height:40px}.acts button{min-height:38px}}
@@ -652,6 +654,322 @@ body.noscroll{overflow:hidden}
 .nologo{width:34px;height:34px;display:flex;align-items:center;justify-content:center;font-weight:800;font-size:12px;opacity:.7}
 .fgo{display:flex;align-items:center;gap:10px;margin-top:12px;flex-wrap:wrap}
 </style>
+<style>
+/* ---------------------------------------------------------------- reel-to-reel shelf (2026-11-27) */
+:root{--rl:#e0a243;--rl-soft:rgba(224,162,67,.16);--rl-face:#2a2a2e;--rl-rim:#8d8d96;--rl-hole:#0f0f12;--rl-tape:#6b4a2a}
+@media (prefers-color-scheme: light){:root:not([data-theme="dark"]){--rl:#b2741a;--rl-soft:rgba(178,116,26,.12);--rl-face:#e4e4ea;--rl-rim:#8a8a93;--rl-hole:#fff;--rl-tape:#8a5a2b}}
+:root[data-theme="light"]{--rl:#b2741a;--rl-soft:rgba(178,116,26,.12);--rl-face:#e4e4ea;--rl-rim:#8a8a93;--rl-hole:#fff;--rl-tape:#8a5a2b}
+.rl-hero{display:flex;gap:18px;align-items:center;background:linear-gradient(135deg,var(--rl-soft),transparent 70%),var(--panel);border:1px solid var(--line);border-radius:16px;padding:16px 18px;margin:6px 0 14px}
+.rl-reels{width:150px;flex:none}
+.rl-spin{transform-box:fill-box;transform-origin:center;animation:rlspin 4s linear infinite}
+@keyframes rlspin{to{transform:rotate(360deg)}}
+@media (prefers-reduced-motion: reduce){.rl-spin{animation:none}}
+.rl-ht h3{margin:0 0 4px;font-size:21px;letter-spacing:-.01em}
+.rl-ht p{margin:0 0 6px;font-size:13.5px;line-height:1.45;max-width:640px}
+.rl-upd{font-size:12.5px;color:var(--muted);display:flex;gap:8px;align-items:center;flex-wrap:wrap}
+.rl-link{background:none;border:0;padding:0;color:var(--rl);font:inherit;font-size:12.5px;cursor:pointer;font-weight:600;text-decoration:none;white-space:nowrap}
+.rl-link:disabled{opacity:.5;cursor:default}
+.rl-want{background:var(--panel);border:1px solid var(--line);border-radius:14px;padding:12px 14px;margin-bottom:16px}
+.rl-want h4,.rl-chart h4{margin:0 0 8px;font-size:13px;display:flex;gap:6px;align-items:center;font-weight:650}
+.rl-want h4 small,.rl-chart h4 small{font-weight:400;color:var(--dim);font-size:11.5px;margin-left:4px}
+.rl-wr{display:flex;gap:12px;align-items:center;padding:8px 0;border-top:1px solid var(--line);flex-wrap:wrap}
+.rl-wr:first-of-type{border-top:0}
+a.rl-wr{color:inherit;text-decoration:none}a.rl-wr:hover .rl-wn b{color:var(--rl)}
+.rl-wn{display:flex;flex-direction:column;min-width:160px;flex:1 1 200px}
+.rl-wn b{font-size:14px}.rl-wn span{font-size:12.5px}
+.rl-st{font-size:12px;color:var(--muted);padding:3px 10px;border-radius:20px;background:var(--chip);display:inline-flex;gap:6px;align-items:center;border:0}
+.rl-st.fnd{background:var(--rl-soft);color:var(--rl);font-weight:650;cursor:pointer}
+.rl-st.got{background:rgba(62,207,142,.15);color:var(--good);font-weight:600}
+.rl-tg{font-size:12.5px;color:var(--muted);display:inline-flex;gap:6px;align-items:center;cursor:pointer;white-space:nowrap}
+.rl-tg input{accent-color:var(--rl);width:16px;height:16px}
+.rl-add{display:flex;gap:8px;margin-top:10px;flex-wrap:wrap}
+.rl-add input{flex:1 1 140px;min-width:0;background:var(--panel2);border:1px solid var(--line);border-radius:9px;padding:8px 10px;color:var(--text);font-size:16px}
+.rl-kpis{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:10px;margin-bottom:12px}
+.rl-kpis div{background:var(--panel);border:1px solid var(--line);border-radius:12px;padding:10px 12px;display:flex;flex-direction:column}
+.rl-kpis b{font-size:24px;letter-spacing:-.02em;font-variant-numeric:tabular-nums}
+.rl-kpis span{font-size:12px;color:var(--muted)}
+.rl-charts{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:10px;margin-bottom:12px}
+.rl-chart{background:var(--panel);border:1px solid var(--line);border-radius:12px;padding:10px 12px;min-width:0}
+.rl-bar{display:grid;grid-template-columns:minmax(0,92px) minmax(0,1fr) 30px;gap:8px;align-items:center;width:100%;background:none;border:0;border-radius:6px;padding:3px 4px;margin:0 -4px;color:var(--text);font:inherit;font-size:12.5px;text-align:left;cursor:pointer}
+.rl-bar:hover{background:var(--chip)}
+.rl-bar.on{background:var(--rl-soft)}
+.rl-bar.on .rl-bl{color:var(--rl);font-weight:650}
+.rl-bl{overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.rl-bt{height:8px;border-radius:4px;background:var(--chip);overflow:hidden}
+.rl-bt i{display:block;height:100%;border-radius:4px;background:var(--rl)}
+.rl-bar b{font-size:12px;font-weight:600;text-align:right;color:var(--muted);font-variant-numeric:tabular-nums}
+.rl-tools{display:flex;gap:10px;align-items:center;flex-wrap:wrap;margin:4px 0}
+.rl-tools .filter{flex:1 1 240px;max-width:420px}
+.rl-tools select{background:var(--chip);color:var(--text);border:0;border-radius:9px;padding:8px 10px;font-size:13px}
+.rl-grid{margin-top:10px}
+.rl-alb .cov .rl-sp{position:absolute;left:6px;bottom:6px;z-index:1;display:inline-flex;gap:4px;align-items:center;background:rgba(0,0,0,.66);color:#ffd28a;font-size:11px;font-weight:700;padding:2px 7px 2px 5px;border-radius:10px;letter-spacing:0}
+.rl-alb .cov .rl-cn{position:absolute;top:6px;left:6px;z-index:1;background:rgba(0,0,0,.6);color:#fff;font-size:10.5px;font-weight:700;padding:1px 6px;border-radius:10px;letter-spacing:0}
+.rl-alb .cov:has(.rl-sp) small{bottom:26px}
+.rl-meta{font-size:11.5px;color:var(--dim);margin-top:1px}
+.rl-chips{display:flex;gap:4px;flex-wrap:wrap;margin-top:5px;align-items:center}
+.tag.rl-dsd{background:var(--rl-soft);color:var(--rl);font-weight:600}
+.tag.rl-pcm{background:rgba(91,140,255,.14);color:var(--accent2);font-weight:600}
+.tag.rl-mc{background:rgba(62,207,142,.14);color:var(--good)}
+.rl-av{font-size:11.5px;color:var(--dim);margin-top:5px;display:flex;gap:5px;align-items:center}
+.rl-av i{width:7px;height:7px;border-radius:50%;background:var(--dim);flex:none}
+.rl-av.ok i{background:var(--good)}
+.rl-h4{margin:16px 0 4px;font-size:14px}
+.rl-copy{display:flex;gap:12px;align-items:center;padding:10px 0;border-top:1px solid var(--line)}
+.rl-cm{flex:1;min-width:0}
+.rl-ct{font-size:13px;line-height:1.35;overflow-wrap:anywhere}
+.rl-ca{display:flex;flex-direction:column;gap:6px;align-items:flex-end;flex:none}
+.rl-ca button{padding:7px 16px;font-size:13px}
+@media (max-width:820px){
+  .rl-charts{grid-template-columns:repeat(2,minmax(0,1fr))}
+  .rl-hero{flex-direction:column;align-items:flex-start;gap:10px;padding:14px}
+  .rl-reels{width:120px}
+}
+@media (max-width:520px){
+  .rl-kpis{grid-template-columns:repeat(2,minmax(0,1fr))}
+  .rl-charts{display:flex;overflow-x:auto;scroll-snap-type:x mandatory;scrollbar-width:none;margin:0 -16px 12px;padding:0 16px}
+  .rl-chart{flex:0 0 82%;scroll-snap-align:start}
+  .rl-copy{flex-direction:column;align-items:stretch}
+  .rl-ca{flex-direction:row;justify-content:flex-end;align-items:center}
+}
+.rl-banner{display:flex;gap:14px;align-items:center;background:linear-gradient(135deg,var(--rl-soft),transparent 75%),var(--panel);border:1px solid var(--line);border-radius:14px;padding:10px 14px;margin:6px 0 12px;color:var(--text);text-decoration:none}
+.rl-banner svg.rl-reels{width:76px}
+.rl-banner b{display:block;font-size:14.5px}.rl-banner span{font-size:12.5px;color:var(--muted)}
+.rl-banner em{margin-left:auto;color:var(--rl);font-style:normal;font-weight:650;font-size:13px;white-space:nowrap}
+</style>
+<style>
+/* ---------------------------------------------------------------- wanted (2026-11-27) */
+.w-hero{background:linear-gradient(135deg,rgba(124,108,255,.14),transparent 70%),var(--panel);border:1px solid var(--line);border-radius:16px;padding:14px 18px;margin:6px 0 12px}
+.w-hero h3{margin:0 0 4px;font-size:21px}.w-hero p{margin:0;font-size:13.5px;line-height:1.45;max-width:760px}
+.w-add{display:flex;gap:8px;flex-wrap:wrap;align-items:center;background:var(--panel);border:1px solid var(--line);border-radius:14px;padding:10px 12px;margin-bottom:14px}
+.w-add input[type=text],.w-add #wq{flex:1 1 260px;min-width:0;background:var(--panel2);border:1px solid var(--line);border-radius:9px;padding:9px 11px;color:var(--text);font-size:16px}
+.w-add select{background:var(--chip);color:var(--text);border:0;border-radius:9px;padding:9px 10px;font-size:13.5px}
+.w-sum{display:flex;gap:8px;flex-wrap:wrap;margin:0 0 10px}
+.w-n{font-size:12.5px;color:var(--muted);background:var(--chip);border-radius:20px;padding:4px 11px}
+.w-n b{color:var(--text);font-variant-numeric:tabular-nums}
+.w-n.fnd{background:var(--rl-soft);color:var(--rl)}.w-n.fnd b{color:var(--rl)}
+.w-n.got{background:rgba(62,207,142,.14);color:var(--good)}.w-n.got b{color:var(--good)}
+.w-card{background:var(--panel);border:1px solid var(--line);border-left:3px solid var(--line);border-radius:12px;padding:11px 14px;margin-bottom:8px}
+.w-card.fnd{border-left-color:var(--rl)}.w-card.got{border-left-color:var(--good)}.w-card.chk{border-left-color:var(--accent)}.w-card.dn{opacity:.6}
+.w-top{display:flex;gap:12px;align-items:flex-start}
+.w-main{flex:1;min-width:0}
+.w-name{font-weight:650;font-size:14.5px;overflow-wrap:anywhere}
+.w-status{font-size:12.5px;color:var(--muted);margin-top:5px;display:flex;gap:6px;align-items:center;flex-wrap:wrap}
+.w-st{font-size:11px;font-weight:700;padding:1.5px 8px;border-radius:20px;background:var(--chip);color:var(--muted)}
+.w-st.fnd{background:var(--rl-soft);color:var(--rl)}.w-st.got{background:rgba(62,207,142,.15);color:var(--good)}.w-st.chk{background:rgba(124,108,255,.18);color:var(--accent)}
+.w-acts{display:flex;gap:10px;align-items:center;flex-wrap:wrap;justify-content:flex-end;flex:none;max-width:46%}
+.w-tog{background:none;border:0;color:var(--accent);font-size:12.5px;font-weight:600;padding:6px 0 0;cursor:pointer}
+.w-hits{margin-top:6px}
+.w-hit{display:flex;gap:10px;align-items:center;padding:8px 0;border-top:1px solid var(--line);font-size:13px}
+.w-hit.warn .w-hm{opacity:.75}
+.w-hm{flex:1;min-width:0;overflow-wrap:anywhere}
+.w-ha{display:flex;gap:8px;align-items:center;flex:none}
+.w-ha button{padding:6px 14px;font-size:12.5px}
+.wantbar{display:flex;gap:10px;align-items:center;flex-wrap:wrap;font-size:13px;color:var(--muted);background:var(--panel);border:1px solid var(--line);border-radius:12px;padding:8px 12px;margin:0 0 10px}
+.wantbar button{padding:6px 12px;font-size:12.5px}
+@media (max-width:640px){.w-top{flex-direction:column}.w-acts{max-width:none;justify-content:flex-start}.w-hit{flex-direction:column;align-items:stretch}.w-ha{justify-content:flex-end}}
+
+/* ================================================================ 2026-11-27 redesign (UI UX Pro Max v2.15 rules, iOS-native)
+   5-tab bar, one clean search field, options/filters in sheets, inset-grouped lists, 44pt targets. */
+.searchbar[hidden]{display:none!important}
+.searchbar select.srcsel,.searchbar .vhsbtn{display:none!important}
+.sfopt{position:relative;flex:none;width:44px;height:38px;display:grid;place-items:center;background:var(--fill);color:var(--accent);border-radius:10px;padding:0}
+.sfopt i{position:absolute;top:7px;right:8px;width:8px;height:8px;border-radius:50%;background:var(--accent)}
+.sfopt i[hidden]{display:none}
+header .iconbtn{width:44px;height:44px}
+.lt{margin-bottom:12px}
+/* sheets */
+.msheet h3{margin:2px 0 14px;font-size:20px;font-weight:700;letter-spacing:-.01em}
+.msheet .x{position:absolute;right:14px;top:14px;width:30px;height:30px;border-radius:50%;background:var(--fill);color:var(--muted);padding:0;display:grid;place-items:center;font-size:13px}
+.sheet{position:relative}
+.lhead{font-size:13px;color:var(--muted);text-transform:uppercase;letter-spacing:.04em;margin:4px 4px 6px}
+.lgroup{background:var(--panel2);border-radius:12px;overflow:hidden;margin:0 0 18px}
+.sheet .lgroup{background:var(--fill)}
+.lrow{display:flex;align-items:center;gap:12px;width:100%;min-height:52px;padding:10px 14px;background:transparent;border:0;border-radius:0;color:var(--text);text-align:left;font:inherit;cursor:pointer}
+.lrow+.lrow{box-shadow:inset 0 var(--hair) 0 var(--line)}
+.lrow>svg:first-child{color:var(--accent);flex:none}
+.lrow>svg:last-child{color:var(--dim);flex:none;margin-left:auto}
+.lrow span{display:flex;flex-direction:column;min-width:0;flex:1}
+.lrow b{font-weight:500;font-size:16px;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.lrow small{font-size:13px;color:var(--muted);margin-top:1px}
+.lrow:active{background:var(--fill)}
+.lrow.danger b{color:var(--bad);text-align:center}
+.lrow.danger span{align-items:center}
+.lrow.danger>svg{display:none}
+/* iOS switch */
+input[role=switch]{appearance:none;-webkit-appearance:none;flex:none;width:51px;height:31px;border-radius:16px;background:var(--seg,#636366);position:relative;cursor:pointer;transition:background .2s;margin:0}
+input[role=switch]::after{content:"";position:absolute;top:2px;left:2px;width:27px;height:27px;border-radius:50%;background:#fff;box-shadow:0 2px 4px rgba(0,0,0,.25);transition:transform .2s}
+input[role=switch]:checked{background:var(--good)}
+input[role=switch]:checked::after{transform:translateX(20px)}
+input[role=switch]:focus-visible{outline:2px solid var(--accent);outline-offset:2px}
+/* segmented control */
+.seg{display:flex;background:var(--fill);border-radius:9px;padding:2px;gap:2px;margin:0 0 18px}
+.seg button{flex:1;min-height:34px;border-radius:7px;background:transparent;color:var(--text);font-size:14px;font-weight:500;padding:4px 6px}
+.seg button.on{background:var(--panel);box-shadow:0 1px 3px rgba(0,0,0,.18);font-weight:600}
+@media (prefers-color-scheme: dark){:root:not([data-theme="light"]) .seg button.on{background:#636366}}
+button.big{width:100%;min-height:50px;font-size:17px}
+/* home */
+.qgrid{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:10px;margin:14px 0 22px}
+.qtile{display:flex;flex-direction:column;align-items:center;gap:7px;color:var(--text);text-decoration:none;font-size:12.5px;font-weight:500;text-align:center;min-height:44px}
+.qtile i{width:52px;height:52px;border-radius:14px;display:grid;place-items:center;background:var(--c);color:#fff}
+.qtile:active i{opacity:.75}
+.sech{font-size:22px;font-weight:700;letter-spacing:-.01em;margin:22px 2px 10px}
+.sechrow{display:flex;align-items:baseline;justify-content:space-between;margin:22px 2px 10px}
+.sechrow .sech{margin:0}
+.sechrow a{font-size:16px;color:var(--accent);text-decoration:none;min-height:44px;display:flex;align-items:center}
+.rrow>svg:first-child{color:var(--dim)}
+.cgrid{display:grid;grid-template-columns:repeat(auto-fill,minmax(150px,1fr));gap:10px}
+.ctile{display:flex;align-items:center;gap:10px;min-height:52px;padding:8px 12px;background:var(--panel);border:0;border-radius:12px;color:var(--text);font-size:15px;font-weight:500;text-align:left}
+.ctile i{width:30px;height:30px;border-radius:8px;display:grid;place-items:center;background:var(--c);color:#fff;flex:none}
+.ctile:active{opacity:.7}
+.ixd{margin:22px 2px 0;color:var(--muted);font-size:14px}
+.ixd summary{cursor:pointer;min-height:44px;display:flex;align-items:center;gap:6px}
+/* music */
+.mtools{display:flex;gap:8px;overflow-x:auto;scrollbar-width:none;margin:12px -16px 4px;padding:0 16px}
+.mtools::-webkit-scrollbar{display:none}
+.fbtn{flex:none;display:inline-flex;align-items:center;gap:6px;min-height:36px;padding:0 14px;border-radius:18px;background:var(--fill);color:var(--text);font-size:14.5px;font-weight:500;text-decoration:none;border:0}
+.fbtn svg{color:var(--accent)}
+.fbtn.on{background:var(--accent);color:#fff}.fbtn.on svg{color:#fff}
+.fbtn .cnt{background:#fff;color:var(--accent);border-radius:9px;font-size:12px;font-weight:700;padding:0 6px;line-height:18px}
+.fsheet .frow{grid-template-columns:1fr;gap:4px;margin:0 0 14px}
+.fsheet .frow .pills{flex-wrap:wrap;overflow:visible}
+.fsheet .pill{min-height:36px;display:inline-flex;align-items:center;padding:6px 14px;font-size:14.5px}
+.fsheet .pill.on{background:var(--accent);color:#fff;border-color:transparent}
+.fsfoot{position:sticky;bottom:calc(-1 * max(22px,env(safe-area-inset-bottom)));display:flex;justify-content:space-between;align-items:center;gap:12px;padding:12px 0 4px;background:var(--panel)}
+.fsfoot button{min-width:120px;min-height:44px}
+.vtabs{border:0;background:var(--fill);border-radius:9px;padding:2px;gap:2px;margin:12px 0 12px}
+.vtabs a{flex:1;text-align:center;border:0;border-radius:7px;padding:7px 6px;font-size:13.5px;font-weight:500;color:var(--text)}
+.vtabs a.on{background:var(--panel);box-shadow:0 1px 3px rgba(0,0,0,.18);font-weight:600;color:var(--text)}
+@media (prefers-color-scheme: dark){:root:not([data-theme="light"]) .vtabs a.on{background:#636366}}
+.toolbar{flex-wrap:wrap;gap:8px}
+.toolbar label:has(input[type=checkbox]){display:inline-flex;align-items:center;min-height:32px;padding:0 12px;border-radius:16px;background:var(--fill);font-size:13px;color:var(--text);cursor:pointer}
+.toolbar label:has(input[type=checkbox]:checked){background:var(--accent);color:#fff}
+.toolbar label input[type=checkbox]{position:absolute;opacity:0;width:1px;height:1px}
+.toolbar label:has(input:focus-visible){outline:2px solid var(--accent);outline-offset:2px}
+/* downloads */
+.syncrow{display:flex;align-items:center;gap:12px;background:var(--panel);border-radius:12px;padding:10px 12px 10px 14px;margin:0 0 14px}
+.syncrow i{width:36px;height:36px;border-radius:10px;display:grid;place-items:center;background:var(--fill);color:var(--accent);flex:none}
+.syncrow i.busy svg{animation:s 1.1s linear infinite}
+.syncrow span{flex:1;display:flex;flex-direction:column;min-width:0}
+.syncrow b{font-size:16px;font-weight:600}.syncrow small{font-size:13px;color:var(--muted)}
+.syncrow button{min-height:36px;padding:0 16px;border-radius:18px;font-size:15px}
+.syncrow details{display:none}
+.dlbar .pills{background:var(--fill);border-radius:9px;padding:2px;gap:2px}
+.dlbar .pill{border-radius:7px;background:transparent;font-size:13.5px}
+.dlbar .pill.on{background:var(--panel);color:var(--text);box-shadow:0 1px 3px rgba(0,0,0,.18)}
+/* movies */
+.mmore{margin-top:4px}
+.mmore summary{cursor:pointer;color:var(--accent);font-size:15px;min-height:44px;display:flex;align-items:center}
+@media (max-width:820px){
+  .qgrid{gap:6px}
+  .cgrid{grid-template-columns:1fr 1fr;gap:8px}
+  .searchbar .sfopt{display:grid}
+}
+@media (max-width:380px){.qtile{font-size:11.5px}.qtile i{width:48px;height:48px}}
+@media (prefers-reduced-motion: reduce){.syncrow i.busy svg{animation:none}input[role=switch],input[role=switch]::after{transition:none}}
+
+/* redesign fixes */
+.sheet .x:focus:not(:focus-visible){outline:none;box-shadow:none}
+.lgroup{background:var(--panel)}
+.dlbar .filter{flex:1 1 100%;order:2;max-width:none}
+.dlbar .pills{flex:1 1 100%;display:flex;overflow-x:auto}
+.dlbar .pill{flex:1 0 auto;text-align:center}
+.dlbar .sp{display:none}
+.syncbig .ic svg{display:block}
+.syncbig.busy .ic{animation:s 1.1s linear infinite}
+@media (min-width:821px){.qgrid{grid-template-columns:repeat(auto-fill,minmax(96px,108px));justify-content:start;gap:18px}}
+
+/* cassette shelf */
+.cs-charts{grid-template-columns:repeat(auto-fill,minmax(210px,1fr))}
+@media (max-width:820px){.qgrid{grid-template-columns:repeat(5,minmax(0,1fr))}.qtile{font-size:11.5px}.qtile i{width:48px;height:48px}}
+@media (max-width:520px){.cs-charts{display:flex}}
+
+/* processing ETA */
+.pcard{background:var(--panel);border-radius:12px;padding:12px 14px;margin:0 0 12px}
+.phead{display:flex;align-items:center;gap:12px}
+.phead i{width:36px;height:36px;border-radius:10px;display:grid;place-items:center;background:var(--fill);color:var(--accent);flex:none}
+.phead i.tl{color:var(--rl)}
+.phead i.busy svg{animation:s 1.6s linear infinite}
+.phead span{display:flex;flex-direction:column;min-width:0}
+.phead b{font-size:16px;font-weight:600}.phead small{font-size:13px;color:var(--muted)}
+.pnow{display:flex;flex-direction:column;margin:10px 0 6px;min-width:0}
+.pnow b{font-size:14.5px;font-weight:600;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.pnow small{font-size:13px;color:var(--muted)}
+.pbar{height:6px;border-radius:3px;background:var(--fill);overflow:hidden}
+.pbar i{display:block;height:100%;background:var(--accent);border-radius:3px;transition:width .6s}
+.pmeta{font-size:12.5px;color:var(--muted);margin-top:6px}
+.pmeta .bad{color:var(--bad)}
+.psteps{display:flex;flex-wrap:wrap;gap:4px;margin-top:8px}
+.psteps span{font-size:11.5px;padding:2px 8px;border-radius:10px;background:var(--fill);color:var(--muted);max-width:100%;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.psteps span.running{background:var(--accent);color:#fff}.psteps span.done{color:var(--good)}.psteps span.done::before{content:"✓ "}.psteps span.skipped{opacity:.5}
+.pq{margin-top:10px;border-top:var(--hair) solid var(--line)}
+.pqr{display:flex;align-items:center;gap:10px;padding:8px 0;border-bottom:var(--hair) solid var(--line)}
+.pqn{width:22px;height:22px;border-radius:50%;background:var(--fill);font-size:12px;display:grid;place-items:center;flex:none;color:var(--muted)}
+.pqt{display:flex;flex-direction:column;flex:1;min-width:0}
+.pqt b{font-size:14px;font-weight:500;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}.pqt small{font-size:12.5px;color:var(--muted)}
+.pqe{font-size:13px;color:var(--text);font-variant-numeric:tabular-nums;flex:none}
+.pnote{margin-top:8px}
+.gsrow{display:flex;gap:10px;overflow-x:auto;scroll-snap-type:x proximity;padding-bottom:6px}.gsrow .wiit{flex:0 0 118px;scroll-snap-align:start}
+.wiig{display:grid;grid-template-columns:repeat(auto-fill,minmax(130px,1fr));gap:12px;margin-bottom:14px}.wiit{display:flex;flex-direction:column;gap:3px;background:var(--panel);border-radius:12px;padding:8px;min-width:0}.wiic{width:100%;aspect-ratio:3/4;object-fit:contain;border-radius:8px;background:var(--fill)}.wiic.none{display:grid;place-items:center;color:var(--muted)}.wiit b{font-size:13px;line-height:1.25;overflow:hidden;display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical}.wiit small{font-size:11.5px;color:var(--muted)}.wiiget{margin-top:4px;align-self:flex-start}
+.tag.bad{background:#ff453a22;color:#ff453a;font-weight:600}
+.drag{touch-action:none;-webkit-touch-callout:none;min-width:34px;text-align:center;cursor:grab;font-size:20px;line-height:1;color:var(--muted);padding:6px 8px 6px 0;user-select:none;-webkit-user-select:none}.pqr.dragging{opacity:.75;background:var(--chip);border-radius:8px}
+.tlb.retry{margin-top:4px;font-size:12px;padding:3px 8px;white-space:nowrap}.tlb.retry.hot{color:var(--accent);border-color:var(--accent)}
+.pg-sum{margin-top:4px}.pg-sum .pbar{margin-top:10px}.pst{min-width:26px;text-align:center}.lyd summary{list-style:none;cursor:pointer}.lyd summary::-webkit-details-marker{display:none}.lyd .pmeta{padding:2px 0 2px 36px}
+.jrow{align-items:flex-start}.jbar{margin:5px 0 3px}.jmeta{font-size:12px!important}.pqe small{font-size:11.5px;color:var(--muted)}.pqe{text-align:right}
+.pmini{display:flex;gap:8px;align-items:center;font-size:13px;color:var(--muted);background:var(--panel);border-radius:12px;padding:10px 14px;margin:0 0 12px}
+.pst{font-size:11px;font-weight:700;padding:1px 7px;border-radius:9px;background:var(--fill)}.pst.done{color:var(--good)}.pst.review{color:var(--warn)}.pst.error{color:var(--bad)}
+.hproc{display:flex;align-items:center;gap:10px;background:var(--panel);border-radius:12px;padding:11px 14px;margin:0 0 6px;color:var(--text);text-decoration:none;font-size:14px;line-height:1.4}
+.hproc>svg:first-child{color:var(--accent);flex:none}.hproc span{flex:1;min-width:0}.hproc>svg:last-child{color:var(--dim);flex:none}
+@media (prefers-reduced-motion: reduce){.phead i.busy svg{animation:none}.pbar i{transition:none}}
+
+/* Progress artwork (2026-11-28) */
+.part{flex:none;width:44px;height:44px;border-radius:8px;object-fit:cover;background:var(--chip);display:grid;place-items:center;color:var(--dim);box-shadow:0 1px 3px rgba(0,0,0,.18)}
+.part.po{width:36px;height:54px;border-radius:6px}
+.pnow-art{display:flex;gap:12px;align-items:center}.pnow-art .part{width:64px;height:64px}.pnow-art .part.po{width:48px;height:72px}
+.pqr.part-row{align-items:center}
+
+/* Tape Lab queue controls (2026-11-28) */
+.tlbs{display:flex;gap:3px;flex:none;margin-left:6px}
+.tlb{padding:3px 7px;font-size:12px;line-height:1.2;border-radius:7px;background:var(--chip);color:var(--muted)}
+.tlb:hover:not(:disabled){color:var(--text)}.tlb.bad:hover{color:var(--bad)}.tlb:disabled{opacity:.3}
+.pqr.paused{opacity:.75}
+@media (max-width:640px){.tlbs .tlb[data-tl=top],.tlbs .tlb[data-tl=down]{display:none}}
+/* Control panel: Album sheet + Settings (2026-11-30) */
+.asheet .ahead{display:flex;gap:14px;align-items:flex-start;margin:4px 36px 14px 0}
+.asheet .ahead .cov,.asheet .ahead .part,.asheet .ahead img{width:112px!important;height:112px!important;flex:none;border-radius:10px;object-fit:cover}
+.asheet .ainfo{min-width:0;flex:1}.asheet .ainfo h3{margin:0 0 2px;font-size:20px;line-height:1.2}
+.aart{color:var(--muted);font-size:14px;margin-bottom:8px}
+.afacts{display:flex;flex-wrap:wrap;gap:5px}.afacts .pill{font-size:12px;padding:2px 8px}
+.awarn{display:flex;flex-direction:column;gap:2px;margin-top:8px;font-size:13px;color:var(--warn)}
+.ares:not(:empty){background:var(--fill);border-radius:12px;padding:4px 10px;margin:0 0 16px}
+.cres{display:flex;align-items:center;gap:10px;padding:8px 0;min-height:44px}.cres+.cres{box-shadow:inset 0 var(--hair) 0 var(--line)}
+.cres .ctx{flex:1;min-width:0;display:flex;flex-direction:column}.cres .ctx b{font-weight:500;font-size:14.5px;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.cres .ctx small{font-size:12.5px;color:var(--muted);overflow:hidden;text-overflow:ellipsis;display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical}
+.cst{flex:none;width:24px;height:24px;border-radius:50%;display:grid;place-items:center;font-size:12px;font-weight:700;background:var(--fill);color:var(--muted)}
+.cst.ok{color:var(--good)}.cst.bad{color:var(--bad)}.cres.bad .ctx small{color:var(--bad)}
+.spin.sm{width:14px;height:14px;border-width:2px}
+.jobrow{align-items:flex-start}.jobrow .seg.mini{margin:8px 0 2px;max-width:300px}.seg.mini button{min-height:28px;font-size:13px}
+.tlbs.col{flex-direction:column;align-items:stretch;gap:5px}.tlbs.col .tlb{text-align:center;white-space:nowrap}
+.lrow .tlb{flex:none;padding:6px 12px;font-size:13.5px;color:var(--accent);background:var(--fill);text-decoration:none}
+.lrow .tlb.bad{color:var(--bad)}.tlb.hot{color:#fff!important;background:var(--accent)!important}
+.lrow input.num{width:76px;text-align:right;background:var(--fill);border:0;border-radius:8px;padding:6px 8px;font-size:16px}
+.lrow.locked b{color:var(--muted)}
+.ccard .tlbs{margin-left:8px}
+.pg-tl{display:flex;gap:6px;margin-top:10px}.pg-tl .tlb{flex:1;padding:8px 6px;font-size:13.5px;text-align:center;color:var(--accent);background:var(--fill)}
+.pg-tl .tlb.on{color:#fff;background:var(--accent)}.pg-tl .tlb.bad{color:var(--bad)}
+.alink{cursor:pointer}.alink:hover{text-decoration:underline}
+.achips{display:flex;flex-wrap:wrap;gap:8px;margin:4px 0 18px}
+.achip{padding:8px 14px;border-radius:18px;background:var(--fill);color:var(--accent);font-size:14.5px;font-weight:500;text-decoration:none;white-space:nowrap}
+.achip.bad{color:var(--bad)}
+.afact{font-size:13px;color:var(--muted);line-height:1.4}.awarn{font-size:13px;color:var(--warn);margin-top:4px}
+.asheet .ahead .cov,.asheet .ahead .part,.asheet .ahead img{width:88px!important;height:88px!important}
+.setrow{min-height:46px;padding:6px 10px 6px 14px;gap:8px}.setrow b{font-size:15.5px}.setrow .seg.mini{margin:0;flex:none;width:auto}
+.seg.mini button{min-height:28px;font-size:12.5px;padding:2px 9px;flex:none}
+.ib{flex:none;width:32px;height:32px;padding:0;border-radius:50%;background:var(--fill);color:var(--accent);display:grid;place-items:center;font-size:14px;text-decoration:none}
+.ib.bad{color:var(--bad)}.phead .ib{margin-left:6px}
+.sfold summary{cursor:pointer;color:var(--accent);font-size:15px;margin:6px 4px 12px;list-style:none}.sfold summary::-webkit-details-marker{display:none}
+.sfold summary::before{content:"▸ "}.sfold[open] summary::before{content:"▾ "}
+.pausedtag{font-size:11px;font-weight:700;color:var(--warn);background:rgba(255,159,10,.14);border-radius:8px;padding:1px 7px;margin-left:6px}
+</style>
 </head>
 <body>
 <div id="app"></div>
@@ -690,6 +1008,7 @@ function authLost(){       // stop every poller once, then show the login form (
 }
 
 const ICONS = {
+  gear:'<circle cx="12" cy="12" r="3"/><path d="M19.4 15a1.7 1.7 0 0 0 .3 1.8l.1.1a2 2 0 1 1-2.8 2.8l-.1-.1a1.7 1.7 0 0 0-1.8-.3 1.7 1.7 0 0 0-1 1.5V21a2 2 0 1 1-4 0v-.1A1.7 1.7 0 0 0 9 19.4a1.7 1.7 0 0 0-1.8.3l-.1.1a2 2 0 1 1-2.8-2.8l.1-.1a1.7 1.7 0 0 0 .3-1.8 1.7 1.7 0 0 0-1.5-1H3a2 2 0 1 1 0-4h.1A1.7 1.7 0 0 0 4.6 9a1.7 1.7 0 0 0-.3-1.8l-.1-.1a2 2 0 1 1 2.8-2.8l.1.1a1.7 1.7 0 0 0 1.8.3H9a1.7 1.7 0 0 0 1-1.5V3a2 2 0 1 1 4 0v.1a1.7 1.7 0 0 0 1 1.5 1.7 1.7 0 0 0 1.8-.3l.1-.1a2 2 0 1 1 2.8 2.8l-.1.1a1.7 1.7 0 0 0-.3 1.8V9a1.7 1.7 0 0 0 1.5 1H21a2 2 0 1 1 0 4h-.1a1.7 1.7 0 0 0-1.5 1z"/>',
   film:'<rect x="3" y="4" width="18" height="16" rx="2"/><path d="M7 4v16M17 4v16M3 9h4M3 15h4M17 9h4M17 15h4"/>',
   tv:'<rect x="3" y="5" width="18" height="12" rx="2"/><path d="M8 21h8M12 17v4"/>',
   sports:'<circle cx="12" cy="12" r="9"/><path d="M12 3v18M3 12h18M5.6 5.6c3.5 3.5 3.5 9.3 0 12.8M18.4 5.6c-3.5 3.5-3.5 9.3 0 12.8"/>',
@@ -705,6 +1024,15 @@ const ICONS = {
   home:'<path d="M3 11l9-7 9 7v9a1 1 0 0 1-1 1h-5v-6H9v6H4a1 1 0 0 1-1-1z"/>',
   download:'<path d="M12 3v12M7 10l5 5 5-5M5 21h14"/>',
   logout:'<path d="M15 4h4a1 1 0 0 1 1 1v14a1 1 0 0 1-1 1h-4M10 17l5-5-5-5M15 12H3"/>',
+  star:'<path d="M12 3l2.7 5.6 6.1.9-4.4 4.3 1 6.1L12 17l-5.4 2.9 1-6.1-4.4-4.3 6.1-.9z"/>',
+  more:'<circle cx="12" cy="12" r="9.2"/><circle cx="8" cy="12" r=".6" fill="currentColor"/><circle cx="12" cy="12" r=".6" fill="currentColor"/><circle cx="16" cy="12" r=".6" fill="currentColor"/>',
+  sliders:'<path d="M4 7h10M18 7h2M4 17h4M12 17h8"/><circle cx="16" cy="7" r="2"/><circle cx="10" cy="17" r="2"/>',
+  chev:'<path d="M9 6l6 6-6 6"/>',
+  clock:'<circle cx="12" cy="12" r="9"/><path d="M12 7v5l3 2"/>',
+  reel:'<circle cx="7.5" cy="10" r="4.5"/><circle cx="16.5" cy="10" r="4.5"/><circle cx="7.5" cy="10" r="1"/><circle cx="16.5" cy="10" r="1"/><path d="M4 19h16"/>',
+  sports2:'<path d="M4 20l16-16M8 4l12 12M4 8l12 12"/>',
+  cassette:'<rect x="2.5" y="5" width="19" height="14" rx="2"/><circle cx="8.5" cy="11" r="2"/><circle cx="15.5" cy="11" r="2"/><path d="M10.5 11h3M6 19l1.5-3h9L18 19"/>',
+  sync:'<path d="M20 11a8 8 0 0 0-14.3-4.9L4 8M4 4v4h4M4 13a8 8 0 0 0 14.3 4.9L20 16M20 20v-4h-4"/>',
   grid:'<rect x="3" y="3" width="7" height="7" rx="2"/><rect x="14" y="3" width="7" height="7" rx="2"/><rect x="3" y="14" width="7" height="7" rx="2"/><rect x="14" y="14" width="7" height="7" rx="2"/>',
 };
 const svg = (k, sz) => `<svg viewBox="0 0 24 24" ${sz ? `width="${sz}" height="${sz}"` : ""} fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">${ICONS[k] || ICONS.box}</svg>`;
@@ -761,19 +1089,21 @@ function shell(active, q = "", cat = "all", src = "all", vhs = false){
   const catOpts = [`<option value="all">All</option>`, ...META.cats.map(c => `<option value="${c.key}" ${c.key === cat ? "selected" : ""}>${esc(c.label)}</option>`)].join("");
   $("#app").innerHTML = `<div class="wrap">
     <header><div class="logo" onclick="go([])">${svg("all",16).replace('stroke="currentColor"','stroke="#fff"')}</div><h1 onclick="go([])">Smart Search</h1>
-      <nav class="tabs" aria-label="Sections">${[["home", "#/", "home", "Home"], ["browse", "#/browse", "grid", "Browse"], ["movies", "#/movies", "film", "Movies"], ["music", "#/music", "music", "Music"], ["album", "#/album", "disc", "Exact"], ["downloads", "#/downloads", "download", "Downloads"]].map(([k, h, ic, l]) =>
-        `<a href="${h}" class="${active === k ? "on" : ""}" ${active === k ? 'aria-current="page"' : ""}>${svg(ic)}<span>${l}</span>${k === "downloads" ? `<span class="cnt" id="dlc" style="${dlCount ? "" : "display:none"}">${dlCount}</span>` : ""}</a>`).join("")}
+      <nav class="tabs" aria-label="Sections">${TABS.filter(([k]) => META.host || !HOST_TABS.includes(k)).map(([k, h, ic, l]) =>
+        `<a href="${h}" class="${tabOf(active) === k ? "on" : ""}" ${tabOf(active) === k ? 'aria-current="page"' : ""}>${svg(ic)}<span>${l}</span>${k === "downloads" ? `<span class="cnt" id="dlc" style="${dlCount ? "" : "display:none"}">${dlCount}</span>` : ""}${k === "settings" ? `<span class="cnt" id="ctlc" style="${CTLS.active.size ? "" : "display:none"}">${CTLS.active.size}</span>` : ""}</a>`).join("")}
       </nav><span class="sp"></span>
-      ${hsyncHtml()}
-      <button class="ghost iconbtn" id="lo" title="Sign out" aria-label="Sign out">${svg("logout", 18)}</button></header>
+      ${active === "progress" ? "" : hsyncHtml()}
+</header>
     <div class="lt">${TITLES[active] || "Smart Search"}</div>
-    <form class="searchbar" id="sf">${svg("all").replace("<svg ", '<svg class="sic" ')}
+    <form class="searchbar" id="sf" ${SEARCHY.includes(active) ? "" : "hidden"}>${svg("all").replace("<svg ", '<svg class="sic" aria-hidden="true" ')}
       <select id="cat" aria-label="Category">${catOpts}</select>
-      <input id="q" type="search" enterkeyhint="search" placeholder="Search" aria-label="Search torrents and Soulseek" value="${esc(q)}" autocomplete="off" autocorrect="off" autocapitalize="off" spellcheck="false">
-      <select id="src" class="srcsel" aria-label="Source"><option value="all">All sources</option><option value="torrent" ${src === "torrent" ? "selected" : ""}>Torrents only</option><option value="slsk" ${src === "slsk" ? "selected" : ""}>Soulseek only</option><option value="dc" ${src === "dc" ? "selected" : ""}>DC++ only</option></select>
+      <input id="q" type="search" enterkeyhint="search" placeholder="Movies, music, books…" aria-label="Search torrents and Soulseek" value="${esc(q)}" autocomplete="off" autocorrect="off" autocapitalize="off" spellcheck="false">
+      <select id="src" class="srcsel" aria-label="Source"><option value="all">All sources</option><option value="torrent" ${src === "torrent" ? "selected" : ""}>Torrents only</option><option value="slsk" ${src === "slsk" ? "selected" : ""}>Soulseek only</option><option value="dc" ${src === "dc" ? "selected" : ""}>DC++ only</option><option value="yt" ${src === "yt" ? "selected" : ""}>YouTube only</option></select>
       <button type="button" class="vhsbtn ${vhs ? "on" : ""}" id="vhs" aria-pressed="${vhs}" title="VHS rip finder: only copies captured from a VHS tape">📼 VHS</button>
+      <button type="button" class="vhsbtn ${load("yt", false) ? "on" : ""}" id="ytb" aria-pressed="${!!load("yt", false)}" title="Also search YouTube (off by default; downloads at YouTube's best quality)">▶ YouTube</button>
+      <button type="button" class="sfopt" id="sfopt" aria-label="Search options" aria-haspopup="dialog">${svg("sliders", 20)}<i id="sfdot" hidden></i></button>
       <button class="primary">Search</button></form>
-    ${["downloads", "music", "user", "movies", "album"].includes(active) ? "" : `<div class="catchips" id="catchips">${[{key: "all", label: "All", icon: "all"}, ...META.cats].map(c =>
+    ${!["home", "search", "browse"].includes(active) ? "" : `<div class="catchips" id="catchips">${[{key: "all", label: "All", icon: "all"}, ...META.cats].map(c =>
       `<button type="button" data-ck="${c.key}" style="--c:${CC[c.key] || "#8f7dff"}" class="${c.key === (CAT[cat] ? cat : "all") ? "on" : ""}">${svg(c.icon)}${esc(c.label)}</button>` +
       (c.key === "tv" ? `<button type="button" class="vhschip ${vhs ? "on" : ""}" id="vhschip" style="${["movies", "tv"].includes(cat) ? "" : "display:none"}">📼 VHS only</button>` : "")).join("")}</div>`}
     <div id="main"></div></div>`;
@@ -785,9 +1115,13 @@ function shell(active, q = "", cat = "all", src = "all", vhs = false){
   vb.onclick = () => { const on = vb.classList.toggle("on"); vb.setAttribute("aria-pressed", on); paintVhs();
     $("#q").placeholder = on ? "Movie title (and year) — VHS rips only" : "Search"; };
   if (vhs) $("#q").placeholder = "Movie title (and year) — finds VHS rips only…";
+  $("#ytb").onclick = () => { const on = $("#ytb").classList.toggle("on"); $("#ytb").setAttribute("aria-pressed", on); save("yt", on);
+    toast(on ? "▶ YouTube on: searches include YouTube" : "YouTube off"); if ($("#q").value.trim()) $("#sf").requestSubmit(); };
   $("#sf").onsubmit = e => { e.preventDefault(); const v = $("#q").value.trim(), vh = vb.classList.contains("on"); if (!v && !vh) return; $("#q").blur();
     go(["search"], {q: v, cat: $("#cat").value, src: $("#src").value, vhs: vh ? 1 : ""}); };
-  $("#lo").onclick = async () => { if (!confirm("Sign out of Smart Search?")) return; await fetch("/api/logout", {method:"POST"}).catch(() => {}); authLost(); };
+  $("#sfopt").onclick = () => openSearchOpts(vb);
+  const paintDot = () => { const d = $("#sfdot"); if (d) d.hidden = !($("#src").value !== "all" || vb.classList.contains("on") || $("#ytb").classList.contains("on")); };
+  paintDot(); $("#sf").addEventListener("change", paintDot); $("#sf").addEventListener("click", () => setTimeout(paintDot));
   if (vc()) vc().onclick = () => { vb.click(); if ($("#q").value.trim() || vb.classList.contains("on")) $("#sf").requestSubmit(); };
   document.querySelectorAll("#catchips [data-ck]").forEach(b => b.onclick = () => {
     $("#cat").value = b.dataset.ck; $("#cat").dispatchEvent(new Event("change"));
@@ -801,7 +1135,48 @@ function shell(active, q = "", cat = "all", src = "all", vhs = false){
   $("header h1").textContent = TITLES[active] || "Smart Search";
   if (active === "album") { const sf = $("#sf"); if (sf) sf.style.display = "none"; }
 }
-const TITLES = {home: "Search", search: "Results", browse: "Browse", movies: "Movies", music: "Music", downloads: "Downloads", user: "Soulseek user", album: "Exact version"};
+const TABS = [["home", "#/", "all", "Search"], ["progress", "#/progress", "sync", "Progress"], ["movies", "#/movies", "film", "Movies"], ["music", "#/music", "music", "Music"], ["wanted", "#/wanted", "star", "Wanted"], ["downloads", "#/downloads", "download", "Downloads"], ["settings", "#/settings", "gear", "Settings"]];
+// Progress + Settings show Tape Lab and the control panel: only with HOST_TOOLS=1 (a host runner, see README)
+const HOST_TABS = ["progress", "settings"];
+const SEARCHY = ["home", "search", "browse", "user"];
+const tabOf = a => ({search: "home", browse: "home", user: "home", reels: "music", cassettes: "music", album: "music"})[a] || a;
+// "more" menu: everything that used to clutter the header and the pages (iOS action sheet)
+function openMore(){
+  const bg = document.createElement("div"); bg.className = "sheet-bg";
+  const row = (id, ic, label, sub, cls = "") => `<button class="lrow ${cls}" id="${id}">${svg(ic, 22)}<span><b>${label}</b>${sub ? `<small>${sub}</small>` : ""}</span>${cls ? "" : svg("chev", 16)}</button>`;
+  bg.innerHTML = `<div class="sheet msheet"><button class="x" aria-label="Close">✕</button><h3>Smart Search</h3>
+    <div class="lgroup">${row("m-sync", "sync", "Sync libraries now", "File finished downloads into Plex, Navidrome, Audiobookshelf and Books")}
+      <label class="lrow tgl"><span><b>Also fetch missing English subtitles</b><small>On the next sync, up to 20 movies and episodes</small></span><input type="checkbox" role="switch" id="m-subs" ${load("syncSubs", false) ? "checked" : ""}></label>
+      ${row("m-sport", "sports", "Sort sports downloads", "File games into Plex › Sports")}</div>
+    <div class="lgroup">${row("m-cass", "cassette", "Cassette shelf", "Every cassette rip on Soulseek and the torrent sites")}
+      ${row("m-reels", "reel", "Reel-to-reel shelf", "Every reel tape rip out there right now")}
+      ${row("m-exact", "disc", "Find an exact pressing", "Cassette, vinyl, CD or a catalog number")}
+      ${row("m-browse", "grid", "Browse every category", "Latest uploads per category")}</div>
+    <div class="lgroup">${row("m-out", "logout", "Sign out", "", "danger")}</div></div>`;
+  openSheet(bg);
+  const nav = h => () => { location.hash = h; };
+  bg.querySelector("#m-sync").onclick = () => { startSync(load("syncSubs", false)); bg._close && bg._close(); };
+  bg.querySelector("#m-subs").onchange = e => save("syncSubs", e.target.checked);
+  bg.querySelector("#m-sport").onclick = () => { startSport(); bg._close && bg._close(); };
+  bg.querySelector("#m-reels").onclick = nav("#/reels"); bg.querySelector("#m-cass").onclick = nav("#/cassettes"); bg.querySelector("#m-exact").onclick = nav("#/album"); bg.querySelector("#m-browse").onclick = nav("#/browse");
+  bg.querySelector("#m-out").onclick = async () => { if (!confirm("Sign out of Smart Search?")) return; await fetch("/api/logout", {method:"POST"}).catch(() => {}); authLost(); };
+}
+// search options sheet: source, VHS-only, YouTube (the bar itself stays one clean field)
+function openSearchOpts(vb){
+  const bg = document.createElement("div"); bg.className = "sheet-bg";
+  const src = $("#src").value;
+  bg.innerHTML = `<div class="sheet msheet"><button class="x" aria-label="Close">✕</button><h3>Search options</h3>
+    <div class="lhead">Search in</div><div class="seg" role="radiogroup" aria-label="Sources">${[["all", "Everywhere"], ["torrent", "Torrents"], ["slsk", "Soulseek"], ["dc", "DC++"]].map(([k, l]) => `<button role="radio" aria-checked="${src === k}" data-src="${k}" class="${src === k ? "on" : ""}">${l}</button>`).join("")}</div>
+    <div class="lgroup"><label class="lrow tgl"><span><b>VHS rips only</b><small>Movies and TV captured from a VHS tape</small></span><input type="checkbox" role="switch" id="o-vhs" ${vb.classList.contains("on") ? "checked" : ""}></label>
+      <label class="lrow tgl"><span><b>Include YouTube</b><small>Downloads at YouTube's best quality</small></span><input type="checkbox" role="switch" id="o-yt" ${$("#ytb").classList.contains("on") ? "checked" : ""}></label></div>
+    <button class="primary big" id="o-done">Done</button></div>`;
+  openSheet(bg);
+  bg.querySelectorAll("[data-src]").forEach(b => b.onclick = () => { $("#src").value = b.dataset.src; bg.querySelectorAll("[data-src]").forEach(x => { x.classList.toggle("on", x === b); x.setAttribute("aria-checked", x === b); }); $("#sf").dispatchEvent(new Event("change")); });
+  bg.querySelector("#o-vhs").onchange = e => { if (e.target.checked !== vb.classList.contains("on")) vb.click(); };
+  bg.querySelector("#o-yt").onchange = e => { if (e.target.checked !== $("#ytb").classList.contains("on")) { const v = $("#q").value; $("#q").value = ""; $("#ytb").click(); $("#q").value = v; } };
+  bg.querySelector("#o-done").onclick = () => { bg._close && bg._close(); if ($("#q").value.trim()) $("#sf").requestSubmit(); };
+}
+const TITLES = {home: "Search", search: "Results", browse: "Browse", movies: "Movies", music: "Music", downloads: "Downloads", user: "Soulseek user", album: "Exact version", reels: "Reel-to-reel", wanted: "Wanted", cassettes: "Cassettes", settings: "Settings", progress: "Progress"};
 
 const SCROLL = {};
 let lastHref = location.href;
@@ -817,13 +1192,867 @@ function renderRoute(){
   const v = parts[0] || "home";
   if (v === "search") return viewSearch(q);
   if (v === "album") return viewAlbumFinder(q);
+  if (v === "reels") return viewReels(q);
+  if (v === "cassettes") return viewCassettes(q);
+  if (v === "wanted") return viewWanted(q);
   if (v === "music" || (v === "browse" && parts[1] === "music" && !q.tracker && !q.sub && !q.q)) return viewMusic(q);
   if (v === "artist") return viewArtist(parts[1], q);
   if (v === "movies") return viewMovies(q);
   if (v === "browse") return viewBrowse(parts[1], q);
   if (v === "user") return viewUser(parts[1], parts.slice(2).join("/"), q);
   if (v === "downloads") return viewDownloads();
+  if (HOST_TABS.includes(v) && !META.host) { location.hash = "#/"; return; }
+  if (v === "progress") return viewProgress();
+  if (v === "settings") return viewSettings();
+  if (v === "wii") return viewWii(q);
   return viewHome();
+}
+
+// ---------------------------------------------------------------- reel-to-reel shelf (2026-11-27)
+// What reel tape rips exist right now (RuTracker, other trackers, Soulseek), as albums with their copies,
+// plus the reel watch list (auto-grab). Data: /api/x/reel/shelf, /api/x/reel/wanted.
+const RF_DEF = {genre: "", speed: "", dig: "", src: "", hide: false, sort: "seeded", s: ""};
+const RL = {d: null, f: Object.assign({}, RF_DEF, load("reelf", {})), shown: 60};
+function reelSvg(spin){
+  const reelG = (cx) => `<g transform="translate(${cx} 34)"><circle r="26" fill="var(--rl-face)" stroke="var(--rl-rim)" stroke-width="2"/>
+    <g class="${spin ? "rl-spin" : ""}">${[0, 120, 240].map(a => `<path d="M0 0 L${(19 * Math.cos((a - 25) * Math.PI / 180)).toFixed(1)} ${(19 * Math.sin((a - 25) * Math.PI / 180)).toFixed(1)} A19 19 0 0 1 ${(19 * Math.cos((a + 25) * Math.PI / 180)).toFixed(1)} ${(19 * Math.sin((a + 25) * Math.PI / 180)).toFixed(1)} Z" fill="var(--rl-hole)"/>`).join("")}
+    <circle r="5" fill="var(--rl-rim)"/></g></g>`;
+  return `<svg class="rl-reels" viewBox="0 0 150 72" aria-hidden="true">${reelG(36)}${reelG(114)}
+    <path d="M36 60 L60 66 L90 66 L114 60" fill="none" stroke="var(--rl-tape)" stroke-width="3"/><rect x="66" y="62" width="18" height="8" rx="2" fill="var(--rl-rim)"/></svg>`;
+}
+function reelDigKind(dg){ return !dg ? "" : dg.startsWith("DSD") ? "DSD" : /^(24|32)\//.test(dg) ? "24-bit PCM" : "16-bit PCM"; }
+function reelSrcOf(c){ return c.src === "slsk" ? "Soulseek" : /^rutracker/i.test(c.where || "") ? "RuTracker" : "Other trackers"; }
+function reelMatch(a, f){
+  if (f.genre && a.genre !== f.genre) return false;
+  if (f.speed && !(f.speed === "unknown" ? !a.speedLabels.length : a.speedLabels.includes(f.speed))) return false;
+  if (f.dig && !(f.dig === "not stated" ? !a.digital.length : a.digital.some(d => reelDigKind(d) === f.dig))) return false;
+  if (f.src && !a.sources.includes(f.src)) return false;
+  if (f.hide && a.have) return false;
+  if (f.s) { const t = (a.artist + " " + a.album + " " + a.copies.map(c => c.raw).join(" ")).toLowerCase(); if (!f.s.toLowerCase().split(/\s+/).every(w => t.includes(w))) return false; }
+  return true;
+}
+const REEL_SORT = {
+  seeded: (a, b) => (b.seeders + (b.copies.some(c => c.slot) ? 3 : 0)) - (a.seeders + (a.copies.some(c => c.slot) ? 3 : 0)),
+  newest: (a, b) => String(b.newest || "").localeCompare(String(a.newest || "")),
+  year: (a, b) => (a.year || 9999) - (b.year || 9999),
+  az: (a, b) => (a.artist + a.album).localeCompare(b.artist + b.album),
+  copies: (a, b) => b.copies.length - a.copies.length,
+};
+async function viewReels(q){
+  const gen = st.gen;
+  shell("reels", "", "music");
+  $("#main").innerHTML = `<section class="rl-hero">${reelSvg(true)}<div class="rl-ht"><h3>Reel-to-reel shelf</h3>
+      <p class="muted">Every reel tape rip that's actually out there right now: RuTracker's reel uploads, other trackers and Soulseek shares.
+      One card per album, with every copy behind it.</p><div class="rl-upd" id="rlupd"></div></div></section>
+    <div id="rlw"></div><div id="rlbody"><div class="empty"><span class="spin"></span> Loading the shelf…</div></div>`;
+  const pull = async () => {
+    try { RL.d = await api("/api/x/reel/shelf"); }
+    catch (e) { if (e.message !== "login" && alive(gen)) $("#rlbody").innerHTML = `<div class="empty">${esc(e.message)}</div>`; return; }
+    if (!alive(gen)) return;
+    reelPaint();
+    if (RL.d.building || RL.d.wanted.some(w => w.state === "checking")) later(pull, 5000);
+  };
+  RL.pull = pull;
+  await pull();
+}
+function reelPaint(){
+  const d = RL.d; if (!d) return;
+  const up = $("#rlupd");
+  if (up) up.innerHTML = d.building ? `<span class="spin"></span> Scanning now: ${esc(d.stage || "starting")}`
+    : `${d.t ? `Scanned ${ago(new Date(d.t * 1000))} ago · rescans every 12 h` : "Not scanned yet"} <button class="rl-link" id="rlre">Rescan now</button>`;
+  const rb = $("#rlre"); if (rb) rb.onclick = async () => { rb.disabled = true; try { await api("/api/x/reel/refresh", {}); toast("Scanning RuTracker, the other trackers and Soulseek. This takes a few minutes."); RL.pull(); } catch (e) { rb.disabled = false; toast(e.message); } };
+  reelWanted();
+  if (!d.albums.length) {
+    $("#rlbody").innerHTML = `<div class="empty">${d.building ? "The first scan is running. Albums appear here when it finishes (a few minutes)." : "Nothing on the shelf yet. Press Rescan now."}</div>`;
+    return;
+  }
+  const s = d.stats, f = RL.f;
+  const pct = (n, tot) => tot ? Math.max(2, Math.round(n / tot * 100)) : 0;
+  const bars = (title, key, rows, note) => {
+    const max = Math.max(...rows.map(r => r[1]), 1);
+    return `<div class="rl-chart"><h4>${title}${note ? `<small>${note}</small>` : ""}</h4>${rows.slice(0, 9).map(([k, n]) =>
+      `<button class="rl-bar ${f[key] === k ? "on" : ""}" data-fk="${key}" data-fv="${esc(k)}" aria-pressed="${f[key] === k}"><span class="rl-bl">${esc(k)}</span><span class="rl-bt"><i style="width:${pct(n, max)}%"></i></span><b>${n}</b></button>`).join("")}</div>`;
+  };
+  const speedOrder = ["1⅞ ips", "3¾ ips", "7½ ips", "15 ips", "30 ips"];
+  const spRows = [...s.speed].sort((a, b) => (speedOrder.indexOf(a[0]) + 1 || 99) - (speedOrder.indexOf(b[0]) + 1 || 99));
+  $("#rlbody").innerHTML = `
+    <div class="rl-kpis">
+      <div><b>${s.albums}</b><span>albums</span></div><div><b>${s.copies}</b><span>copies</span></div>
+      <div><b>${s.lossless}</b><span>lossless</span></div><div><b>${s.have}</b><span>already yours</span></div></div>
+    <div class="rl-charts">
+      ${bars("Tape speed", "speed", spRows, "faster = more detail")}
+      ${bars("Genre", "genre", s.genre)}
+      ${bars("Digitised as", "dig", s.digital)}
+      ${bars("Found on", "src", s.source)}
+    </div>
+    <div class="rl-tools">
+      <input class="filter" id="rls" type="search" placeholder="Filter: artist, album, label…" value="${esc(f.s)}" autocomplete="off" autocapitalize="off" autocorrect="off" aria-label="Filter the shelf">
+      <label class="rl-tg"><input type="checkbox" id="rlh" ${f.hide ? "checked" : ""}> Hide albums I have</label>
+      <select id="rlsort" aria-label="Sort">${[["seeded", "Most available"], ["newest", "Newest uploads"], ["copies", "Most copies"], ["year", "Oldest recording"], ["az", "A–Z"]].map(([k, l]) => `<option value="${k}" ${f.sort === k ? "selected" : ""}>${l}</option>`).join("")}</select>
+    </div>
+    <div class="active" id="rlact"></div>
+    <div class="agrid rl-grid" id="rlg"></div><div id="rlmore"></div>`;
+  document.querySelectorAll(".rl-bar").forEach(b => b.onclick = () => { const k = b.dataset.fk; f[k] = f[k] === b.dataset.fv ? "" : b.dataset.fv; RL.shown = 60; save("reelf", f); reelPaint(); });
+  let t; $("#rls").oninput = e => { clearTimeout(t); t = setTimeout(() => { f.s = e.target.value.trim(); RL.shown = 60; save("reelf", f); reelGrid(); }, 180); };
+  $("#rlh").onchange = e => { f.hide = e.target.checked; save("reelf", f); reelGrid(); };
+  $("#rlsort").onchange = e => { f.sort = e.target.value; save("reelf", f); reelGrid(); };
+  reelGrid();
+}
+function reelGrid(){
+  const f = RL.f, all = RL.d.albums;
+  const list = all.filter(a => reelMatch(a, f)).sort(REEL_SORT[f.sort] || REEL_SORT.seeded);
+  const act = [["genre", f.genre], ["speed", f.speed], ["dig", f.dig], ["src", f.src]].filter(x => x[1]);
+  $("#rlact").innerHTML = `<span class="muted">${list.length} of ${all.length} albums</span>${act.map(([k, v]) => `<span class="pill" data-clr="${k}">${esc(v)} ✕</span>`).join("")}${act.length || f.s || f.hide ? `<a href="#" class="small" id="rlclr">clear filters</a>` : ""}`;
+  document.querySelectorAll("[data-clr]").forEach(p => p.onclick = () => { f[p.dataset.clr] = ""; save("reelf", f); reelPaint(); });
+  const c = $("#rlclr"); if (c) c.onclick = e => { e.preventDefault(); Object.assign(f, RF_DEF); save("reelf", f); reelPaint(); };
+  $("#rlg").innerHTML = list.length ? list.slice(0, RL.shown).map((a, i) => reelCard(a, all.indexOf(a))).join("") : `<div class="empty" style="grid-column:1/-1">No reel copies match these filters.</div>`;
+  $("#rlmore").innerHTML = list.length > RL.shown ? `<div class="pager"><button id="rlm">Show ${Math.min(60, list.length - RL.shown)} more</button></div>` : "";
+  const m = $("#rlm"); if (m) m.onclick = () => { RL.shown += 60; reelGrid(); };
+  document.querySelectorAll("#rlg .alb").forEach(el => {
+    const open = () => reelSheet(RL.d.albums[+el.dataset.ri]);
+    el.onclick = open; el.onkeydown = e => { if (e.key === "Enter" || e.key === " ") { e.preventDefault(); open(); } };
+  });
+}
+function reelCard(a, i){
+  const best = a.copies[0] || {};
+  const sp = a.speedLabels[0];
+  const free = a.copies.some(c => c.src === "slsk" && c.slot), seeds = a.seeders;
+  const avail = seeds ? `${seeds} seed${seeds > 1 ? "s" : ""}` : free ? "free slot" : a.copies.some(c => c.src === "slsk") ? "Soulseek queue" : "no seeds now";
+  const extra = `${sp ? `<span class="rl-sp">${svg("disc", 11)}${esc(sp)}</span>` : ""}${a.have ? `<span class="have">${a.have.reel ? "✓ have reel" : "✓ have"}</span>` : ""}${a.copies.length > 1 ? `<span class="rl-cn">${a.copies.length}×</span>` : ""}`;
+  return `<div class="alb rl-alb" data-ri="${i}" tabindex="0" role="button" aria-label="${esc(a.artist + " – " + a.album)}">${coverHtml(coverUrl(a.artist, a.album), a.album, a.artist, extra)}
+    <div class="at">${esc(a.album)}</div><div class="aa">${esc(a.artist)}</div>
+    <div class="rl-meta">${[a.year, a.genre !== "Other" ? a.genre : ""].filter(Boolean).map(esc).join(" · ")}</div>
+    <div class="rl-chips">${(a.digital.slice(0, 2)).map(d => `<span class="tag ${d.startsWith("DSD") ? "rl-dsd" : "rl-pcm"}">${esc(d)}</span>`).join("")}${best.tracks ? `<span class="tag">${esc(best.tracks)}</span>` : ""}${a.copies.some(c => c.gen === "master copy") ? `<span class="tag rl-mc">master copy</span>` : ""}</div>
+    <div class="rl-av ${seeds || free ? "ok" : ""}"><i></i>${esc(a.sources.join(" + "))} · ${avail}</div></div>`;
+}
+function reelCopyRow(c, k){
+  const chips = [c.speed ? (c.speed % 1 ? `${Math.floor(c.speed) || ""}${{0.5: "½", 0.75: "¾", 0.875: "⅞"}[+(c.speed % 1).toFixed(3)] || ""} ips` : c.speed + " ips") : "", c.tracks, c.digital, c.codec !== c.digital ? c.codec : "", c.gen, c.label].filter(Boolean);
+  const av = c.src === "slsk" ? `${c.files} files · ${c.slot ? "free slot" : `queue ${c.queue}`}${c.mirrors ? ` · ${c.mirrors + 1} sharers` : ""} · ${esc(c.user)}` : `${c.seeders} seeders${c.date ? ` · uploaded ${ago(c.date)} ago` : ""}`;
+  return `<div class="rl-copy"><div class="rl-cm"><div class="rl-ct"><span class="badge ${c.src === "slsk" ? "slsk" : "torrent"}">${c.src === "slsk" ? "SOULSEEK" : esc((c.where || "torrent").toUpperCase())}</span>${esc(c.raw)}</div>
+      <div class="rl-chips">${chips.map(x => `<span class="tag">${esc(x)}</span>`).join("")}<span class="dim small">${fmtSize(c.size)} · ${av}</span></div></div>
+    <div class="rl-ca">${c.ref ? `<button class="primary" data-get="${k}">Get</button>` : ""}${c.details ? `<a class="rl-link" href="${esc(safeUrl(c.details))}" target="_blank" rel="noopener noreferrer">Page ↗</a>` : ""}</div></div>`;
+}
+function reelSheet(a, title){
+  const bg = document.createElement("div");
+  bg.className = "sheet-bg";
+  const cs = a.copies;
+  bg.innerHTML = `<div class="sheet"><button class="x" aria-label="Close">✕</button><div class="top">${coverHtml(coverUrl(a.artist, a.album), a.album, a.artist)}<div>
+    <h3>${esc(a.album)}</h3><div class="muted">${esc(a.artist)}</div><div class="dim small">${esc([a.year, a.genres && a.genres.join(", ")].filter(Boolean).join(" · "))}</div>
+    ${a.have ? `<div class="small" style="margin-top:6px;color:var(--good)">✓ In your library: ${esc(a.have.name)}</div>` : ""}
+    <div class="btnrow" style="margin-top:10px"><a href="${link(["search"], {q: `${a.artist} ${a.album}`, cat: "music"})}">Search everywhere</a>
+      <button id="rlwatch">Watch for more reel copies</button></div></div></div>
+    <h4 class="rl-h4">${cs.length} reel cop${cs.length > 1 ? "ies" : "y"}${title ? ` · ${esc(title)}` : ""}</h4>${cs.map(reelCopyRow).join("")}
+    <p class="dim small" style="margin-top:12px">Get sends the copy to qBittorrent or Soulseek; it lands in Music. DSD copies are converted to FLAC 24/176.4 (the original .dsf is kept), then every reel gets the per-track speed check.</p></div>`;
+  openSheet(bg);
+  bg.querySelectorAll("[data-get]").forEach(b => b.onclick = () => { const c = cs[+b.dataset.get]; grab(b, {ref: c.ref, clean: `${a.artist} - ${a.album}`, route: "music", cat: "music", reel: true}); });
+  bg.querySelector("#rlwatch").onclick = async e => { const b = e.target; b.disabled = true;
+    const r = await wantAdd({artist: a.artist, album: a.album, cat: "music", fmt: "reel", auto: false}, b);
+    if (r) { b.textContent = r.dup ? "Already watching" : "✓ On your Wanted list"; b.disabled = true; RL.pull && RL.pull(); } };
+}
+function reelWanted(){
+  const box = $("#rlw"); if (!box || !RL.d) return;
+  const ws = RL.d.wanted || [];
+  box.innerHTML = `<section class="rl-want"><h4>${svg("star", 15)} Reel watch list <small>part of <a href="#/wanted">Wanted</a> · every tracker + Soulseek every 6 h</small></h4>
+    ${ws.length ? ws.slice(0, 3).map(w => `<a class="rl-wr" href="#/wanted"><div class="rl-wn"><b>${esc(w.name)}</b></div>${w.state === "checking" ? `<span class="rl-st chk"><span class="spin"></span> checking</span>`
+      : w.grabbed ? `<span class="rl-st got">✓ grabbed ${ago(new Date(w.grabbed.t * 1000))} ago</span>` : w.nhits ? `<span class="rl-st fnd">${w.nhits} found →</span>`
+      : `<span class="rl-st">not out there yet${w.last ? ` · checked ${ago(new Date(w.last * 1000))} ago` : ""}</span>`}<span class="rl-st">${w.auto ? "auto-grab on" : "auto-grab off"}</span></a>`).join("") + (ws.length > 3 ? `<a class="rl-link" href="#/wanted" style="display:block;padding:8px 0">See all ${ws.length} on Wanted →</a>` : "") : `<div class="dim small">No reels on your Wanted list yet.</div>`}
+    <form class="rl-add" id="rladd"><input id="rlaa" placeholder="Artist" aria-label="Artist" autocomplete="off"><input id="rlat" placeholder="Album, or a Discogs link" aria-label="Album or Discogs link" autocomplete="off" required><button class="primary">Watch for a reel</button></form></section>`;
+  $("#rladd").onsubmit = async e => { e.preventDefault(); const t = $("#rlat").value.trim(); if (!t) return;
+    const r = await wantAdd({artist: $("#rlaa").value.trim(), album: t, cat: "music", fmt: "reel", auto: true}, e.submitter); if (r) RL.pull(); };
+}
+
+// ---------------------------------------------------------------- wanted (2026-11-27)
+// Everything you are looking for: re-searched on every tracker + Soulseek every 6 h, auto-grabbed when a copy passes the checks.
+const WSTATE = {checking: ["Checking now", "chk"], found: ["Found", "fnd"], grabbed: ["Grabbed", "got"], watching: ["Watching", ""], done: ["Done", "dn"]};
+const WCAT = {music: "Music", movies: "Movies", tv: "TV", audiobooks: "Audiobooks", books: "Books", games: "Games", software: "Software", other: "Other"};
+async function wantAdd(body, btn){
+  if (btn) btn.disabled = true;
+  try { const r = await api("/api/x/wanted", {action: "add", ...body});
+    toast(r.dup ? "Already on your Wanted list" : `${r.from === "discogs" ? "From Discogs: " : r.from === "imdb" ? "From IMDb: " : "Added: "}${r.name}${body.auto === false ? "" : " · auto-grab on"}`); return r; }
+  catch (e) { if (e.message !== "login") toast(e.message); }
+  finally { if (btn) btn.disabled = false; }
+}
+async function viewWanted(q){
+  const gen = st.gen;
+  shell("wanted");
+  const f = load("wantf", {cat: "music", fmt: "any", auto: true, lossless: false});
+  $("#main").innerHTML = `
+    <section class="w-hero"><div><h3>Wanted</h3><p class="muted">Things you're hunting for. Smart Search re-checks every tracker and Soulseek every 6 hours.
+      Paste a <b>Discogs</b> link and the exact edition (cassette, vinyl, CD, reel, catalog number) is filled in; an <b>IMDb</b> link sets the movie or show. With <b>auto-grab</b> on, the first copy that passes the checks downloads on its own (right artist and album, right format, real audio or video, not a cover scan).
+      New finds and grabs also reach your phone as a Nextcloud notification.</p></div></section>
+    <form class="w-add" id="wadd">
+      <input id="wq" placeholder="Name, or paste a Discogs / IMDb link" aria-label="What are you looking for: a name, a Discogs link or an IMDb link" autocomplete="off" autocapitalize="off" autocorrect="off" spellcheck="false" required>
+      <select id="wcat" aria-label="Category">${Object.entries(WCAT).map(([k, l]) => `<option value="${k}" ${f.cat === k ? "selected" : ""}>${l}</option>`).join("")}</select>
+      <select id="wfmt" aria-label="Format"></select>
+      <label class="rl-tg"><input type="checkbox" id="wlo" ${f.lossless ? "checked" : ""}> lossless only</label>
+      <label class="rl-tg"><input type="checkbox" id="wau" ${f.auto ? "checked" : ""}> auto-grab</label>
+      <button class="primary">Add to Wanted</button></form>
+    <div id="wl"><div class="empty"><span class="spin"></span> Loading…</div></div>`;
+  let D = null;
+  const fmtSel = () => { if (!D) return; $("#wfmt").innerHTML = Object.entries(D.fmts).map(([k, l]) => `<option value="${k}" ${f.fmt === k ? "selected" : ""}>${l}</option>`).join(""); };
+  const pull = async () => {
+    try { D = await api("/api/x/wanted"); } catch (e) { if (e.message !== "login" && alive(gen)) $("#wl").innerHTML = `<div class="empty">${esc(e.message)}</div>`; return; }
+    if (!alive(gen)) return;
+    if (!$("#wfmt").options.length) fmtSel();
+    paint();
+    if (D.items.some(w => w.state === "checking")) later(pull, 4000);
+  };
+  const paint = () => {
+    const items = D.items, cnt = s => items.filter(w => w.state === s).length;
+    const open = new Set(load("wopen", []));
+    $("#wl").innerHTML = `<div class="w-sum">${[["found", "found, waiting for you"], ["grabbed", "grabbed"], ["watching", "still looking"], ["done", "done"]].map(([s, l]) => `<span class="w-n ${WSTATE[s][1]}"><b>${cnt(s)}</b> ${l}</span>`).join("")}</div>` +
+      (items.length ? items.map(w => wantCard(w, open.has(w.id))).join("") : `<div class="empty">Nothing on the list yet.</div>`);
+    const act = async (body, btn) => { if (btn) btn.disabled = true; try { const r = await api("/api/x/wanted", body); if (body.action === "grab") toast(`Sent via ${r.via} → ${r.where}`); pull(); } catch (e) { if (btn) btn.disabled = false; if (e.message !== "login") toast(e.message); } };
+    document.querySelectorAll(".w-card").forEach(c => {
+      const id = c.dataset.wid;
+      c.querySelector("[data-auto]").onchange = e => { act({action: "auto", id, auto: e.target.checked}); if (e.target.checked) toast("Auto-grab on: a qualifying copy downloads within a minute"); };
+      c.querySelector("[data-chk]").onclick = e => act({action: "check", id}, e.target);
+      c.querySelector("[data-rm]").onclick = e => { if (confirm("Remove from Wanted?")) act({action: "remove", id}, e.target); };
+      c.querySelector("[data-done]").onclick = e => act({action: "done", id}, e.target);
+      const rs = c.querySelector("[data-reset]"); if (rs) rs.onclick = e => act({action: "reset", id}, e.target);
+      const tg = c.querySelector("[data-tog]"); if (tg) tg.onclick = () => { const s = new Set(load("wopen", [])); s.has(id) ? s.delete(id) : s.add(id); save("wopen", [...s]); paint(); };
+      c.querySelectorAll("[data-grab]").forEach(b => b.onclick = () => act({action: "grab", id, hit: +b.dataset.grab}, b));
+    });
+  };
+  $("#wadd").onsubmit = async e => { e.preventDefault();
+    Object.assign(f, {cat: $("#wcat").value, fmt: $("#wfmt").value, auto: $("#wau").checked, lossless: $("#wlo").checked}); save("wantf", f);
+    const r = await wantAdd({q: $("#wq").value.trim(), cat: f.cat, fmt: f.fmt, auto: f.auto, lossless: f.lossless}, e.submitter);
+    if (r) { $("#wq").value = ""; pull(); } };
+  if (q.q) $("#wq").value = q.q;
+  if (q.cat && WCAT[q.cat]) $("#wcat").value = q.cat;
+  await pull();
+}
+function wantCard(w, open){
+  const [sl, sc] = WSTATE[w.state] || ["", ""];
+  const next = w.next && w.next * 1000 > Date.now() ? `next check in ${Math.max(1, Math.round((w.next * 1000 - Date.now()) / 3600000))} h` : w.done || w.grabbed ? "" : "next check within minutes";
+  const status = w.state === "checking" ? `<span class="spin"></span> searching every tracker and Soulseek…`
+    : w.grabbed ? `✓ ${w.grabbed.manual ? "You grabbed" : "Auto-grabbed"} <b>${esc(w.grabbed.what)}</b> from ${esc(w.grabbed.where)} ${ago(new Date(w.grabbed.t * 1000))} ago`
+    : w.nhits ? `${w.nhits} cop${w.nhits > 1 ? "ies" : "y"} match${w.nhits > 1 ? "" : "es"}${w.auto ? (w.hits.some(h => h.ok) ? "" : ", none safe to auto-grab (pick one by hand)") : ", auto-grab is off"}`
+    : `Not out there yet${w.last ? ` · last checked ${ago(new Date(w.last * 1000))} ago` : ""}`;
+  const chips = [w.from === "discogs" ? "Discogs" : w.from === "imdb" ? "IMDb" : "", WCAT[w.cat] || w.cat, w.fmt && w.fmt !== "any" ? ({reel: "Reel-to-reel", cassette: "Cassette", vinyl: "Vinyl", cd: "CD", lossless: "Lossless", hires: "Hi-Res", vhs: "VHS"}[w.fmt] || w.fmt) : "", w.lossless ? "lossless only" : "", w.rules ? "custom rules" : "", w.origin === "daily script" ? "imported" : ""].filter(Boolean);
+  const hits = (w.hits || []).map((h, i) => `<div class="w-hit ${h.ok ? "" : "warn"}"><div class="w-hm"><span class="badge ${h.src === "slsk" ? "slsk" : "torrent"}">${h.src === "slsk" ? "SOULSEEK" : esc((h.where || "torrent").toUpperCase())}</span>${esc(h.raw)}
+      <div class="dim small">${fmtSize(h.size)} · ${h.src === "slsk" ? `${h.files} files · ${h.slot ? "free slot" : "queue " + h.queue} · ${esc(h.user)}` : `${h.seeders} seeders${h.date ? " · " + ago(h.date) + " ago" : ""}`}${h.lossless ? " · lossless" : ""}${h.ok ? "" : " · ⚠ title doesn't show audio/video, check before grabbing"}</div></div>
+      <div class="w-ha"><button class="primary" data-grab="${i}">Get</button>${h.details ? `<a class="rl-link" href="${esc(safeUrl(h.details))}" target="_blank" rel="noopener noreferrer">Page ↗</a>` : ""}</div></div>`).join("");
+  const qb = (w.qbit || []).map(t => `<div class="dim small">qBittorrent: ${esc(t.name || t.hash)} · ${t.error ? esc(t.error) : `${Math.round((t.progress || 0) * 100)}% · ${t.seeds} seeds`}</div>`).join("");
+  return `<article class="w-card ${sc}" data-wid="${esc(w.id)}"><div class="w-top">
+      <div class="w-main"><div class="w-name">${esc(w.name)}</div><div class="rl-chips">${chips.map(c => `<span class="tag">${esc(c)}</span>`).join("")}<span class="w-st ${sc}">${sl}</span></div>
+        <div class="w-status">${status}${next && w.state !== "checking" ? ` <span class="dim">· ${next}</span>` : ""}</div>${qb}
+        ${w.errors && w.errors.length && w.state !== "checking" ? `<div class="dim small">⚠ ${esc(w.errors[w.errors.length - 1])}</div>` : ""}
+        ${w.note ? `<div class="dim small">${esc(w.note)}</div>` : ""}${w.link ? `<a class="rl-link" href="${esc(safeUrl(w.link.startsWith("http") ? w.link : "https://www." + w.link))}" target="_blank" rel="noopener noreferrer">${w.from === "imdb" ? "IMDb" : "Discogs"} page ↗</a>` : ""}${w.formats ? `<span class="dim small"> · ${esc(w.formats)}</span>` : ""}</div>
+      <div class="w-acts"><label class="rl-tg" title="Download the first copy that passes the checks"><input type="checkbox" data-auto ${w.auto ? "checked" : ""}> auto-grab</label>
+        <button class="rl-link" data-chk ${w.state === "checking" ? "disabled" : ""}>Check now</button>
+        ${w.grabbed ? `<button class="rl-link" data-reset title="That copy didn't work out: keep looking">Look again</button>` : ""}
+        <button class="rl-link" data-done>${w.done ? "Undo done" : "Mark done"}</button><button class="ghost iconbtn" data-rm aria-label="Remove ${esc(w.name)}">✕</button></div></div>
+    ${w.nhits ? `<button class="w-tog" data-tog aria-expanded="${open}">${open ? "Hide" : "Show"} ${w.nhits} match${w.nhits > 1 ? "es" : ""}</button>${open ? `<div class="w-hits">${hits}</div>` : ""}` : ""}</article>`;
+}
+
+// ---------------------------------------------------------------- cassette shelf (2026-11-27)
+// Every cassette rip out there: the Soulseek tape catalog + torrent sites. Server-side filters and pages (≈14k albums).
+const CS_DEF = {q: "", genre: "", decade: "", dig: "", src: "", deck: "", hide: false, ll: false, sort: "available"};
+const CS = {f: Object.assign({}, CS_DEF, load("cassf", {})), page: 1, d: null};
+function cassSvg(spin){
+  const hub = cx => `<g transform="translate(${cx} 33)"><circle r="10" fill="var(--rl-hole)" stroke="var(--rl-rim)" stroke-width="2"/>
+    <g class="${spin ? "rl-spin" : ""}">${[0, 60, 120, 180, 240, 300].map(a => `<rect x="-1.4" y="-9" width="2.8" height="4" rx="1" fill="var(--rl-rim)" transform="rotate(${a})"/>`).join("")}</g></g>`;
+  return `<svg class="rl-reels" viewBox="0 0 150 72" aria-hidden="true"><rect x="3" y="4" width="144" height="64" rx="7" fill="var(--rl-face)" stroke="var(--rl-rim)" stroke-width="2"/>
+    <rect x="16" y="12" width="118" height="20" rx="3" fill="var(--rl-soft)"/><rect x="44" y="22" width="62" height="22" rx="11" fill="var(--rl-hole)" opacity=".55"/>
+    ${hub(52)}${hub(98)}<path d="M40 68 L48 54 H102 L110 68" fill="none" stroke="var(--rl-rim)" stroke-width="2"/></svg>`;
+}
+async function viewCassettes(q){
+  const gen = st.gen;
+  shell("cassettes", "", "music");
+  $("#main").innerHTML = `<section class="rl-hero">${cassSvg(true)}<div class="rl-ht"><h3>Cassette shelf</h3>
+      <p class="muted">Every cassette rip that's actually out there: thousands of Soulseek shares from the tape catalog, plus RuTracker and other torrent sites.
+      One card per album, every copy behind it, with the deck and tape used when the ripper says so.</p><div class="rl-upd" id="csupd"></div></div></section>
+    <div id="csw"></div><div id="csbody"><div class="empty"><span class="spin"></span> Loading the shelf…</div></div>`;
+  CS.gen = gen;
+  await cassPull(true);
+}
+async function cassPull(full){
+  const gen = CS.gen, f = CS.f;
+  const qs = new URLSearchParams({q: f.q, genre: f.genre, decade: f.decade, dig: f.dig, src: f.src, deck: f.deck, sort: f.sort, page: CS.page, hide: f.hide ? 1 : "", ll: f.ll ? 1 : ""});
+  let d;
+  try { d = await api("/api/x/tape/shelf?" + qs); }
+  catch (e) { if (e.message !== "login" && alive(gen)) $("#csbody").innerHTML = `<div class="empty">${esc(e.message)}</div>`; return; }
+  if (!alive(gen)) return;
+  CS.d = d;
+  if (full || !$("#csgrid")) cassPaint(); else cassGrid();
+  if (d.building || !d.stats.albums) later(() => cassPull(!d.stats.albums), 6000);
+}
+function cassPaint(){
+  const d = CS.d, s = d.stats || {}, f = CS.f;
+  const up = $("#csupd");
+  if (up) up.innerHTML = d.building ? `<span class="spin"></span> Updating: ${esc(d.stage || "starting")}`
+    : `Soulseek catalog ${d.cat_t ? ago(new Date(d.cat_t * 1000)) + " old" : "loading"} · torrents ${d.t ? "checked " + ago(new Date(d.t * 1000)) + " ago" : "not checked yet"} <button class="rl-link" id="csre">Check torrents now</button>`;
+  const rb = $("#csre"); if (rb) rb.onclick = async () => { rb.disabled = true; try { await api("/api/x/tape/refresh", {}); toast("Searching the torrent sites for cassette rips. Takes a few minutes."); cassPull(false); } catch (e) { rb.disabled = false; toast(e.message); } };
+  cassWanted();
+  if (!s.albums) { $("#csbody").innerHTML = `<div class="empty"><span class="spin"></span> Reading the Soulseek tape catalog. The first build takes a minute or two.</div>`; return; }
+  const bars = (title, key, rows, note) => {
+    const max = Math.max(...rows.map(r => r[1]), 1);
+    return `<div class="rl-chart"><h4>${title}${note ? `<small>${note}</small>` : ""}</h4>${rows.slice(0, 9).map(([k, n]) =>
+      `<button class="rl-bar ${f[key] === k ? "on" : ""}" data-fk="${key}" data-fv="${esc(k)}" aria-pressed="${f[key] === k}"><span class="rl-bl">${esc(k)}</span><span class="rl-bt"><i style="width:${Math.max(2, Math.round(n / max * 100))}%"></i></span><b>${n.toLocaleString()}</b></button>`).join("")}</div>`;
+  };
+  $("#csbody").innerHTML = `
+    <div class="rl-kpis"><div><b>${s.albums.toLocaleString()}</b><span>albums</span></div><div><b>${s.copies.toLocaleString()}</b><span>copies</span></div>
+      <div><b>${s.lossless.toLocaleString()}</b><span>lossless</span></div><div><b>${(s.users || 0).toLocaleString()}</b><span>Soulseek sharers</span></div></div>
+    <div class="rl-charts cs-charts">${bars("Genre", "genre", s.genre)}${bars("Decade", "decade", s.decade)}${bars("Digitised as", "dig", s.digital)}${bars("Found on", "src", s.source)}${bars("Deck used", "deck", (s.deck || []).filter(r => r[0] !== "not stated").concat((s.deck || []).filter(r => r[0] === "not stated")), "when stated")}</div>
+    <div class="rl-tools">
+      <input class="filter" id="css" type="search" placeholder="Filter: artist, album, label…" value="${esc(f.q)}" autocomplete="off" autocapitalize="off" autocorrect="off" aria-label="Filter the shelf">
+      <label class="rl-tg"><input type="checkbox" id="csll" ${f.ll ? "checked" : ""}> Lossless only</label>
+      <label class="rl-tg"><input type="checkbox" id="csh" ${f.hide ? "checked" : ""}> Hide albums I have</label>
+      <select id="cssort" aria-label="Sort">${[["available", "Most available"], ["newest", "Newest uploads"], ["copies", "Most copies"], ["year", "Oldest recording"], ["az", "A–Z"]].map(([k, l]) => `<option value="${k}" ${f.sort === k ? "selected" : ""}>${l}</option>`).join("")}</select>
+    </div><div class="active" id="csact"></div><div class="agrid rl-grid" id="csgrid"></div><div id="csmore"></div>`;
+  const re = () => { CS.page = 1; save("cassf", f); cassPull(false); };
+  document.querySelectorAll("#csbody .rl-bar").forEach(b => b.onclick = () => { const k = b.dataset.fk; f[k] = f[k] === b.dataset.fv ? "" : b.dataset.fv; CS.page = 1; save("cassf", f); cassPull(true); });
+  let t; $("#css").oninput = e => { clearTimeout(t); t = setTimeout(() => { f.q = e.target.value.trim(); re(); }, 250); };
+  $("#csll").onchange = e => { f.ll = e.target.checked; re(); };
+  $("#csh").onchange = e => { f.hide = e.target.checked; re(); };
+  $("#cssort").onchange = e => { f.sort = e.target.value; re(); };
+  cassGrid();
+}
+function cassGrid(){
+  const d = CS.d, f = CS.f, grid = $("#csgrid"); if (!grid) return;
+  const act = [["genre", f.genre], ["decade", f.decade], ["dig", f.dig], ["src", f.src], ["deck", f.deck]].filter(x => x[1]);
+  $("#csact").innerHTML = `<span class="muted">${d.total.toLocaleString()} album${d.total === 1 ? "" : "s"}${d.pages > 1 ? ` · page ${d.page} of ${d.pages}` : ""}</span>${act.map(([k, v]) => `<span class="pill" data-clr="${k}">${esc(v)} ✕</span>`).join("")}${d.filtered ? `<a href="#" class="small" id="csclr">clear filters</a>` : ""}`;
+  document.querySelectorAll("#csact [data-clr]").forEach(p => p.onclick = () => { f[p.dataset.clr] = ""; CS.page = 1; save("cassf", f); cassPull(true); });
+  const c = $("#csclr"); if (c) c.onclick = e => { e.preventDefault(); Object.assign(f, CS_DEF, {sort: f.sort}); CS.page = 1; save("cassf", f); cassPull(true); };
+  grid.innerHTML = d.albums.length ? d.albums.map((a, i) => cassCard(a, i)).join("") : `<div class="empty" style="grid-column:1/-1">No cassette copies match. Try fewer filters, or add it to <a href="#/wanted">Wanted</a>.</div>`;
+  $("#csmore").innerHTML = d.pages > 1 ? `<div class="pager">${d.page > 1 ? `<button id="csprev">‹ Previous</button>` : ""}<span>${d.page} / ${d.pages}</span>${d.page < d.pages ? `<button id="csnext">Next ›</button>` : ""}</div>` : "";
+  const nav = dir => () => { CS.page += dir; cassPull(false).then(() => { const g = $("#csact"); if (g) g.scrollIntoView({block: "start"}); }); };
+  if ($("#csprev")) $("#csprev").onclick = nav(-1);
+  if ($("#csnext")) $("#csnext").onclick = nav(1);
+  grid.querySelectorAll(".alb").forEach(el => {
+    const open = () => cassSheet(d.albums[+el.dataset.ci]);
+    el.onclick = open; el.onkeydown = e => { if (e.key === "Enter" || e.key === " ") { e.preventDefault(); open(); } };
+  });
+}
+function cassCard(a, i){
+  const best = a.copies[0] || {};
+  const avail = a.seeders ? `${a.seeders} seed${a.seeders > 1 ? "s" : ""}` : a.free ? "free slot" : a.sources.includes("Soulseek") ? "Soulseek queue" : "no seeds now";
+  const extra = `${best.deck ? `<span class="rl-sp">${esc(best.deck)}</span>` : ""}${a.have ? `<span class="have">${a.have.cass ? "✓ have tape" : "✓ have"}</span>` : ""}${a.ncopies > 1 ? `<span class="rl-cn">${a.ncopies}×</span>` : ""}`;
+  const dig = (a.copies.map(c => c.digital).filter(Boolean)[0]) || "";
+  return `<div class="alb rl-alb" data-ci="${i}" tabindex="0" role="button" aria-label="${esc((a.artist ? a.artist + " – " : "") + a.album)}">${coverHtml(coverUrl(a.artist, a.album), a.album, a.artist, extra)}
+    <div class="at">${esc(a.album)}</div><div class="aa">${esc(a.artist || "Unknown artist")}</div>
+    <div class="rl-meta">${[a.year, a.genre !== "Other" ? a.genre : ""].filter(Boolean).map(esc).join(" · ")}</div>
+    <div class="rl-chips">${dig ? `<span class="tag ${a.lossless ? "rl-pcm" : ""}">${esc(dig)}</span>` : ""}${a.tapes.slice(0, 1).map(x => `<span class="tag rl-dsd">${esc(x)}</span>`).join("")}${a.nr.slice(0, 1).map(x => `<span class="tag">${esc(x)}</span>`).join("")}</div>
+    <div class="rl-av ${a.seeders || a.free ? "ok" : ""}"><i></i>${esc(a.sources.join(" + "))} · ${avail}</div></div>`;
+}
+function cassSheet(a){
+  const bg = document.createElement("div"); bg.className = "sheet-bg";
+  const cs = a.copies;
+  const row = (c, k) => {
+    const chips = [c.digital, c.codec !== c.digital ? c.codec : "", c.deck, c.tape, c.nr, c.label].filter(Boolean);
+    const av = c.src === "slsk" ? `${c.files} files · ${c.slot ? "free slot" : `queue ${c.queue}`} · ${esc(c.user)}` : `${c.seeders} seeders${c.date ? ` · uploaded ${ago(c.date)} ago` : ""}`;
+    return `<div class="rl-copy"><div class="rl-cm"><div class="rl-ct"><span class="badge ${c.src === "slsk" ? "slsk" : "torrent"}">${c.src === "slsk" ? "SOULSEEK" : esc((c.where || "torrent").toUpperCase())}</span>${esc(c.raw)}</div>
+      <div class="rl-chips">${chips.map(x => `<span class="tag">${esc(x)}</span>`).join("")}<span class="dim small">${fmtSize(c.size)} · ${av}</span></div></div>
+      <div class="rl-ca">${c.ref ? `<button class="primary" data-get="${k}">Get</button>` : ""}${c.details ? `<a class="rl-link" href="${esc(safeUrl(c.details))}" target="_blank" rel="noopener noreferrer">Page ↗</a>` : ""}</div></div>`;
+  };
+  bg.innerHTML = `<div class="sheet"><button class="x" aria-label="Close">✕</button><div class="top">${coverHtml(coverUrl(a.artist, a.album), a.album, a.artist)}<div>
+    <h3>${esc(a.album)}</h3><div class="muted">${esc(a.artist || "Unknown artist")}</div><div class="dim small">${esc([a.year, a.genres.join(", ")].filter(Boolean).join(" · "))}</div>
+    ${a.have ? `<div class="small" style="margin-top:6px;color:var(--good)">✓ In your library: ${esc(a.have.name)}</div>` : ""}
+    <div class="btnrow" style="margin-top:10px"><a href="${link(["search"], {q: `${a.artist} ${a.album} cassette`.trim(), cat: "music"})}">Search everywhere</a>
+      <button id="cswatch">Watch for more cassette copies</button></div></div></div>
+    <h4 class="rl-h4">${a.ncopies} cassette cop${a.ncopies > 1 ? "ies" : "y"}${a.ncopies > cs.length ? ` (showing ${cs.length})` : ""}</h4>${cs.map(row).join("")}
+    <p class="dim small" style="margin-top:12px">Get sends the copy to qBittorrent or Soulseek; it lands in Music with its cassette label.</p></div>`;
+  openSheet(bg);
+  bg.querySelectorAll("[data-get]").forEach(b => b.onclick = () => { const c = cs[+b.dataset.get]; grab(b, {ref: c.ref, clean: `${a.artist} - ${a.album}`.replace(/^ - /, ""), route: "music", cat: "music"}); });
+  bg.querySelector("#cswatch").onclick = async e => { const b = e.target;
+    const r = await wantAdd({artist: a.artist, album: a.album, cat: "music", fmt: "cassette", auto: false}, b);
+    if (r) { b.textContent = r.dup ? "Already watching" : "✓ On your Wanted list"; b.disabled = true; } };
+}
+function cassWanted(){
+  const box = $("#csw"); if (!box || !CS.d) return;
+  const ws = CS.d.wanted || [];
+  box.innerHTML = `<section class="rl-want"><h4>${svg("star", 15)} Cassette watch list <small>part of <a href="#/wanted">Wanted</a> · every tracker + Soulseek every 6 h</small></h4>
+    ${ws.length ? ws.slice(0, 3).map(w => `<a class="rl-wr" href="#/wanted"><div class="rl-wn"><b>${esc(w.name)}</b></div>${w.state === "checking" ? `<span class="rl-st chk"><span class="spin"></span> checking</span>`
+      : w.grabbed ? `<span class="rl-st got">✓ grabbed ${ago(new Date(w.grabbed.t * 1000))} ago</span>` : w.nhits ? `<span class="rl-st fnd">${w.nhits} found →</span>`
+      : `<span class="rl-st">not out there yet${w.last ? ` · checked ${ago(new Date(w.last * 1000))} ago` : ""}</span>`}<span class="rl-st">${w.auto ? "auto-grab on" : "auto-grab off"}</span></a>`).join("") + (ws.length > 3 ? `<a class="rl-link" href="#/wanted" style="display:block;padding:8px 0">See all ${ws.length} on Wanted →</a>` : "") : `<div class="dim small">No cassettes on your Wanted list yet.</div>`}
+    <form class="rl-add" id="csadd"><input id="csaa" placeholder="Artist" aria-label="Artist" autocomplete="off"><input id="csat" placeholder="Album, or a Discogs link" aria-label="Album or Discogs link" autocomplete="off" required><button class="primary">Watch for a cassette</button></form></section>`;
+  $("#csadd").onsubmit = async e => { e.preventDefault(); const t = $("#csat").value.trim(); if (!t) return;
+    const r = await wantAdd({artist: $("#csaa").value.trim(), album: t, cat: "music", fmt: "cassette", auto: true}, e.submitter); if (r) cassPull(true); };
+}
+
+// ---------------------------------------------------------------- processing ETA (2026-11-27): organizer + Tape Lab (Colab)
+const fmtLeft = s => s == null ? "" : s < 90 ? "under 2 min" : s < 3600 ? `~${Math.round(s / 60)} min` : `~${Math.floor(s / 3600)} h ${String(Math.round(s % 3600 / 60)).padStart(2, "0")} min`;
+const clockAt = t => t ? new Date(t * 1000).toLocaleTimeString([], {hour: "2-digit", minute: "2-digit"}) : "";
+const ORG_KIND = {music: "importing into Navidrome (tags + cover)", dsd: "converting reel DSD to FLAC 24/176.4", video: "filing into Plex", file: "filing"};
+const ORG_STEP = {subtitles: "Fetching subtitles", sports: "Filing sports games", postimport: "Covers and DR measurement", origin: "Origin labels", navidrome: "Navidrome rescan"};
+const TL_PHASE_CNT = {upload: (c, n) => `${c.uploaded} of ${n} uploaded`, refs: (c, n) => `${c.refs} of ${n} tracks`, measure: (c, n) => `track ${Math.max(1, c.measured)} of ${n}`, render: (c, n) => `${c.rendered} of ${n} rebuilt`};
+function orgEta(o, now){
+  let left = 0, total = 0;
+  for (const x of [...(o.items || []), ...(o.post || [])]) {
+    total += x.est || 0;
+    if (x.state === "waiting") left += x.est || 0;
+    else if (x.state === "running") left += Math.max((x.est || 0) * 0.1, (x.est || 0) - (now - (x.t0 || now)));
+  }
+  return {left, pct: total ? Math.min(0.99, Math.max(0.01, 1 - left / total)) : 0};
+}
+function procHtml(d){
+  if (!d) return "";
+  const now = d.now, o = d.organizer || {}, t = d.tapelab || {};
+  let h = "";
+  if (o.state === "running") {
+    const e = orgEta(o, now), items = o.items || [], cur = items.find(x => x.state === "running");
+    const i = items.filter(x => x.state === "done").length + (cur ? 1 : 0);
+    const step = (o.post || []).find(x => x.state === "running");
+    const what = cur ? `<b>${esc(cur.name)}</b><small>${esc(ORG_KIND[cur.kind] || "filing")}${items.length > 1 ? ` · item ${i} of ${items.length}` : ""}</small>`
+      : step ? `<b>${esc(ORG_STEP[step.name] || step.name)}</b><small>after the downloads · step ${(o.post || []).indexOf(step) + 1} of ${(o.post || []).length}</small>` : `<b>Getting started</b><small>checking the download folders</small>`;
+    h += `<div class="pcard"><div class="phead"><i class="busy">${svg("sync", 18)}</i><span><b>Organizer${o.force ? " · Sync" : ""}</b><small>${fmtLeft(e.left)} left · done ~${clockAt(now + e.left)}</small></span></div>
+      <div class="pnow">${what}</div><div class="pbar" role="progressbar" aria-valuenow="${Math.round(e.pct * 100)}" aria-valuemin="0" aria-valuemax="100"><i style="width:${(e.pct * 100).toFixed(1)}%"></i></div>
+      ${items.length > 1 || (o.post || []).length ? `<div class="psteps">${items.map(x => `<span class="${x.state}">${esc(x.name.length > 38 ? x.name.slice(0, 36) + "…" : x.name)}</span>`).join("")}${(o.post || []).map(x => `<span class="${x.state}">${esc(ORG_STEP[x.name] || x.name)}</span>`).join("")}</div>` : ""}</div>`;
+  } else if (o.state === "done" && o.finished && now - o.finished < 900 && (o.items || []).length) {
+    h += `<div class="pmini">${svg("sync", 15)} Organizer finished ${ago(new Date(o.finished * 1000))} ago · ${(o.items || []).filter(x => x.state === "done").length} item(s) in ${fmtLeft(o.finished - o.started).replace("~", "")}</div>`;
+  }
+  const run = t.running || [], q = t.queue || [];
+  if (run.length || q.length) {
+    h += `<div class="pcard"><div class="phead"><i class="tl ${run.length ? "busy" : ""}">${svg("reel", 18)}</i><span><b>Tape Lab · Google Colab</b><small>speed, drift, azimuth and EQ for analog rips${t.all_done ? ` · all done ~${clockAt(t.all_done)}` : ""}</small></span></div>
+      ${run.map(x => { const left = x.finish ? Math.max(0, x.finish - now) : x.left; const cnt = TL_PHASE_CNT[x.phase] ? TL_PHASE_CNT[x.phase](x.counts || {}, x.tracks) : "";
+        return `<div class="pnow"><b>${esc(x.name)}</b><small>${esc(x.label || x.phase)}${cnt ? " · " + cnt : ""}${x.retries ? ` · ${x.retries} Colab retr${x.retries > 1 ? "ies" : "y"}` : ""}</small></div>
+        <div class="pbar"><i style="width:${((x.pct || 0) * 100).toFixed(1)}%"></i></div>
+        <div class="pmeta">${x.error ? `<span class="bad">⚠ ${esc(x.error)}</span>` : `${fmtLeft(left)} left · done ~${clockAt(x.finish)}`}${x.tracks ? ` · ${x.tracks} tracks${x.sr ? `, ${Math.round(x.sr / 1000)} kHz` : ""}` : ""}</div>`; }).join("")}
+      ${q.length ? `<div class="pq">${q.map((x, k) => `<div class="pqr"><span class="pqn">${k + 1}</span><span class="pqt"><b>${esc(x.name)}</b><small>${esc(x.phase === "waiting" ? "next, waiting for the GPU" : x.label || "Queued")}${x.est ? ` · takes ~${Math.round(x.est / 60)} min` : ""}</small></span><span class="pqe">${x.finish ? "done ~" + clockAt(x.finish) : ""}</span></div>`).join("")}</div>` : ""}
+      <div class="pnote dim small">Estimates learn from every finished run; the first runs are rough.</div></div>`;
+  }
+  const rec = (t.recent || []).filter(r => r.finished && now - r.finished < 86400);
+  if (rec.length && !run.length) h += `<div class="pmini">${svg("reel", 15)} Tape Lab: ${rec.slice(0, 3).map(r => `${esc(r.name)} <span class="pst ${r.state}">${r.state}</span>`).join(" · ")}</div>`;
+  h += jobsHtml(d);
+  return h;
+}
+// every background job on the server (HOST_TOOLS: jobs-status.json written by the host)
+const fmtJobDur = s => s < 60 ? `${Math.round(s)} s` : s < 3600 ? `${Math.round(s / 60)} min` : `${Math.floor(s / 3600)} h ${String(Math.round(s % 3600 / 60)).padStart(2, "0")} min`;
+function jobsHtml(d){
+  const J = d.jobs || {}, js = J.jobs || [];
+  if (!J.updated) return "";
+  const stale = d.now - J.updated > 120, ramUsed = (J.ram_total_mb - J.ram_free_mb) / 1024;
+  return `<div class="pcard"><div class="phead"><i class="${js.length ? "busy" : ""}">${svg("sync", 18)}</i><span><b>Server jobs · ${js.length || "none"}</b><small>RAM ${ramUsed.toFixed(1)} of ${(J.ram_total_mb / 1024).toFixed(0)} GB used · load ${(J.load || [0])[0].toFixed(1)} on ${J.cores} cores${stale ? " · ⚠ not updating" : ""}</small></span></div>
+    ${js.length ? `<div class="pq">${js.map(j => `<div class="pqr jrow"><span class="pqt"><b>${esc(j.title)}</b><small>${esc([j.detail, j.progress].filter(Boolean).join(" · "))}</small>
+      ${j.pct != null ? `<div class="pbar jbar"><i style="width:${(j.pct * 100).toFixed(1)}%"></i></div>` : ""}
+      <small class="jmeta">CPU ${j.cpu}% · RAM ${j.ram_mb >= 1024 ? (j.ram_mb / 1024).toFixed(1) + " GB" : j.ram_mb + " MB"} · running ${fmtJobDur(j.elapsed)}${j.low_prio ? " · low priority" : ""}</small></span>
+      <span class="pqe">${j.finish ? `${fmtLeft(Math.max(0, j.finish - d.now))}<br><small>done ~${clockAt(j.finish)}</small>` : ""}</span></div>`).join("")}</div>` : `<div class="pnote dim small">Nothing running in the background.</div>`}</div>`;
+}
+let PROC = null;
+async function pollProc(){ try { PROC = await api("/api/x/procstatus"); } catch {} return PROC; }
+
+
+// ---------------------------------------------------------------- artwork + clean names (2026-11-28)
+// music = the cover of that exact format (vinyl / cassette / reel / CD), films and TV = the poster; /api/x/art (art.py)
+const artFmt = s => { s = String(s || ""); return /reel|r2r|\bips\b|quad reel/i.test(s) ? "reel" : /cassette|\bmc\b|\btape\b/i.test(s) ? "cassette"
+  : /vinyl|\blp\b/i.test(s) ? "vinyl" : /\bsacd\b/i.test(s) ? "sacd" : /\bcd\b/i.test(s) ? "cd" : ""; };
+const artKind = r => ({movies: "movie", tv: "tv", anime: "tv"})[r] || (r === "music" || r === "audiobooks" ? "music" : "");
+function artImg(kind, name, fmt){
+  if (!kind) return `<span class="part none">${svg("download", 18)}</span>`;
+  const q = new URLSearchParams({kind, n: name || "", fmt: fmt || ""});
+  return `<img class="part ${kind === "music" ? "sq" : "po"}" loading="lazy" alt="" src="/api/x/art?${esc(q.toString())}" onerror="this.outerHTML='<span class=&quot;part none ${kind === "music" ? "sq" : "po"}&quot;></span>'">`;
+}
+const TECH_RX = /(?:^|[\s\-_.])(?:FLAC|MP3|ALAC|WAV|AIFF|DSD\d*|SACD|AAC|OGG|OPUS|\d{2,3}\s?kbps|\d{2}\s?-?bit|\d{2,3}(?:[.,]\d)?\s?khz|\d{2}[-_/]\d{2,3}(?:\.\d)?|web(?:-?dl)?|vinyl\s?rip|cd\s?rip|tape\s?rip|lossless|hi-?res|remaster(?:ed)?|deluxe|r2r|\d{1,2}(?:\.\d)?\s?ips)\b/i;
+function cleanMusic(n){
+  n = String(n || "");
+  while (/^\s*[\[(][^\])]*[\])]\s*-?\s/.test(n)) n = n.replace(/^\s*[\[(][^\])]*[\])]\s*-?\s*/, "");   // leading genre tags, even "[SOUL-FUNK)"
+  n = n.replace(/\[[^\]]*\]|\{[^}]*\}/g, " ");
+  const y = ((n.match(/\((?:19|20)\d\d\)/) || n.match(/\b(?:19|20)\d\d\b/) || [""])[0]).replace(/\D/g, "");
+  n = n.replace(/\([^)]*\)/g, " ").replace(/_/g, " ");
+  const m = n.match(TECH_RX); if (m && /[A-Za-z]{2}/.test(n.slice(0, m.index))) n = n.slice(0, m.index);
+  const p = n.split(/\s+[-–]\s+/).map(x => x.replace(/^[\s\-.,]+|[\s\-.,]+$/g, "")).filter(x => x && !/^(19|20)\d\d$/.test(x));
+  const a = p.length > 1 ? p[0].replace(/^["']+|["']+$/g, "") : "", t = (p.length > 1 ? p.slice(1).join(" - ") : p[0] || "").replace(/^(19|20)\d\d\s+/, "").replace(/\s+/g, " ").replace(/^["'\s]+|["'\s]+$/g, "");
+  return (a ? a + " - " : "") + t + (y ? ` (${y})` : "");
+}
+function cleanVideo(n){
+  n = String(n || "").replace(/\[[^\]]*\]|\{[^}]*\}/g, " ").replace(/\.(mkv|mp4|avi|ts|m4v)$/i, "");
+  if ((n.match(/\./g) || []).length >= 2 && !/\s/.test(n.trim())) n = n.replace(/\./g, " ");
+  n = n.replace(/_/g, " ").replace(/\((?!\s*(?:19|20)\d\d\s*\))[^)]*\)/g, " ");
+  const ep = n.match(/\bS(\d{1,2})E(\d{1,3})\b/i), ym = n.match(/\(?\b((?:19|20)\d\d)\b\)?/);
+  const cut = Math.min(...[ep, ym].filter(Boolean).map(m => m.index), n.length);
+  let t = n.slice(0, cut).split(/\b(?:2160p|1080p|720p|480p|4k|uhd|web[- ]?dl|webrip|bluray|blu-ray|bdrip|remux|hdtv|dvdrip|x26[45]|h ?26[45]|hevc)\b/i)[0];
+  t = t.replace(/\s+/g, " ").replace(/^[\s\-.("']+|[\s\-.("']+$/g, "");
+  return t + (ym ? ` (${ym[1]})` : "") + (ep ? ` · S${ep[1].padStart(2, "0")}E${ep[2].padStart(2, "0")}` : "");
+}
+const cleanName = (n, kind) => kind === "movie" || kind === "tv" ? cleanVideo(n) : kind === "music" ? cleanMusic(n) : String(n || "").replace(/\[[^\]]*\]|\{[^}]*\}/g, " ").replace(/\s+/g, " ").trim();
+function pgDownloads(dl){
+  if (!dl) return "";
+  const act = dlItems(dl).filter(x => x.grp === "active");
+  if (!act.length) return "";
+  return `<h2 class="sech">Downloads <small class="dim">${act.length}</small></h2><div class="pcard pq">${act.slice(0, 12).map(x => {
+      const kind = artKind(x.route), name = cleanName(x.title, kind), pct = Math.max(0, Math.min(1, x.progress || 0));
+      const eta = x.eta && x.eta > 0 && x.eta < 8640000 ? x.eta : null;
+      return `<div class="pqr part-row">${artImg(kind, x.title, artFmt(x.title))}<span class="pqt"><b>${esc(name)}</b>
+        <small>${esc(x.state || "")}${eta ? ` · ${fmtLeft(eta)} left · done ~${clockAt(Date.now() / 1000 + eta)}` : ""}</small>
+        <div class="pbar jbar"><i style="width:${(pct * 100).toFixed(1)}%"></i></div></span><span class="pqe"><b>${(pct * 100).toFixed(0)}%</b></span></div>`; }).join("")}
+      ${act.length > 12 ? `<a class="pnote dim small" href="#/downloads" style="display:block">+ ${act.length - 12} more on Downloads →</a>` : ""}</div>`;
+}
+
+// ---------------------------------------------------------------- Progress page (HOST_TOOLS=1)
+// Everything the server is working on, in one place: Tape Lab (running / next / done / needs a look), the Plex watchlist and
+// followed TV shows, and every background job. Data: /api/x/procstatus (refreshed every 10 s while the page is open).
+const PG_STATE = {done: "In the library", review: "In the library · worth a listen", queued: "Queued", running: "Working on it", error: "Failed"};
+function pgTime(t){ if (!t) return ""; const d = new Date(t * 1000), now = new Date(); return d.toDateString() === now.toDateString() ? clockAt(t) : d.toLocaleDateString([], {weekday: "short"}) + " " + clockAt(t); }
+function pgNote(n){
+  n = String(n || "");
+  if (/damaged/.test(n)) return "A file in this album is damaged — a new copy is on Wanted (auto-download)";
+  if (/best of/.test(n)) return n.replace(/^best of: /, "Best version per track: ").replace(/; refining (\d+) track\(s\)/, " · $1 track(s) get a second speed pass");
+  if (/redo/.test(n)) return "Redo on the vinyl model (speed + tone, no azimuth)";
+  if (/^\d+\/\d+ tracks rebuilt/.test(n)) return n.replace(/;.*$/, "").replace("tracks rebuilt", "tracks rebuilt and verified");
+  return n.replace(/flags?: .*/, "").slice(0, 160);
+}
+
+// Tape Lab queue edits (move the order, pause, delete). The page shows the change at once (PG_EDIT) until
+// the server's own queue view catches up; /api/x/tlorder -> tapelab-order.json -> your host runner.
+let PG_EDIT = {order: null, hide: new Set(), t: 0}, pgAll = false;
+function pgQueue(nx){
+  if (Date.now() - PG_EDIT.t > 120000) { PG_EDIT = {order: null, hide: new Set(), t: 0}; PG_RETRY.clear(); }
+  let list = nx.filter(x => !PG_EDIT.hide.has(x.name));
+  if (PG_EDIT.order) {
+    const rank = new Map(PG_EDIT.order.map((n, i) => [n, i]));
+    const srv = list.map(x => x.name).join("|"), want = PG_EDIT.order.filter(n => list.some(x => x.name === n)).join("|");
+    if (srv === want) PG_EDIT.order = null;
+    else list = list.slice().sort((a, b) => (rank.has(a.name) ? rank.get(a.name) : 1e6) - (rank.has(b.name) ? rank.get(b.name) : 1e6));
+  }
+  return list;
+}
+async function pgQueueAct(btn){
+  const op = btn.dataset.tl, name = btn.dataset.n, list = pgQueue((PROC && PROC.tapelab && PROC.tapelab.queue) || []).map(x => x.name);
+  const i = list.indexOf(name);
+  try {
+    if (op === "top" || op === "up" || op === "down" || op === "bottom") {
+      if (i < 0) return;
+      list.splice(i, 1);
+      list.splice(op === "top" ? 0 : op === "bottom" ? list.length : op === "up" ? Math.max(0, i - 1) : Math.min(list.length, i + 1), 0, name);
+      PG_EDIT.order = list; PG_EDIT.t = Date.now();
+      await api("/api/x/tlorder", {op: "order", order: list});
+    } else if (op === "delete") {
+      if (!confirm(`Remove “${cleanMusic(name)}” from the Tape Lab queue?`)) return;
+      PG_EDIT.hide.add(name); PG_EDIT.t = Date.now();
+      await api("/api/x/tlorder", {op: "delete", name});
+    } else if (op === "retry") {
+      PG_RETRY.add(name); PG_EDIT.t = Date.now();
+      await api("/api/x/tlorder", {op: "retry", name}); toast(`“${cleanMusic(name)}” is first in the Tape Lab queue again`);
+    } else if (op === "pause" || op === "resume") {
+      PG_EDIT.hide.add(op === "pause" ? name : "");
+      PG_PAUSED[op === "pause" ? "add" : "delete"](name); PG_EDIT.t = Date.now();
+      await api("/api/x/tlorder", {op, name});
+    }
+  } catch (e) { toast(e.message); }
+  const el = $("#pg"); if (el && PROC) { const h = progressHtml(PROC, PG_DL); el._h = h; el.innerHTML = h; }
+}
+let PG_PAUSED = new Set(), PG_DL = null, PG_RETRY = new Set(), PG_DRAG = false;
+// drag to reorder the Tape Lab queue : hold ≡, move, release
+function pgDragStart(ev, handle){
+  const row = handle.closest(".pqr"), box = row && row.parentElement; if (!row || !box) return;
+  PG_DRAG = true; row.classList.add("dragging");
+  const yOf = e => (e.touches && e.touches[0] ? e.touches[0].clientY : e.clientY);
+  const move = e => {
+    e.preventDefault();
+    const y = yOf(e), rows = [...box.querySelectorAll(".pqr[data-qn]")].filter(r => r !== row);
+    const after = rows.find(r => { const bb = r.getBoundingClientRect(); return y < bb.top + bb.height / 2; });
+    after ? box.insertBefore(row, after) : (rows.length ? box.insertBefore(row, rows[rows.length - 1].nextSibling) : 0);
+    if (y < 70) scrollBy(0, -14); else if (y > innerHeight - 70) scrollBy(0, 14);
+  };
+  const up = async () => {
+    ["pointermove", "touchmove", "mousemove"].forEach(t => document.removeEventListener(t, move));
+    ["pointerup", "pointercancel", "touchend", "touchcancel", "mouseup"].forEach(t => document.removeEventListener(t, up));
+    row.classList.remove("dragging");
+    const shown = [...box.querySelectorAll(".pqr[data-qn]")].map(r => r.dataset.qn);
+    const all = pgQueue((PROC && PROC.tapelab && PROC.tapelab.queue) || []).map(x => x.name);
+    const order = shown.concat(all.filter(n => !shown.includes(n)));
+    PG_EDIT.order = order; PG_EDIT.t = Date.now(); PG_DRAG = false;
+    try { await api("/api/x/tlorder", {op: "order", order}); toast("Queue order saved"); } catch (e) { toast(e.message); }
+    const el = $("#pg"); if (el && PROC) { const h = progressHtml(PROC, PG_DL); el._h = h; el.innerHTML = h; }
+  };
+  ["pointermove", "touchmove", "mousemove"].forEach(t => document.addEventListener(t, move, {passive: false}));
+  ["pointerup", "pointercancel", "touchend", "touchcancel", "mouseup"].forEach(t => document.addEventListener(t, up));
+}
+const tlBtns = (n, k, last) => `<span class="tlbs">
+  <button class="tlb" data-tl="top" data-n="${esc(n)}" title="Move to the top" ${k === 0 ? "disabled" : ""}>⤒</button>
+  <button class="tlb" data-tl="up" data-n="${esc(n)}" title="Move up" ${k === 0 ? "disabled" : ""}>▲</button>
+  <button class="tlb" data-tl="down" data-n="${esc(n)}" title="Move down" ${last ? "disabled" : ""}>▼</button>
+  <button class="tlb" data-tl="pause" data-n="${esc(n)}" title="Pause (skip it until you resume)">⏸</button>
+  <button class="tlb bad" data-tl="delete" data-n="${esc(n)}" title="Remove from the queue">✕</button></span>`;
+
+function progressHtml(d, dl){
+  if (!d) return `<div class="empty"><span class="spin"></span></div>`;
+  const now = d.now, t = d.tapelab || {}, Q = ((d.queue || {}).items || []).filter(x => x.state !== "removed"), W = d.watchers || {}, WV = d.wanted_video || [];
+  const cnt = s => Q.filter(x => x.state === s).length;
+  const doneN = cnt("done") + cnt("review"), queuedN = cnt("queued"), total = Q.length;
+  const pct = total ? doneN / total : 0;
+  const C = d.ctl || {}, tlPaused = !!(C.tapelab && C.tapelab.paused_all), myRes = (C.results || []);
+  let h = (C.cards && C.cards.length ? `<h2 class="sech">Needs you <small class="dim">${C.cards.length} · <a href="#/settings">all in Settings</a></small></h2><div class="pcard pq">${C.cards.slice(0, 5).map(cardHtml).join("")}</div>` : "")
+;
+  h += `<section class="pcard pg-sum"><div class="phead"><i class="tl ${(t.running || []).length ? "busy" : ""}">${svg("reel", 18)}</i><span><b>Tape Lab</b>
+      <small>${doneN} of ${total} albums done · ${queuedN} queued${t.all_done && !tlPaused ? ` · all done ~${pgTime(t.all_done)}` : ""}</small></span>${tlPaused ? `<span class="pausedtag">PAUSED</span><button class="ib" data-tla="start" title="Start">▶</button>` : `<button class="ib" data-tla="pause" title="Pause">⏸</button>`}<button class="ib bad" data-tla="stop" title="Stop now">■</button></div>
+    <div class="pbar"><i style="width:${(pct * 100).toFixed(1)}%"></i></div></section>` + pgDownloads(dl);
+  const run = t.running || [];
+  if (run.length) h += `<h2 class="sech">Now</h2>` + run.map(x => { const left = x.finish ? Math.max(0, x.finish - now) : x.left;
+      const cnt2 = TL_PHASE_CNT[x.phase] ? TL_PHASE_CNT[x.phase](x.counts || {}, x.tracks) : "";
+      const qi = Q.find(y => y.name === x.name) || {};
+      return `<div class="pcard"><div class="pnow-art">${artImg("music", x.name, artFmt(qi.medium || x.name))}<div class="pnow" style="flex:1;min-width:0"><b class="alink" data-album="${esc(x.name)}">${esc(cleanMusic(x.name))}</b><small>${esc(qi.medium || "")} · ${esc(qi.lane === "Colab" ? "Google Colab" : "this server")} · ${esc(x.label || x.phase)}${cnt2 ? " · " + cnt2 : ""}</small>
+        <div class="pbar"><i style="width:${((x.pct || 0) * 100).toFixed(1)}%"></i></div>
+        <div class="pmeta">${x.error ? `<span class="bad">⚠ ${esc(x.error)}</span>` : `${Math.round((x.pct || 0) * 100)}% · ${fmtLeft(left)} left · done ~${clockAt(x.finish)}`}</div></div></div></div>`; }).join("");
+  const nx = pgQueue(t.queue || []), shown = pgAll ? nx : nx.slice(0, 8);
+  if (nx.length) h += `<h2 class="sech">Next <small class="dim">${nx.length} · hold ≡ and drag to reorder</small></h2><div class="pcard pq" id="pgnext">${shown.map((x, k) =>
+      `<div class="pqr part-row" data-qn="${esc(x.name)}"><span class="drag" data-n="${esc(x.name)}" title="Hold and drag">≡</span><span class="pqn">${k + 1}</span>${artImg("music", x.name, artFmt((Q.find(y => y.name === x.name) || {}).medium || x.name))}<span class="pqt"><b>${esc(cleanMusic(x.name))}</b><small>${esc(x.phase === "waiting" ? "next, waiting" : "queued")}${x.est ? ` · ~${Math.round(x.est / 60)} min` : ""}</small></span><span class="pqe">${x.finish ? "~" + pgTime(x.finish) : ""}</span>${tlBtns(x.name, k, k === nx.length - 1)}</div>`).join("")}
+      ${nx.length > 8 ? `<button class="more" id="pgall" style="margin:8px 0 0">${pgAll ? "Show fewer" : `Show all ${nx.length}`}</button>` : ""}</div>`;
+  const pz = Q.filter(x => x.state === "paused" || (PG_PAUSED.has(x.name) && x.state === "queued"));
+  if (pz.length) h += `<h2 class="sech">Paused <small class="dim">${pz.length} · skipped until you resume</small></h2><div class="pcard pq">${pz.map(x =>
+      `<div class="pqr part-row paused"><span class="pst">⏸</span>${artImg("music", x.name, artFmt(x.medium || x.name))}<span class="pqt"><b>${esc(cleanMusic(x.name))}</b><small>${esc(x.medium || "")} · paused</small></span>
+        <span class="tlbs"><button class="tlb" data-tl="resume" data-n="${esc(x.name)}" title="Back into the queue">▶ Resume</button><button class="tlb bad" data-tl="delete" data-n="${esc(x.name)}" title="Remove from the queue">✕</button></span></div>`).join("")}</div>`;
+  const fin = Q.filter(x => ["done", "review", "error", "waiting"].includes(x.state) && !PG_RETRY.has(x.name)).sort((a, b) => (a.state === "error" || a.state === "waiting" ? 0 : 1) - (b.state === "error" || b.state === "waiting" ? 0 : 1) || (b.finished || 0) - (a.finished || 0));
+  if (fin.length) h += `<h2 class="sech">Finished <small class="dim">${fin.length}</small></h2><div class="pcard pq">${fin.map(x =>
+      `<div class="pqr part-row"><span class="pst ${x.state}">${x.state === "done" ? "✓" : x.state === "waiting" ? "…" : x.state === "review" ? (/damaged/.test(x.note) ? "!" : "✓?") : "✗"}</span>${artImg("music", x.name, artFmt(x.medium || x.name))}<span class="pqt"><b class="alink" data-album="${esc(x.name)}">${esc(cleanMusic(x.name))}</b>
+        <small>${esc(x.medium || "")}${x.tracks ? ` · ${x.rebuilt}/${x.tracks} tracks rebuilt` : ""} · ${esc(pgNote(x.note))}</small></span><span class="pqe">${pgTime(x.finished)}<br><button class="tlb retry ${x.state === "error" || x.state === "waiting" ? "hot" : ""}" data-tl="retry" data-n="${esc(x.name)}" title="Run Tape Lab on this album again">↻ Try again</button></span></div>`).join("")}</div>`;
+  // watchers
+  const wl = (W.watchlist || []).sort((a, b) => (b.t || 0) - (a.t || 0)), tv = (W.tv || []).sort((a, b) => (b.t || 0) - (a.t || 0));
+  const wv = name => WV.find(w => (w.name || "").toLowerCase().startsWith(String(name || "").toLowerCase()));
+  h += `<h2 class="sech">Plex watchlist <small class="dim">checked every 3 min · 4K first</small></h2><div class="pcard pq">${wl.length ? wl.map(x => {
+      const w = x.in_library ? null : wv(x.title); const st = x.in_library ? "Already in Plex" : x.skipped ? `A ${x.skipped} — films only` : w ? (w.grabbed ? `Downloading: ${w.grabbed.what}` : w.state === "checking" ? "Searching…" : "Searching (no good copy yet)") : "Queued";
+      return `<div class="pqr part-row"><span class="pst ${x.in_library || (w && w.grabbed) ? "done" : ""}">${x.in_library ? "✓" : w && w.grabbed ? "↓" : "…"}</span>${artImg(x.skipped ? "tv" : "movie", `${x.title}${x.year ? " " + x.year : ""}`)}<span class="pqt"><b>${esc(x.title)}${x.year ? ` (${x.year})` : ""}</b><small>${esc(st.replace(/^Downloading: (.*)$/, (m, a) => "Downloading: " + cleanVideo(a)))} · added by ${esc(x.who || "?")}</small></span><span class="pqe">${pgTime(x.t)}</span></div>`; }).join("")
+      : `<div class="pnote dim small">Nothing on the watchlist yet.</div>`}</div>`;
+  h += `<h2 class="sech">TV shows <small class="dim">${esc((W.tv_shows || []).map(s => s.show).join(", "))} · new episodes, Full HD first</small></h2><div class="pcard pq">${tv.length ? tv.map(x => {
+      const w = WV.find(y => y.episode && x.key.endsWith(y.episode)); const st = w ? (w.grabbed ? `Downloading: ${w.grabbed.what}` : "Searching…") : "Queued";
+      return `<div class="pqr part-row"><span class="pst ${w && w.grabbed ? "done" : ""}">${w && w.grabbed ? "↓" : "…"}</span>${artImg("tv", x.key.split("|")[0])}<span class="pqt"><b>${esc(x.key.replace("|", " "))}</b><small>${esc(x.title || "")} · aired ${esc(x.aired || "")} · ${esc(st)}</small></span><span class="pqe">${pgTime(x.t)}</span></div>`; }).join("")
+      : `<div class="pnote dim small">No new episodes so far.</div>`}</div>`;
+  // lyrics re-sync (Whisper) — 2026-11-28
+  const LY = d.lyrics || {};
+  if (LY.updated) {
+    const lr = LY.running || [], todo = LY.todo || [], al = (LY.albums || []).slice().reverse();
+    h += `<h2 class="sech">Lyrics sync (Whisper) <small class="dim">lines aligned to the singing in our files${LY.left_s ? ` · all done ~${pgTime(d.now + LY.left_s)}` : ""}</small></h2>`;
+    h += lr.map(r => `<div class="pcard"><div class="pnow-art">${artImg("music", r.album)}<div class="pnow" style="flex:1;min-width:0"><b>${esc(cleanMusic(r.album))}</b><small>listening to the vocals · ${r.done} of ${r.tracks} tracks · ~${Math.round((LY.sec_per_track || 0) / 60)} min per track</small></div></div>
+      <div class="pbar"><i style="width:${(r.tracks ? r.done / r.tracks * 100 : 0).toFixed(1)}%"></i></div></div>`).join("");
+    if (todo.length) h += `<div class="pcard pq">${todo.slice(0, 6).map((a, k) => `<div class="pqr part-row"><span class="pqn">${k + 1}</span>${artImg("music", a)}<span class="pqt"><b>${esc(cleanMusic(a))}</b><small>queued</small></span></div>`).join("")}${todo.length > 6 ? `<div class="pnote dim small">+ ${todo.length - 6} more albums</div>` : ""}</div>`;
+    if (al.length) h += `<div class="pcard pq">${al.slice(0, 12).map(a => `<details class="lyd"><summary class="pqr part-row"><span class="pst ${a.fail ? "" : "done"}">${a.fail ? a.ok + "/" + (a.ok + a.fail) : "✓"}</span>${artImg("music", a.album)}<span class="pqt"><b>${esc(cleanMusic(a.album))}</b><small>${a.ok} synced${a.fail ? ` · ${a.fail} without lyrics / instrumental` : ""}</small></span><span class="pqe">${esc(a.last || "")}</span></summary>
+      ${a.tracks.map(t => `<div class="pmeta">${t.ok ? "✓" : "–"} ${esc(t.t.replace(/\.flac$/, ""))} <span class="dim">${esc(t.why)}</span></div>`).join("")}</details>`).join("")}</div>`;
+  }
+  h += `<h2 class="sech">Server</h2>` + jobsHtml(d);
+  return h;
+}
+async function viewProgress(){
+  const gen = st.gen;
+  shell("progress");
+  $("#main").innerHTML = `<div id="pg"><div class="empty"><span class="spin"></span></div></div>`;
+  const dragGo = e => { const hd = e.target.closest(".drag"); if (hd && !PG_DRAG) { e.preventDefault(); pgDragStart(e, hd); } };
+  $("#pg").addEventListener("pointerdown", dragGo); $("#pg").addEventListener("touchstart", dragGo, {passive: false});
+  $("#pg").onclick = async e => { const b = e.target.closest("[data-tl]"); if (b) { e.preventDefault(); return pgQueueAct(b); }
+    const al = e.target.closest("[data-album]"); if (al) return openLibAlbum(al.dataset.album);
+    const ta = e.target.closest("[data-tla]");
+    if (ta) { const a = ta.dataset.tla; if (a === "stop" && !confirm("Stop Tape Lab now? The album it is working on goes back to the queue and starts over next time.")) return;
+      ta.disabled = true; await api("/api/x/ctl", {op: "mode", job: "tapelab", mode: a === "start" ? "auto" : "paused"}).catch(er => toast(er.message));
+      if (a === "stop") await ctlRun("tapelab.stop", {}, {toast: "Stopping Tape Lab…"}); else toast(a === "start" ? "Tape Lab started" : "Tape Lab paused — the running album finishes first");
+      if (PROC) { PROC.ctl = PROC.ctl || {}; PROC.ctl.tapelab = {paused_all: a !== "start"}; const el = $("#pg"); const h = progressHtml(PROC, PG_DL); el._h = h; el.innerHTML = h; } return; }
+    const cb = e.target.closest("[data-card]");
+    if (cb) { cb.disabled = true; try { await api("/api/x/ctl", {op: "decide", card: cb.dataset.card, choice: cb.dataset.choice}); toast("OK — it runs on the job's next pass"); } catch (er) { toast(er.message); } return; }
+    if (e.target.closest("#pgall")) { pgAll = !pgAll; const el = $("#pg"); if (PROC) { const h = progressHtml(PROC, PG_DL); el._h = h; el.innerHTML = h; } } };
+  const tick = async () => {
+    if (!alive(gen)) return;
+    const [d, dl] = await Promise.all([pollProc(), pollDlCount()]);
+    if (!alive(gen)) return;
+    PG_DL = dl; if (d) { const pz = ((d.queue || {}).items || []).filter(x => x.state === "paused").map(x => x.name); PG_PAUSED = new Set([...pz, ...[...PG_PAUSED].filter(n => Date.now() - PG_EDIT.t < 120000)]); }
+    const html = progressHtml(d, dl); const el = $("#pg");
+    if (el && el._h !== html && !PG_DRAG) { el._h = html; el.innerHTML = html; }
+    later(tick, document.hidden ? 30000 : 10000);
+  };
+  tick();
+}
+
+// ---------------------------------------------------------------- Control panel (HOST_TOOLS=1)
+// Every job has a button. A press is a request file -> host control-run.py (whitelisted actions only) -> results the page polls.
+// API: /api/x/ctl (ctl.py). Album sheet = everything you can do to one album; Settings tab = jobs, rules, services, history.
+const CTLS = {active: new Map()};            // result id -> last seen result (for the badge + toasts)
+const RUNNING = s => ["queued", "waiting", "running"].includes(s);
+const resText = r => { const l = (r.lines || []).slice().reverse(); const res = l.find(x => /^RESULT /.test(x)); return (res ? res.slice(7) : l.find(x => !/^NEWDIR /.test(x)) || "").slice(0, 220); };
+const RSTATE = {queued: ["Waiting to start", ""], waiting: ["Waiting for the job before it", ""], running: ["Working on it", "run"], done: ["Done", "ok"], failed: ["Didn't work", "bad"], cancelled: ["Cancelled", ""]};
+async function ctlRun(action, args = {}, opt = {}){
+  if (opt.ask && !confirm(opt.ask)) return null;
+  try {
+    const r = await api("/api/x/ctl", {op: "run", action, args, confirm: !!opt.ask});
+    if (r.id) { CTLS.active.set(r.id, {state: "queued"}); ctlWatch(r.id); }
+    toast(opt.toast || "Started — you can close this, it keeps going");
+    return r.id || true;
+  } catch (e) { if (e.message !== "login") toast(e.message); return null; }
+}
+// one poller for every press: updates any element showing that press, toasts when it finishes
+let ctlT = null;
+function ctlWatch(id){ if (id) CTLS.active.set(id, CTLS.active.get(id) || {state: "queued"}); clearTimeout(ctlT); ctlT = setTimeout(ctlTick, 1200); }
+async function ctlTick(){
+  const ids = [...CTLS.active.keys()];
+  if (!ids.length) return;
+  let rs = [];
+  try { rs = (await api("/api/x/ctl/results?ids=" + ids.join(","))).results || []; } catch { ctlT = setTimeout(ctlTick, 5000); return; }
+  for (const r of rs) {
+    const was = CTLS.active.get(r.id) || {};
+    document.querySelectorAll(`[data-res="${r.id}"]`).forEach(el => { el.outerHTML = resRow(r); });
+    if (!RUNNING(r.state)) {
+      CTLS.active.delete(r.id);
+      if (RUNNING(was.state || "queued")) toast(`${r.state === "done" ? "✓" : "✗"} ${r.title || ""}${resText(r) ? " — " + resText(r) : ""}`);
+      document.dispatchEvent(new CustomEvent("ctl-done", {detail: r}));
+    } else CTLS.active.set(r.id, r);
+  }
+  ctlBadge();
+  if (CTLS.active.size) ctlT = setTimeout(ctlTick, 1500);
+}
+function ctlBadge(){ const b = $("#ctlc"); if (b) { const n = CTLS.active.size; b.textContent = n; b.style.display = n ? "" : "none"; } }
+function resRow(r){
+  const [lab, cls] = RSTATE[r.state] || [r.state, ""];
+  const run = RUNNING(r.state);
+  return `<div class="cres ${cls}" data-res="${esc(r.id)}"><span class="cst ${cls}">${run ? `<span class="spin sm"></span>` : r.state === "done" ? "✓" : r.state === "failed" ? "!" : "–"}</span>
+    <span class="ctx"><b>${esc(r.title || r.action)}</b><small>${esc(lab)}${resText(r) ? " · " + esc(resText(r)) : ""}</small></span>
+    ${run && r.state !== "queued" ? `<button class="tlb" data-cancel="${esc(r.id)}">Cancel</button>` : r.started ? `<span class="pqe small dim">${pgTime(r.started)}</span>` : ""}</div>`;
+}
+document.addEventListener("click", async e => {
+  const c = e.target.closest("[data-cancel]");
+  if (!c) return;
+  e.preventDefault(); c.disabled = true;
+  try { await api("/api/x/ctl", {op: "cancel", id: c.dataset.cancel}); toast("Cancelling…"); ctlWatch(c.dataset.cancel); } catch (er) { toast(er.message); }
+});
+
+const MED_OF = i => { const m = String((i && i.media) || "").toLowerCase(); return /cassette/.test(m) ? "cassette" : /reel/.test(m) ? "reel" : /vinyl|lp/.test(m) ? "vinyl" : /sacd/.test(m) ? "sacd" : /cd/.test(m) ? "cd" : /digital|web/.test(m) ? "digital" : ""; };
+const MED_NAME = {cassette: "Cassette", reel: "Reel-to-reel", vinyl: "Vinyl", sacd: "SACD", cd: "CD", digital: "Digital"};
+// ---------------------------------------------------------------- Album sheet (lean, 2026-11-30): one album, its facts, its buttons
+async function openLibAlbum(name){
+  const bg = document.createElement("div"); bg.className = "sheet-bg";
+  bg.innerHTML = `<div class="sheet msheet asheet"><button class="x" aria-label="Close">✕</button><div class="asb"><div class="empty"><span class="spin"></span></div></div></div>`;
+  openSheet(bg);
+  bg.querySelector(".x").onclick = () => bg._close ? bg._close() : bg.remove();
+  const box = bg.querySelector(".asb");
+  const load_ = async () => {
+    try { draw(await api("/api/x/ctl/album?n=" + encodeURIComponent(name))); } catch (e) { box.innerHTML = `<div class="empty">${esc(e.message)}</div>`; }
+  };
+  const draw = d => {
+    const i = d.info || {}, med = MED_OF(i) || artFmt(d.name), analog = ["cassette", "reel", "vinyl"].includes(med);
+    const artist = i.artist || "", title = i.album || cleanMusic(d.name), tl = i.tapelab;
+    const facts = [MED_NAME[med], i.label && i.label.replace(/ · DR\d+/, ""), i.dr != null && `DR${i.dr}`, i.quality, i.tracks && `${i.tracks}${i.expected ? "/" + i.expected : ""} tracks`].filter(Boolean).join(" · ");
+    const warn = [!i.cover && "no cover", i.expected && i.complete === false && "incomplete", i.tracks && !i.mbid && "not matched", tl && tl.state === "error" && "Tape Lab failed"].filter(Boolean).join(" · ");
+    let last = (d.actions || [])[0];
+    if (last && !RUNNING(last.state) && Date.now() / 1000 - (last.finished || 0) > 600) last = null;
+    if (last) last = {...last, title: String(last.title || "").split(" · ")[0]};
+    (d.actions || []).filter(r => RUNNING(r.state)).forEach(r => ctlWatch(r.id));
+    const chip = (act, label, cls = "") => `<button class="achip ${cls}" data-act="${act}">${label}</button>`;
+    box.innerHTML = `<div class="ahead">${i.cover ? coverHtml(coverUrl(artist, title), title, artist) : artImg("music", d.name, med)}
+        <div class="ainfo"><h3>${esc(title)}</h3><div class="aart">${esc(artist)}${i.year ? ` · ${i.year}` : ""}</div>
+        <div class="afact">${esc(facts)}</div>${warn ? `<div class="awarn">${esc(warn)}</div>` : ""}</div></div>
+      <div class="ares">${last ? resRow(last) : ""}</div>
+      <div class="achips">${chip("full", "Rescan")}${chip("art", "Artwork")}${chip("retag", "Re-tag")}${chip("dr", "DR")}
+        ${analog || tl ? chip("tapelab", "Tape Lab") : ""}${tl ? chip("revert", "Undo Tape Lab") : ""}${chip("lyrics", "Lyrics")}
+        ${chip("better", "Better copy")}${chip("delete", "Delete", "bad")}</div>`;
+    box.onclick = async e => {
+      const b = e.target.closest("[data-act]"); if (!b) return;
+      const a = b.dataset.act, args = {album: d.name}, opt = {};
+      if (a === "better") { bg._close && bg._close(true); return go(["search"], {q: `${artist} ${title}`, cat: "music"}); }
+      if (a === "retag") { const ref = prompt("MusicBrainz release link (optional — empty = automatic):", ""); if (ref === null) return; if (ref.trim()) args.ref = ref.trim(); }
+      if (a === "tapelab") args.medium = analog ? med : "vinyl";
+      if (a === "revert") opt.ask = `Put the original files of “${title}” back?`;
+      if (a === "delete") opt.ask = `Delete “${title}”? (restorable from Settings)`;
+      b.disabled = true;
+      const id = await ctlRun("album." + a, args, opt);
+      b.disabled = false;
+      if (id && id !== true) box.querySelector(".ares").innerHTML = resRow({id, title: b.textContent, state: "queued", lines: []});
+      if (a === "delete" && id) bg._close && bg._close();
+    };
+  };
+  const onDone = e => { if (!bg.isConnected) return document.removeEventListener("ctl-done", onDone);
+    const r = e.detail, nd = (r.lines || []).find(l => /^NEWDIR /.test(l));
+    if (nd) name = nd.slice(7).split("/").pop();
+    if (!r.args || r.args.album === name || nd) setTimeout(load_, 2500); };
+  document.addEventListener("ctl-done", onDone);
+  await load_();
+}
+
+// ---------------------------------------------------------------- Settings (lean): jobs, rules, services; the rest folded
+async function viewSettings(){
+  const gen = st.gen;
+  shell("settings");
+  $("#main").innerHTML = `<div id="set"><div class="empty"><span class="spin"></span></div></div>`;
+  let d;
+  const MODE = {auto: "Auto", ask: "Ask", paused: "Off"};
+  const pull = async () => {
+    try { d = await api("/api/x/ctl/state"); } catch (e) { if (alive(gen)) $("#set").innerHTML = `<div class="empty">${esc(e.message)}</div>`; return; }
+    if (alive(gen)) draw();
+  };
+  const draw = () => {
+    const el = $("#set"); if (!el) return;
+    const rm = d.rule_meta;
+    el.innerHTML = `
+      ${d.cards.length ? `<h2 class="sech">Needs you</h2><div class="pcard pq">${d.cards.map(cardHtml).join("")}</div>` : ""}
+      <h2 class="sech">Jobs</h2>
+      <div class="lgroup">${d.jobs.map(j => `<div class="lrow setrow"><span><b>${esc(j.name)}</b></span>
+          <div class="seg mini">${j.modes.map(m => `<button class="${d.modes[j.key] === m ? "on" : ""}" data-mode="${m}" data-jk="${j.key}">${MODE[m]}</button>`).join("")}</div>
+          ${j.run === "tapelab" ? `<button class="ib bad" data-tla="stop" title="Stop now">■</button>` : j.run === "wanted" ? `<a class="ib" href="#/wanted" title="Open">›</a>` : `<button class="ib" data-job="${j.run}" title="Run now">↻</button>`}</div>`).join("")}</div>
+      <h2 class="sech">Rules</h2>
+      <div class="lgroup">${Object.entries(rm).map(([k, m]) => m.type === "bool"
+          ? `<label class="lrow setrow"><span><b>${esc(m.label)}</b></span><input type="checkbox" role="switch" data-rule="${k}" ${d.rules[k] ? "checked" : ""}></label>`
+          : `<label class="lrow setrow"><span><b>${esc(m.label)}</b></span><input class="num" type="number" min="1" max="3650" inputmode="numeric" data-rule="${k}" value="${esc(d.rules[k])}"><small class="dim">days</small></label>`).join("")}</div>
+      <h2 class="sech">Services</h2>
+      <div class="achips">
+        <button class="achip" data-svc="sync">Sync libraries</button><button class="achip" data-run="navidrome.scan">Rescan Navidrome</button>
+        <button class="achip" data-run="plex.refresh">Refresh Plex</button><button class="achip" data-svc="sport">Sort sports</button></div>
+      <details class="sfold"><summary>More</summary>
+        <div class="achips">${d.libjobs.map(j => `<button class="achip" data-job="${j.run}">${esc(j.name)}</button>`).join("")}
+          <button class="achip" data-run="navidrome.scan" data-full="1">Navidrome full rescan</button>
+          <button class="achip bad" data-run="navidrome.restart" data-ask="Restart Navidrome?">Restart Navidrome</button>
+          <button class="achip bad" data-run="plex.restart" data-ask="Restart Plex?">Restart Plex</button>
+          <button class="achip bad" data-run="abs.restart" data-ask="Restart Audiobookshelf?">Restart Audiobookshelf</button></div>
+        <div class="achips"><a class="achip" href="#/cassettes">Cassette shelf</a><a class="achip" href="#/reels">Reel shelf</a><a class="achip" href="#/album">Exact pressing</a><a class="achip" href="#/browse">Browse</a></div>
+        ${d.trash.length ? `<div class="lhead">Trash</div><div class="pcard pq">${d.trash.map(t => `<div class="pqr"><span class="pqt"><b>${esc(cleanMusic(t.name))}</b><small>${esc(t.day)}</small></span><button class="tlb" data-restore="${esc(t.path)}">Restore</button></div>`).join("")}</div>` : ""}
+        ${d.history.length ? `<div class="lhead">History</div><div class="pcard pq">${d.history.slice(0, 20).map(h => `<div class="pqr"><span class="pqt"><b>${h.state === "done" ? "✓" : "✗"} ${esc(h.title || h.action)}</b><small>${esc(h.result || "")}</small></span><span class="pqe small dim">${pgTime(h.t)}</span></div>`).join("")}</div>` : ""}
+        <button class="achip bad" id="s-out">Sign out</button></details>`;
+  };
+  $("#set").onclick = async e => {
+    const t = e.target;
+    const m = t.closest("[data-mode]");
+    if (m) { const job = m.dataset.jk, mode = m.dataset.mode; if (d.modes[job] === mode) return;
+      d.modes[job] = mode; draw();
+      try { await api("/api/x/ctl", {op: "mode", job, mode}); toast(`${d.jobs.find(j => j.key === job).name}: ${MODE[mode]}`); } catch (er) { toast(er.message); pull(); } return; }
+    const j = t.closest("[data-job]");
+    if (j) { const k = j.dataset.job; if (k === "sync") return startSync(!!d.rules.subs_on_sync);
+      j.disabled = true; await ctlRun("job.run", {job: k}, k === "sports_expire" ? {ask: `Delete sports games older than ${d.rules.sports_days} days now?`} : {}); j.disabled = false; return; }
+    if (t.closest("[data-tla]")) { if (!confirm("Stop Tape Lab now? The running album goes back to the queue.")) return;
+      await api("/api/x/ctl", {op: "mode", job: "tapelab", mode: "paused"}).catch(() => {}); await ctlRun("tapelab.stop", {}, {toast: "Stopping Tape Lab…"}); return pull(); }
+    const sv = t.closest("[data-svc]"); if (sv) return sv.dataset.svc === "sync" ? startSync(!!d.rules.subs_on_sync) : startSport();
+    const rb = t.closest("[data-run]");
+    if (rb) { rb.disabled = true; await ctlRun(rb.dataset.run, rb.dataset.full ? {full: true} : {}, rb.dataset.ask ? {ask: rb.dataset.ask} : {}); rb.disabled = false; return; }
+    const rs = t.closest("[data-restore]"); if (rs) { rs.disabled = true; if (await ctlRun("album.restore", {trash: rs.dataset.restore})) setTimeout(pull, 3000); return; }
+    const cb = t.closest("[data-card]");
+    if (cb) { cb.disabled = true; try { await api("/api/x/ctl", {op: "decide", card: cb.dataset.card, choice: cb.dataset.choice}); } catch (er) { toast(er.message); } return pull(); }
+    if (t.closest("#s-out")) { if (!confirm("Sign out?")) return; await fetch("/api/logout", {method: "POST"}).catch(() => {}); authLost(); }
+  };
+  $("#set").onchange = async e => {
+    const r = e.target.closest("[data-rule]"); if (!r) return;
+    const value = r.type === "checkbox" ? r.checked : +r.value;
+    try { await api("/api/x/ctl", {op: "rule", key: r.dataset.rule, value}); d.rules[r.dataset.rule] = value; } catch (er) { toast(er.message); }
+  };
+  await pull();
+  const tick = () => { if (!alive(gen)) return; if (!document.hidden && d && d.cards.length) pull(); later(tick, 20000); };
+  later(tick, 20000);
+}
+const CARD_LABEL = {approve: "Approve", skip: "Skip", grab: "Grab", music: "File as music", review: "Send to review", keep: "Keep", delete: "Delete", retry: "Retry", giveup: "Give up", apply: "Apply", original: "Keep original"};
+function cardHtml(c){
+  return `<div class="pqr part-row ccard">${c.art ? artImg(c.art.kind, c.art.n, c.art.fmt) : `<span class="part none">${svg("star", 18)}</span>`}
+    <span class="pqt"><b>${esc(c.title)}</b><small>${esc(c.detail || "")}</small></span>
+    <span class="tlbs">${(c.options || []).map((o, k) => `<button class="tlb ${k === 0 ? "hot" : ""}" data-card="${esc(c.id)}" data-choice="${esc(o)}">${esc(CARD_LABEL[o] || o)}</button>`).join("")}</span></div>`;
+}
+
+// ---------------------------------------------------------------- Wii games (2026-11-29): library + catalog search with covers
+const wiiCover = id => `/api/x/wii/cover?id=${encodeURIComponent(id)}`;
+function wiiTile(g, mode){
+  const img = g.id ? `<img class="wiic" loading="lazy" alt="" src="${wiiCover(g.id)}" onerror="this.style.visibility='hidden'">` : `<span class="wiic none">${svg("download", 22)}</span>`;
+  const sub = mode === "lib" ? `${fmtSize(g.size)} · on the server` : `${esc(g.region || "")}${g.year ? " · " + g.year : ""}${g.have ? " · ✓ downloaded" : ""}`;
+  return `<div class="wiit">${img}<b>${esc(g.title)}</b><small>${sub}</small>${mode === "lib" ? "" : (g.have ? "" : `<button class="tlb wiiget" data-t="${esc(g.title)}">Find &amp; get</button>`)}</div>`;
+}
+async function viewWii(q){
+  shell("home");
+  const gen = st.gen;
+  $("#main").innerHTML = `<h2 class="sech">Wii games</h2>
+    <form class="rl-add" id="wiif"><input id="wiiq" placeholder="Search Wii games (e.g. Mario Kart)" autocomplete="off" value="${esc((q && q.q) || "")}"><button class="primary">Search</button></form>
+    <div id="wiires"></div><h2 class="sech">On the server <small class="dim" id="wiin"></small></h2><div class="wiig" id="wiilib"><div class="empty"><span class="spin"></span></div></div>`;
+  const run = async () => {
+    const t = $("#wiiq").value.trim(); const el = $("#wiires");
+    if (!t) { el.innerHTML = ""; return; }
+    el.innerHTML = `<div class="empty"><span class="spin"></span></div>`;
+    try { const r = await api("/api/x/wii/search?q=" + encodeURIComponent(t)); if (!alive(gen)) return;
+      el.innerHTML = r.results.length ? `<div class="wiig">${r.results.map(g => wiiTile(g, "cat")).join("")}</div>` : `<div class="dim small">Nothing found for “${esc(t)}”.</div>`; } catch (e) { el.innerHTML = `<div class="dim small">${esc(e.message)}</div>`; }
+  };
+  $("#wiif").onsubmit = e => { e.preventDefault(); run(); };
+  $("#main").onclick = e => { const b = e.target.closest(".wiiget"); if (b) go(["search"], {q: b.dataset.t + " Wii", cat: "games"}); };
+  if ($("#wiiq").value) run();
+  try { const r = await api("/api/x/wii/list"); if (!alive(gen)) return;
+    $("#wiin").textContent = r.games.length;
+    $("#wiilib").innerHTML = r.games.length ? r.games.map(g => wiiTile(g, "lib")).join("") : `<div class="dim small">No Wii games downloaded yet.</div>`; } catch (e) { $("#wiilib").innerHTML = `<div class="dim small">${esc(e.message)}</div>`; }
 }
 
 // ---------------------------------------------------------------- home
@@ -831,25 +2060,33 @@ async function viewHome(){
   shell("home");
   if (matchMedia("(hover:hover)").matches) $("#q").focus();
   $("#main").innerHTML = `
-    <div class="hero"><h3>Find anything.</h3><div class="muted">Every torrent indexer and the whole Soulseek network in one search. Downloads go through the right pipeline and land in the right library on their own.</div></div>
-    <h2>Browse by category</h2>
-    <div class="tiles">${META.cats.map(c => `<div class="tile" data-c="${c.key}" style="--c:${CC[c.key] || "#8f7dff"}">${svg(c.icon)}<b>${esc(c.label)}</b><span>→ ${esc(c.dest)}</span></div>`).join("")}</div>
-    <div id="hist"></div><div id="dlsum"></div>
-    <h2>Indexers <small id="ixn"></small></h2><div class="health" id="ix">${healthHtml(META.indexers)}</div>`;
-  document.querySelectorAll(".tile").forEach(t => t.onclick = () => go(t.dataset.c === "music" ? ["music"] : t.dataset.c === "movies" ? ["movies"] : ["browse", t.dataset.c]));
+    <div class="qgrid">${[["#/cassettes", "cassette", "Cassettes", "#ff6b4a"], ["#/reels", "reel", "Reel shelf", "#d8901f"], ["#/album", "disc", "Exact pressing", "#5e5ce6"], ["#/wii", "download", "Wii games", "#e60012"], ["#/wanted", "star", "Wanted", "#ff9f0a"], ["#/browse/sports", "sports", "Sports", "#30d158"]].map(([h, ic, l, c]) =>
+      `<a class="qtile" href="${h}" style="--c:${c}"><i>${svg(ic, 20)}</i><b>${l}</b></a>`).join("")}</div>
+    <div id="hproc"></div><div id="dlsum"></div><div id="hist"></div>
+    <h2 class="sech">Browse</h2>
+    <div class="cgrid">${META.cats.map(c => `<button class="ctile" data-c="${c.key}" style="--c:${CC[c.key] || "#8f7dff"}"><i>${svg(c.icon, 18)}</i><span>${esc(c.label)}</span></button>`).join("")}</div>
+    <details class="ixd"><summary>Indexers <small id="ixn"></small></summary><div class="health" id="ix">${healthHtml(META.indexers)}</div></details>`;
+  document.querySelectorAll(".ctile").forEach(t => t.onclick = () => go(t.dataset.c === "music" ? ["music"] : t.dataset.c === "movies" ? ["movies"] : ["browse", t.dataset.c]));
   try {
     const h = await api("/api/x/history");
     if (h.length) {
-      $("#hist").innerHTML = `<h2>Recent searches <small><a href="#" id="hc">clear</a></small></h2><div class="recent">${h.slice(0, 14).map(x =>
-        `<span class="pill" data-q="${esc(x.q)}" data-c="${esc(x.cat)}">${esc(x.q)}${x.cat !== "all" && CAT[x.cat] ? `<span class="n">${esc(CAT[x.cat].label)}</span>` : ""}</span>`).join("")}</div>`;
-      document.querySelectorAll("#hist .pill").forEach(p => p.onclick = () => go(["search"], {q: p.dataset.q, cat: p.dataset.c}));
+      $("#hist").innerHTML = `<div class="sechrow"><h2 class="sech">Recent</h2><a href="#" id="hc">Clear</a></div><div class="lgroup">${h.slice(0, 6).map(x =>
+        `<button class="lrow rrow" data-q="${esc(x.q)}" data-c="${esc(x.cat)}">${svg("clock", 18)}<span><b>${esc(x.q)}</b>${x.cat !== "all" && CAT[x.cat] ? `<small>${esc(CAT[x.cat].label)}</small>` : ""}</span>${svg("chev", 16)}</button>`).join("")}</div>`;
+      document.querySelectorAll("#hist .rrow").forEach(p => p.onclick = () => go(["search"], {q: p.dataset.q, cat: p.dataset.c}));
       $("#hc").onclick = async e => { e.preventDefault(); await api("/api/x/history", {clear: true}); $("#hist").innerHTML = ""; };
     }
   } catch {}
+  if (META.host) pollProc().then(pr => { const el = $("#hproc"); if (!el || !pr) return; const o = pr.organizer || {}, t = pr.tapelab || {}, run = (t.running || [])[0];
+    const bits = [];
+    if (o.state === "running") { const e = orgEta(o, pr.now); bits.push(`Organizer: ${fmtLeft(e.left)} left (done ~${clockAt(pr.now + e.left)})`); }
+    if (run) bits.push(`Tape Lab: ${esc(run.name)} · ${esc(run.label || "")} · done ~${clockAt(run.finish)}${(t.queue || []).length ? ` · ${t.queue.length} more queued` : ""}`);
+    else if ((t.queue || []).length) bits.push(`Tape Lab: ${t.queue.length} queued`);
+    const nj = ((pr.jobs || {}).jobs || []).length; if (nj) bits.push(`${nj} server job${nj > 1 ? "s" : ""} running`);
+    if (bits.length) el.innerHTML = `<a class="hproc" href="#/progress">${svg("sync", 16)}<span>${bits.join("<br>")}</span>${svg("chev", 14)}</a>`; });
   try {
     const d = await api("/api/x/downloads");
     const act = dlItems(d).filter(x => x.grp === "active");
-    if (act.length) $("#dlsum").innerHTML = `<h2>Downloading now <small><a href="#/downloads">all downloads →</a></small></h2>` +
+    if (act.length) $("#dlsum").innerHTML = `<div class="sechrow"><h2 class="sech">Downloading</h2><a href="#/downloads">See all</a></div>` +
       act.slice(0, 5).map(x => `<div class="dl"><div><div class="n"><span class="badge ${x.src}">${SRCBADGE[x.src] || "TORRENT"}</span>${esc(x.title)}</div><div class="bar"><i style="width:${(x.progress*100).toFixed(1)}%"></i></div></div><div class="stat">${(x.progress*100).toFixed(0)}% ${esc(x.state)}</div></div>`).join("");
   } catch {}
   if (!META.indexers.length) setTimeout(async () => { try { META = await api("/api/x/cats"); CAT = Object.fromEntries(META.cats.map(c => [c.key, c])); const ix = $("#ix"); if (ix) ix.innerHTML = healthHtml(META.indexers); } catch {} }, 8000);
@@ -865,7 +2102,7 @@ async function viewSearch(q){
   const gen = st.gen;
   shell("search", q.q || "", cat, src, vhs);
   st.filters = {}; st.shown = 60; st.open.clear(); st.details = {}; st.sort = "best"; st.results = []; st.sig = null; st.jobH = null;
-  $("#main").innerHTML = `<div class="layout"><aside class="facets" id="facets"></aside><section><div class="status" id="status"></div><div class="mfacets" id="mfacets"></div><div class="toolbar" id="toolbar"></div><div id="list"></div></section></div>`;
+  $("#main").innerHTML = `<div class="layout"><aside class="facets" id="facets"></aside><section>${q.q && !q.lg ? `<div class="wantbar" id="wantbar">Can't find the right copy? <button id="wantadd">☆ Add “${esc(q.q)}” to Wanted</button><span class="dim small">keeps looking every 6 h and grabs it</span></div>` : ""}<div class="status" id="status"></div><div class="mfacets" id="mfacets"></div><div class="toolbar" id="toolbar"></div><div id="list"></div></section></div>`;
   const finder = q.lg ? {lg: q.lg, wk: q.wk || "", dt: q.dt || "", tm: q.tm || ""} : null;
   st.finder = finder;
   if (cat === "sports" && !q.q && !finder) {
@@ -873,11 +2110,12 @@ async function viewSearch(q){
     return;
   }
   if (!q.q && !vhs && !finder) return;
+  const wa = $("#wantadd"); if (wa) wa.onclick = async () => { const r = await wantAdd({q: q.q, cat: CAT[cat] && cat !== "all" ? cat : "music", fmt: vhs ? "vhs" : "any", auto: true}, wa); if (r) wa.textContent = r.dup ? "Already wanted" : "✓ On your Wanted list"; };
   let jid = q.job;
   if (!jid) {
     if (st.job && st.job.state === "running") cancelJob(st.job.id);      // a new search replaces the old one
     $("#list").innerHTML = `<div class="empty"><span class="spin"></span> Searching…</div>`;
-    try { const r = await api("/api/x/search", {q: q.q || "", cat, src, vhs, finder}); jid = r.id;
+    try { const r = await api("/api/x/search", {q: q.q || "", cat, src, vhs, finder, yt: !!load("yt", false)}); jid = r.id;
           if (!alive(gen)) return cancelJob(jid);
           history.replaceState(null, "", link(["search"], {q: finder ? "" : r.q, cat: r.cat, src, vhs: r.vhs ? 1 : "", job: jid, ...(finder || {})}));
           lastHref = location.href;
@@ -946,7 +2184,7 @@ function renderStatus(job){
     ((job.errors || []).filter(e => !slErr || !e.includes(slErr)).length ? `<div class="errline">${job.errors.map(esc).join(" · ")}</div>` : "");
   const sb = $("#stopjob"); if (sb) sb.onclick = () => { cancelJob(job.id); sb.disabled = true; sb.textContent = "Stopping…"; };
 }
-const SRCNAME = {slsk: "Soulseek", torrent: "Torrents", dc: "DC++"}, SRCBADGE = {slsk: "SOULSEEK", torrent: "TORRENT", dc: "DC++"};
+const SRCNAME = {slsk: "Soulseek", torrent: "Torrents", dc: "DC++", yt: "YouTube"}, SRCBADGE = {slsk: "SOULSEEK", torrent: "TORRENT", dc: "DC++", yt: "YOUTUBE"};
 function facetsOf(items){
   const f = {src: {}, cat: {}, tag: {}, tracker: {}};
   for (const it of items) {
@@ -1119,6 +2357,7 @@ function resultHtml(it, idx){
   const lib = it.lib ? `<span class="tag lib" title="${esc(it.lib.path)}">✓ In library</span>` : "";
   let stats;
   if (it.src === "torrent") stats = `<span class="stat seed ${seedCls(it.seeders)}">▲ <b>${it.seeders}</b></span><span class="stat">▼ ${it.peers}</span><span class="stat">${fmtSize(it.size)}</span>${it.files ? `<span class="stat">${it.files} files</span>` : ""}<span class="stat">${esc(it.tracker)}${it.mirrors ? ` +${it.mirrors}` : ""}</span>${it.date ? `<span class="stat">${ago(it.date)}</span>` : ""}`;
+  else if (it.src === "yt") stats = `${it.channel ? `<span class="stat">${esc(it.channel)}</span>` : ""}${it.dur ? `<span class="stat">⏱ ${esc(it.dur)}</span>` : ""}${it.views ? `<span class="stat">${it.views >= 1e6 ? (it.views / 1e6).toFixed(1) + "M" : it.views >= 1e3 ? Math.round(it.views / 1e3) + "k" : it.views} views</span>` : ""}${it.files > 1 ? `<span class="stat">${it.files} videos</span>` : ""}`;
   else if (it.src === "dc") stats = `<span class="stat">${esc(it.user)}${it.sources > 1 ? ` +${it.sources - 1}` : ""}</span><span class="stat ${it.unreachable ? "seed no" : it.slot ? "seed hi" : "seed lo"}" ${it.unreachable ? 'title="Passive user, and we are passive too: open port 21248 on the router to reach them"' : ""}>${it.unreachable ? "passive · can’t connect" : it.slot ? "free slot" : "slots busy"}</span>${it.hub ? `<span class="stat">${esc(it.hub)}</span>` : ""}${it.size ? `<span class="stat">${fmtSize(it.size)}</span>` : ""}<span class="stat">${it.partial ? "folder" : `${it.files} file${it.files > 1 ? "s" : ""}`}</span>`;
   else stats = `<span class="stat">${esc(it.user)}${it.mirrors ? ` +${it.mirrors}` : ""}</span><span class="stat ${it.slot ? "seed hi" : "seed lo"}">${it.locked ? "🔒 locked" : it.slot ? "free slot" : `queue ${it.queue}`}</span>${it.speed ? `<span class="stat">${fmtSpeed(it.speed)}</span>` : ""}<span class="stat">${fmtSize(it.size)}</span><span class="stat">${it.files} file${it.files > 1 ? "s" : ""}</span>`;
   return `<div class="res ${open ? "open" : ""}" data-i="${idx}">
@@ -1144,6 +2383,8 @@ function connHtml(it){
   if (it.cat === "audiobooks" && q) add("E-book version", link(["search"], {q, cat: "books"}));
   if (it.src === "torrent" && q) add("Look on Soulseek", link(["search"], {q, cat: it.cat, src: "slsk"}));
   if (it.src !== "dc" && q) add("Look on DC++", link(["search"], {q, cat: it.cat, src: "dc"}));
+  if (it.src === "yt" && it.url) add("Open on YouTube ↗", it.url, true);
+  if (it.src !== "yt" && q) add("Look on YouTube", link(["search"], {q, cat: it.cat, src: "yt"}));
   if (it.src === "dc" && q) { add("Look on Soulseek", link(["search"], {q, cat: it.cat, src: "slsk"})); add("Look for torrents", link(["search"], {q, cat: it.cat, src: "torrent"})); }
   if (it.src === "slsk") {
     add(`Browse ${it.user}’s shares`, link(["user", it.user]));
@@ -1229,7 +2470,7 @@ async function grab(btn, it, files, prio){
   const cat = routeOf(it);
   btn.disabled = true; const old = btn.textContent; btn.textContent = prio ? "…" : "Sending…";
   try {
-    const r = await api("/api/x/grab", {ref: it.ref, cat, title: it.clean, files, prio: !!prio});
+    const r = await api("/api/x/grab", {ref: it.ref, cat, title: it.clean, files, prio: !!prio, reel: !!it.reel});
     btn.textContent = r.status === "duplicate" ? "Already added" : prio ? "⚡ ✓" : "✓ Sent";
     if (prio) btn.classList.add("on");
     if (!files && it.ref) st.sent[it.ref] = btn.textContent;
@@ -1251,13 +2492,32 @@ async function viewBrowse(cat, q){
   const c = CAT[cat] || {label: "Everything", subs: [], key: "all", icon: "all"};
   const sub = q.sub || "", tracker = q.tracker || "", within = q.q || "";
   m.innerHTML = `<h2>${svg(c.icon, 18)} ${esc(c.label)} <small>${within ? `matching “${esc(within)}”` : "latest releases"} ${c.dest ? "· downloads go to " + esc(c.dest) : ""}</small></h2>
-    <div class="pills" id="subs"><span class="pill ${!sub ? "on" : ""}" data-s="">All ${esc(c.label)}</span>${(c.subs || []).map(s => `<span class="pill ${String(s.id) === sub ? "on" : ""}" data-s="${s.id}">${esc(s.label)}</span>`).join("")}${cat === "movies" || cat === "tv" ? `<a class="pill" href="${link(["search"], {q: "", cat, vhs: 1})}">📼 VHS rips</a>` : ""}${(c.leagues || []).map(l => `<a class="pill ${within === l ? "on" : ""}" href="${link(["browse", cat], {q: l})}">${esc(l)}</a>`).join("")}</div>
+    <div class="pills" id="subs"><span class="pill ${!sub ? "on" : ""}" data-s="">All ${esc(c.label)}</span>${(c.subs || []).map(s => `<span class="pill ${String(s.id) === sub ? "on" : ""}" data-s="${s.id}">${esc(s.label)}</span>`).join("")}${cat === "movies" || cat === "tv" ? `<a class="pill" href="${link(["search"], {q: "", cat, vhs: 1})}">📼 VHS rips</a>` : ""}${cat === "music" ? `<a class="pill ${within.toLowerCase() === "christmas" ? "on" : ""}" href="${link(["browse", "music"], {q: "christmas"})}">🎄 Christmas</a>` : ""}${(c.leagues || []).map(l => `<a class="pill ${within === l ? "on" : ""}" href="${link(["browse", cat], {q: l})}">${esc(l)}</a>`).join("")}</div>
     <div class="toolbar" style="margin-top:8px"><form id="wf" style="display:flex;gap:6px;flex:1;min-width:200px"><input class="filter" id="wq" placeholder="Search within ${esc(c.label)}…" value="${esc(within)}" enterkeyhint="search" autocapitalize="off" autocorrect="off"></form>
       <select id="trk"><option value="">All sites</option></select>
       <select id="bsort"><option value="seeders">Most seeded</option><option value="newest">Newest</option><option value="size">Largest</option><option value="best">Best match</option></select>
       <label><input type="checkbox" id="hd" ${st.hideDead ? "checked" : ""}> hide dead</label></div>
     <div id="list"><div class="empty"><span class="spin"></span> Asking the indexers… (first load of a category takes ~30 s, then it’s cached)</div></div>`;
   document.querySelectorAll("#subs .pill[data-s]").forEach(p => p.onclick = () => go(["browse", cat], {sub: p.dataset.s, tracker, q: within}));
+  if (cat === "games" && ["1030", "1130", "1080", "1110"].includes(sub)) {      // platforms with a GameTDB catalog: covers by genre (2026-11-29)
+    $("#list").insertAdjacentHTML("beforebegin", `<div id="wiipanel"><div class="empty"><span class="spin"></span></div></div>`);
+    const gtile = g => `<div class="wiit gt"><img class="wiic" loading="lazy" alt="" src="${esc(g.cover)}" onerror="this.style.visibility='hidden'"><b>${esc(g.title)}</b><small>${esc(g.year || "")}${g.plat && sub === "1130" ? " · " + esc(g.plat === "wiiu" ? "Wii U" : "Switch") : ""}</small><button class="tlb wiiget" data-t="${esc(g.title)}">Find &amp; get</button></div>`;
+    (async () => { try {
+      const lib = sub === "1030" && !within ? await api("/api/x/wii/list") : {games: []};
+      const r = within ? await api(`/api/x/wii/g/search?sub=${sub}&q=` + encodeURIComponent(within)) : await api(`/api/x/wii/g/shelves?sub=${sub}`);
+      if (!alive(gen) || !$("#wiipanel")) return;
+      const pn = $("#wiipanel");
+      pn.innerHTML = (lib.games.length ? `<h2 class="sech">On the server <small class="dim">${lib.games.length}</small></h2><div class="wiig">${lib.games.map(g => wiiTile(g, "lib")).join("")}</div>` : "")
+        + (within ? `<h2 class="sech">Matching “${esc(within)}”</h2><div class="wiig">${(r.results || []).map(gtile).join("") || '<div class="dim small">Nothing in the catalog.</div>'}</div>`
+          : (r.shelves || []).map(sh => `<section class="shelf" data-g="${esc(sh.genre)}"><div class="shh"><h3>${esc(sh.genre)}</h3><a href="#" class="gall" data-g="${esc(sh.genre)}">See all</a></div><div class="srow gsrow">${sh.games.map(gtile).join("")}</div></section>`).join(""));
+      pn.onclick = async e => {
+        const b = e.target.closest(".wiiget"); if (b) return go(["browse", "games"], {sub, tracker, q: b.dataset.t});
+        const al = e.target.closest(".gall"); if (al) { e.preventDefault(); const sec = al.closest(".shelf");
+          const d = await api(`/api/x/wii/g/genre?sub=${sub}&g=` + encodeURIComponent(al.dataset.g));
+          sec.querySelector(".srow").outerHTML = `<div class="wiig">${d.results.map(gtile).join("")}</div>`; al.remove(); }
+      };
+    } catch (e) { const w = $("#wiipanel"); if (w) w.innerHTML = ""; } })();
+  }
   if (cat === "sports") { $("#subs").insertAdjacentHTML("beforebegin", finderHtml({lg: "NFL"}) + sportCard()); bindFinder(); paintSport(); }
   $("#wf").onsubmit = e => { e.preventDefault(); go(["browse", cat], {sub, tracker, q: $("#wq").value.trim()}); };
   let data;
@@ -1344,7 +2604,9 @@ function dlItems(d){
     grp: x.state === "Done" ? "done" : BAD_SL.includes(x.state) ? "bad" : "active", when: x.added || 0}));
   const dc = (d.dc || []).map(x => ({...x, src: "dc", title: x.folder || "DC++ download", key: "d" + x.id,
     grp: x.state === "Done" ? "done" : x.state === "Failed" ? "bad" : "active", when: x.added || 0}));
-  return [...tor, ...sl, ...dc].sort((a, b) => b.when - a.when);
+  const yt = (d.yt || []).map(x => ({...x, src: "yt", title: x.title || x.folder || "YouTube download", key: "y" + x.id,
+    grp: x.state === "Done" ? "done" : ["Failed", "Cancelled"].includes(x.state) ? "bad" : "active", when: x.t || 0, route: x.cat}));
+  return [...tor, ...sl, ...dc, ...yt].sort((a, b) => b.when - a.when);
 }
 async function pollDlCount(){
   try {
@@ -1358,7 +2620,7 @@ let dlGrp = load("dlGrp", "all"), dlSrc = load("dlSrc", "all"), dlQ = "", dlMore
 async function viewDownloads(){
   const gen = st.gen;
   shell("downloads");
-  $("#main").innerHTML = `<div id="dlsync"></div>
+  $("#main").innerHTML = `<div id="dlsync"></div><div id="dlproc"></div>
     <div class="dlbar"><div class="pills" id="dlpills"></div><span class="sp"></span>
       <input class="filter" id="dlq" type="search" placeholder="Filter by name…" autocomplete="off" value="${esc(dlQ)}"></div>
     <div id="dlerr"></div><div id="dllist"><div class="empty"><span class="spin"></span></div></div><div id="dllog"></div>`;
@@ -1366,8 +2628,9 @@ async function viewDownloads(){
   bindDownloads();
   const tick = async () => {
     if (!alive(gen)) return;
-    const [d] = await Promise.all([pollDlCount(), refreshSync()]);
+    const [d, , pr] = await Promise.all([pollDlCount(), refreshSync(), pollProc()]);
     if (!alive(gen)) return;
+    if ($("#dlproc")) { const ph = procHtml(pr); if ($("#dlproc")._h !== ph) { $("#dlproc")._h = ph; $("#dlproc").innerHTML = ph; } }
     if (d) { dlLast = d; drawDownloads(d); }
     paintHsync();
     later(tick, document.hidden ? 15000 : 3000);
@@ -1412,7 +2675,7 @@ function drawDownloads(d, force){
   const n = g => bySrc.filter(x => g === "all" || x.grp === g).length, ns = s => all.filter(x => s === "all" || x.src === s).length;
   setHtml($("#dlpills"), [["all", "All"], ["active", "Downloading"], ["bad", "Needs attention"], ["done", "Finished"]].map(([k, l]) =>
       `<span class="pill ${dlGrp === k ? "on" : ""}" data-g="${k}">${l}<span class="n">${n(k)}</span></span>`).join("") +
-    `<span style="width:8px"></span>` + [["all", "All sources"], ["torrent", "Torrents"], ["slsk", "Soulseek"], ["dc", "DC++"]].map(([k, l]) =>
+    `<span style="width:8px"></span>` + [["all", "All sources"], ["torrent", "Torrents"], ["slsk", "Soulseek"], ["dc", "DC++"], ["yt", "YouTube"]].map(([k, l]) =>
       `<span class="pill ${dlSrc === k ? "on" : ""}" data-sr="${k}">${l}<span class="n">${ns(k)}</span></span>`).join(""));
   const ssig = JSON.stringify([SYNC.state, SYNC.pending, SYNC.finished, (SYNC.log || []).length]);
   if (META.organizer && $("#dlsync").dataset.sig !== ssig) { $("#dlsync").dataset.sig = ssig; $("#dlsync").innerHTML = syncHtml(); bindSync(); }
@@ -1423,7 +2686,11 @@ function drawDownloads(d, force){
     if (x.src === "torrent") return `<div class="dl ${x.grp === "done" ? "fin" : ""}" data-key="${esc(x.key)}"><div><div class="n"><span class="badge torrent">TORRENT</span>${esc(x.title)}</div>
       <div class="meta">${x.prio ? `<span class="tag prio">⚡ Priority</span>` : ""}${x.route ? chipHtml(x.route, false, `data-dpick="1"`) : `<span class="tag ${x.ours ? "q" : ""}">${esc(catLabel(x.cat))}</span>`}<span class="stat">${esc(x.state)}</span>${x.throttled && x.progress < 1 && nPrio ? `<span class="stat dim">held back for priority</span>` : ""}<span class="stat">${pct(x)}% of ${fmtSize(x.size)}</span>${x.dl ? `<span class="stat">↓ ${fmtSpeed(x.dl)}</span>` : ""}${x.up ? `<span class="stat">↑ ${fmtSpeed(x.up)}</span>` : ""}${x.progress < 1 ? etaFin(x.eta) : ""}${x.progress < 1 ? `<span class="stat">${x.seeds} seeds</span>` : ""}${ago2(x)}</div>
       ${x.grp !== "done" ? `<div class="bar ${x.grp === "bad" ? "fail" : ""}"><i style="width:${pct(x)}%"></i></div>` : ""}${whereHtml(x)}</div>
-      <div class="acts">${x.progress < 1 ? `<button class="pz ${x.prio ? "on" : ""}" data-act="${x.prio ? "prio_off" : "prio_on"}" aria-label="${x.prio ? "Remove priority" : "Priority"}" title="${x.prio ? "Remove priority" : `Priority: all download speed goes to this torrent (${nPrio}/3 used)`}" ${!x.prio && nPrio >= 3 ? "disabled" : ""}>⚡</button>` : ""}${/Paused/.test(x.state) ? `<button data-act="resume">Resume</button>` : x.progress < 1 ? `<button data-act="pause">Pause</button>` : ""}${x.progress >= 1 ? done(x.key, `<button class="sync" data-act="sync" title="Run this download through its pipeline now">Sync</button>`) : ""}<button data-act="remove" aria-label="Remove" title="Remove from qBittorrent, keep files">✕</button></div></div>`;
+      <div class="acts">${x.progress < 1 ? `<button class="pz ${x.prio ? "on" : ""}" data-act="${x.prio ? "prio_off" : "prio_on"}" aria-label="${x.prio ? "Remove priority" : "Priority"}" title="${x.prio ? "Remove priority" : `Priority: all download speed goes to this torrent (${nPrio}/3 used)`}" ${!x.prio && nPrio >= 3 ? "disabled" : ""}>⚡</button>` : ""}${/Paused/.test(x.state) ? `<button data-act="resume">Resume</button>` : x.progress < 1 ? `<button data-act="pause">Pause</button>` : ""}${x.progress >= 1 ? done(x.key, `<button class="sync" data-act="sync" title="Run this download through its pipeline now">Sync</button>`) : ""}<button data-act="remove" aria-label="Remove" title="Remove from qBittorrent, keep files">✕</button>${x.progress < 1 ? `<button class="tlb bad" data-act="remove_files" aria-label="Delete with files" title="Stop and delete the downloaded files too">🗑</button>` : ""}</div></div>`;
+    if (x.src === "yt") return `<div class="dl ${x.grp === "done" ? "fin" : ""}" data-key="${esc(x.key)}"><div><div class="n"><span class="badge yt">YOUTUBE</span>${esc(x.title)}</div>
+      <div class="meta"><span class="tag">${esc(CAT[x.cat]?.label || x.cat || "")}</span><span class="stat">${esc(x.state)}</span>${x.detail && x.state === "Downloading" ? `<span class="stat dim">${esc(x.detail)}</span>` : ""}${x.item ? `<span class="stat">video ${esc(x.item)}</span>` : ""}${x.grp !== "done" ? `<span class="stat">${pct(x)}%${x.size ? " of " + fmtSize(x.size) : ""}</span>` : x.size ? `<span class="stat">${fmtSize(x.size)}</span>` : ""}${x.speed ? `<span class="stat">↓ ${fmtSpeed(x.speed)}</span>` : ""}${x.state === "Downloading" ? etaFin(x.eta) : x.state === "Queued" ? `<span class="stat dim">waiting for the previous YouTube download</span>` : ""}${x.error ? `<span class="tag b" title="${esc(x.error)}">${x.state === "Done" ? "some videos failed" : "error"}</span>` : ""}${ago2(x)}</div>
+      ${x.grp !== "done" ? `<div class="bar ${x.grp === "bad" ? "fail" : ""}"><i style="width:${pct(x)}%"></i></div>` : x.dest ? `<div class="where">⏳ ${esc(hostPath ? hostPath(x.dest) : x.dest)} · waiting for the organizer (or press Sync)</div>` : ""}</div>
+      <div class="acts">${x.state === "Done" ? done(x.key, `<button class="sync" data-act="ytsync" title="Run the organizer now">Sync</button>`) : ""}<button data-act="${x.grp === "active" ? "yt_cancel" : "yt_remove"}" aria-label="Remove" title="${x.grp === "active" ? "Cancel this YouTube download" : "Remove from the list (files stay)"}">✕</button></div></div>`;
     if (x.src === "dc") return `<div class="dl ${x.grp === "done" ? "fin" : ""}" data-key="${esc(x.key)}"><div><div class="n"><span class="badge dc">DC++</span>${esc(x.title)}</div>
       <div class="meta">${chipHtml(x.route, false, `data-dpick="1"`)}<span class="stat">${esc(x.state)}</span>${x.detail && x.detail !== x.state ? `<span class="stat dim">${esc(x.detail)}</span>` : ""}${x.files > 1 ? `<span class="stat">${x.files} files</span>` : ""}<span class="stat">${pct(x)}% of ${fmtSize(x.size)}</span>${x.speed ? `<span class="stat">↓ ${fmtSpeed(x.speed)}</span>` : ""}${x.speed && x.progress < 1 ? etaFin(Math.round(x.size * (1 - x.progress) / x.speed)) : ""}${x.sources && x.grp !== "done" ? `<span class="stat">sources ${esc(x.sources)}</span>` : ""}${ago2(x)}</div>
       ${x.grp !== "done" ? `<div class="bar ${x.grp === "bad" ? "fail" : ""}"><i style="width:${pct(x)}%"></i></div>` : ""}${whereHtml(x)}</div>
@@ -1486,11 +2753,15 @@ function bindDownloads(){         // one delegated handler: rows can be swapped 
       try { await api("/api/x/dlaction", {action: "clear_done"}); toast("Cleared finished transfers"); } catch (err) { toast(err.message); } return; }
     if (!x) return;
     if (act === "remove" && !confirm(`Remove “${x.title}” from qBittorrent? Files stay on disk.`)) return;
+    if (act === "remove_files" && !confirm(`Delete “${x.title}”? The download stops and its files are deleted.`)) return;
     if (act === "cancel" && !confirm(`Cancel the download of “${x.folder}”?`)) return;
     if (act === "dc_remove" && x.state !== "Done" && !confirm(`Cancel the DC++ download of “${x.title}”?`)) return;
+    if (act === "yt_cancel" && !confirm(`Cancel the YouTube download of “${x.title}”?`)) return;
     b.disabled = true;
     try {
       if (act === "sync") { const r = await api("/api/x/route", {...body(x.route), sync: true}); DL_DONE[x.key] = "✓ Syncing"; b.textContent = "✓ Syncing"; toast(`Running ${r.pipeline} now → ${r.where}`); return; }
+      if (act === "ytsync") { await api("/api/x/sync", {}); DL_DONE[x.key] = "✓ Syncing"; b.textContent = "✓ Syncing"; toast("Organizer running now"); return; }
+      if (x.src === "yt") { await api("/api/x/dlaction", {action: act, id: x.id}); toast(act === "yt_cancel" ? "YouTube download cancelled" : "Removed from the list"); return; }
       if (x.src === "dc") { await api("/api/x/dlaction", {action: act, id: x.id}); toast(act === "dc_search" ? "Looking for more sources on the hubs…" : x.state === "Done" ? "Removed from the list" : "DC++ download cancelled"); return; }
       if (x.src === "torrent") { await api("/api/x/dlaction", {action: act, hashes: [x.hash]}); if (act === "prio_on") toast("⚡ Priority on — other torrents slowed to 10 KB/s until it finishes"); }
       else { const r = await api("/api/x/dlaction", {action: act, user: x.user, dir: x.dir, ids: x.ids}); if (r.retried != null) toast(`Retrying ${r.retried} file(s) — will keep retrying until done`); else if (act === "retry_stop") toast("Auto-retry stopped"); }
@@ -1510,13 +2781,17 @@ function avBadge(e, fmt){
   const chips = [e.hires ? "24-BIT" : e.lossless ? "FLAC" : "", ...(e.fmts || []).filter(f => f !== "cd").map(f => fm[f])].filter(Boolean);
   return `<i class="${e.free ? "g" : "a"}"></i>${e.n}${chips.map(c => `<em class="${fmt && fm[fmt] === c ? "hit" : ""}">${c}</em>`).join("")}`;
 }
+// picking a format means "exactly that format" -> on by default
+const FMT_ONLY = () => load("fmtOnly", true);
 function avPaint(root, fmt){
   (root || document).querySelectorAll(".alb[data-av]").forEach(el => {
     const o = JSON.parse(el.dataset.av), e = AVC[avId(o)];
     if (!e && !avPending.has(avId(o)) && !el._seen) return;
     el.querySelector(".slb").innerHTML = avBadge(e, fmt);
     el.classList.toggle("na", !!(e && e.state === "done" && !e.n));
-    el.style.display = load("avOnly", false) && e && e.state === "done" && !e.n ? "none" : "";
+    const fmtMiss = fmt && fmt !== "cd" && FMT_ONLY() && e && e.state === "done" && !(e.fmts || []).includes(fmt);
+    el.classList.toggle("fmtpend", !!(fmt && fmt !== "cd" && FMT_ONLY() && (!e || e.state !== "done")));
+    el.style.display = (load("avOnly", false) && e && e.state === "done" && !e.n) || fmtMiss ? "none" : "";
   });
 }
 async function avSend(list, extra = {}){
@@ -1548,12 +2823,14 @@ function watchAvail(root, fmt){
 }
 function avToolbar(){
   return `<label title="Checks the albums on screen against the Soulseek network, two at a time"><input type="checkbox" id="avon" ${load("avOn", true) ? "checked" : ""}> Soulseek availability</label>
-    <label><input type="checkbox" id="avonly" ${load("avOnly", false) ? "checked" : ""}> only albums on Soulseek</label>`;
+    <label><input type="checkbox" id="avonly" ${load("avOnly", false) ? "checked" : ""}> only albums on Soulseek</label>
+    <label title="With Vinyl / Cassette / Reel / SACD picked: hide albums nobody shares in that format (checked live on Soulseek)"><input type="checkbox" id="fmtonly" ${FMT_ONLY() ? "checked" : ""}> only copies in the picked format</label>`;
 }
 function bindAvToolbar(redraw){
   const a = $("#avon"), b = $("#avonly");
   if (a) a.onchange = () => { save("avOn", a.checked); redraw(); };
   if (b) b.onchange = () => { save("avOnly", b.checked); redraw(); };
+  const c = $("#fmtonly"); if (c) c.onchange = () => { save("fmtOnly", c.checked); redraw(); };
 }
 // ---------------------------------------------------------------- original pressing ranking (album sheet)
 const OR_BAD = /\b(re-?issue[ds]?|re-?press(ed|ing)?|re-?master(ed)?|remaster|anniversary|deluxe|expanded|legacy edition|180 ?g(ram)?|200 ?g(ram)?|mofi|mfsl|mobile fidelity|original master recording|half[ -]?speed|analogue productions|music on vinyl|movlp|shm-?cd|blu-?spec|k2 ?hd|xrcd|uhqcd|immersion|experience edition|discovery edition|special edition|super deluxe|collector'?s edition|bonus tracks?|box ?set|re-?edition|reedici[oó]n|dolby|atmos|5\.1|surround|multichannel|\(re\)|\[re\])(?![a-z])/i;
@@ -1750,7 +3027,10 @@ async function sheetSoulseek(box, artist, title, fmt){
     if (!e.n) return `<h4>Not on Soulseek right now</h4><div class="dim small">Nobody online shares “${esc(e.q)}”. Try torrents with “Find copies”.</div>`;
     if (e.items) box._full = e.items;
     let items = e.items || box._full || [];
-    if (fmt && fm[fmt]) items = [...items].sort((x, y) => (y.fmts || []).includes(fmt) - (x.fmts || []).includes(fmt));
+    if (fmt && fm[fmt] && fmt !== "cd" && FMT_ONLY()) {
+      const all = items; items = items.filter(g => (g.fmts || []).includes(fmt));
+      if (!items.length) return `<h4>No ${esc(fm[fmt])} copy on Soulseek right now</h4><div class="dim small">${all.length} other cop${all.length === 1 ? "y" : "ies"} (CD / web rips) are shared, but none says it came from ${esc(fm[fmt])}. Discogs lists a ${esc(fm[fmt])} release, so it exists — just not ripped online yet. <a href="${link(["search"], {q: e.q + " " + fm[fmt], cat: "music"})}">Search torrents + DC++ for it →</a></div>`;
+    } else if (fmt && fm[fmt]) items = [...items].sort((x, y) => (y.fmts || []).includes(fmt) - (x.fmts || []).includes(fmt));
     const oi = box._orig && !box._orig.error && box._orig.originals ? box._orig : null;
     if (oi) { items.forEach(g => g._o = origScore(g, oi)); items = [...items].sort((x, y) => y._o.v - x._o.v); }
     const dd = DRC[(artist + "|" + title).toLowerCase()];
@@ -1801,7 +3081,8 @@ function paintHsync(){
   const b = $("#hsync"); if (!b) return;
   const when = SYNC.finished ? ago(new Date(SYNC.finished * 1000)) + " ago" : "";
   b.disabled = busy; b.classList.toggle("busy", busy);
-  b.innerHTML = `<span class="ic">⟳</span><span><b>${busy ? "Syncing…" : "Sync libraries"}</b><small>${busy ? (SYNC.state === "running" ? "filing downloads" : "starting…") : when ? "last sync " + when : "run the organizer"}</small></span>`;
+  b.setAttribute("aria-label", busy ? "Syncing libraries" : "Sync libraries");
+  b.innerHTML = `<span class="ic" aria-hidden="true">${svg("sync", 18)}</span><span><b>${busy ? "Syncing…" : "Sync libraries"}</b><small>${busy ? (SYNC.state === "running" ? "filing downloads" : "starting…") : when ? "last sync " + when : "run the organizer"}</small></span>`;
 }
 async function hsyncTick(){
   clearTimeout(hsT);
@@ -1856,18 +3137,13 @@ function bindHsync(){ const sp = $("#hsport"); if (sp) sp.onclick = startSport; 
 function syncHtml(){
   const s = SYNC, busy = syncBusy(s);
   const when = s.finished ? ago(new Date(s.finished * 1000)) + " ago" : "";
-  return `<div class="card syncbox" style="margin-top:0">
-    <button class="primary big" id="syncb" ${busy ? "disabled" : ""}>${busy ? `<span class="spin" style="border-top-color:#fff"></span> Syncing…` : "⟳ Sync libraries now"}</button>
-    <label class="small muted" style="display:flex;gap:6px;align-items:center"><input type="checkbox" id="syncsubs" ${load("syncSubs", false) ? "checked" : ""}> also find missing English subtitles across Movies + TV (max 20)</label>
-    ${META.sorter ? `<button type="button" id="sportgo2" title="File finished sports downloads" ${syncBusy(SPORT) ? "disabled" : ""}>${syncBusy(SPORT) ? "Sorting sports…" : "Sort sports"}</button>` : ""}
-    <span class="sp"></span><span class="small dim">${busy ? (s.state === "running" ? "filing downloads…" : "starting (waits for a running pass)…") : s.state === "done" ? `last sync ${when}` : "runs your organizer on everything waiting"}</span>
+  return `<div class="syncrow"><i class="${busy ? "busy" : ""}">${svg("sync", 20)}</i><span><b>${busy ? "Syncing libraries…" : "Libraries"}</b><small>${busy ? (s.state === "running" ? "filing downloads" : "starting, waits for a running pass") : s.state === "done" ? `Last synced ${when}` : "Runs your organizer on everything waiting"}</small></span>
+    <button class="primary" id="syncb" ${busy ? "disabled" : ""}>${busy ? "Syncing" : "Sync now"}</button>
     ${!busy && s.state === "done" && s.log ? `<details style="width:100%"><summary>What the last sync did (${s.log.length} lines)</summary><div class="log" style="margin-top:6px">${s.log.slice().reverse().map(l => `<div>${esc(l)}</div>`).join("")}</div></details>` : ""}</div>`;
 }
 function bindSync(){
   const b = $("#syncb"); if (!b) return;
-  $("#syncsubs").onchange = e => save("syncSubs", e.target.checked);
-  const sp = $("#sportgo2"); if (sp) sp.onclick = () => { sp.disabled = true; sp.textContent = "Sorting sports…"; startSport(); };
-  b.onclick = () => { b.disabled = true; startSync($("#syncsubs").checked); };
+  b.onclick = () => { b.disabled = true; startSync(load("syncSubs", false)); };
 }
 
 // ---------------------------------------------------------------- music hub
@@ -1898,28 +3174,38 @@ async function viewMusic(q){
     ...opts.map(([v, l]) => `<span class="pill ${String(q[key] || "") === String(v) ? "on" : ""}" data-k="${key}" data-v="${esc(v)}">${esc(l)}</span>`)].join("")}</div></div>`;
   const words = [q.style || q.genre, MF.formats.find(f => f.key === q.fmt)?.label, q.decade ? q.decade + "s" : "", q.year, q.country].filter(Boolean);
   const fmtObj = MF.formats.find(f => f.key === q.fmt);
-  const sq = [q.style || (q.genre && q.genre.split(/[ ,\/]/)[0]), fmtWord(q.fmt), q.year].filter(Boolean).join(" ").toLowerCase();
+  const sq = [q.genre === "Christmas" ? ["christmas", q.style].filter(Boolean).join(" ") : q.style || (q.genre && q.genre.split(/[ ,\/]/)[0]), fmtWord(q.fmt), q.year].filter(Boolean).join(" ").toLowerCase();
   $("#main").innerHTML = `
-    <p class="muted" style="margin:4px 2px 10px">Explore by format, genre, era and artist.</p>
     <div style="position:relative;max-width:420px"><input class="filter" id="as" placeholder="Find an artist…" autocomplete="off" autocapitalize="off" autocorrect="off" enterkeyhint="search"><div class="sugg" id="sugg" style="display:none"></div></div>
-    <div style="margin-top:10px">
+    <div class="mtools"><button class="fbtn ${words.length ? "on" : ""}" id="mfb" aria-haspopup="dialog">${svg("sliders", 18)}Filters${words.length ? `<span class="cnt">${words.length}</span>` : ""}</button>
+      <a class="fbtn" href="#/cassettes">${svg("cassette", 18)}Cassette shelf</a><a class="fbtn" href="#/reels">${svg("reel", 18)}Reel shelf</a><a class="fbtn" href="#/album">${svg("disc", 18)}Exact pressing</a></div>
+    <template id="mfrows">
       ${row("Format", "fmt", MF.formats.map(f => [f.key, f.label]))}
-      ${row("Genre", "genre", MF.genres.map(x => [x.name, x.name === "Folk, World, & Country" ? "Folk & World" : x.name === "Stage & Screen" ? "Soundtracks" : x.name]))}
+      ${row("Genre", "genre", MF.genres.map(x => [x.name, x.name === "Folk, World, & Country" ? "Folk & World" : x.name === "Stage & Screen" ? "Soundtracks" : x.name === "Christmas" ? "🎄 Christmas" : x.name]))}
       ${g ? row("Style", "style", g.styles.map(x => [x, x])) : ""}
       ${row("Decade", "decade", MF.decades.map(d => [d, d + "s"]))}
       ${q.decade ? row("Year", "year", Array.from({length: 10}, (_, i) => [+q.decade + i, +q.decade + i])) : ""}
       ${row("Country", "country", MF.countries.map(c => [c, c]))}
-    </div>
+    </template>
     ${words.length ? `<div class="active"><span class="muted">Showing</span>${words.map(w => `<span class="pill">${esc(w)}</span>`).join("")}<a href="#/music${view !== "albums" ? "?view=" + view : ""}" class="small">clear all</a>
       <span class="sp"></span>${sq ? `<a class="small" href="${link(["search"], {q: sq, cat: "music"})}">Search torrents + Soulseek for “${esc(sq)}” →</a>` : ""}</div>` : ""}
     <div class="vtabs">${[["albums", "Albums"], ["torrents", "Torrents + Soulseek"], ["library", "Your library"]].map(([k, l]) => `<a href="${link(["music"], musicQ(q, {view: k === "albums" ? "" : k}))}" class="${view === k ? "on" : ""}">${l}</a>`).join("")}</div>
     <div id="mv"></div>`;
-  document.querySelectorAll(".frow .pill").forEach(p => p.onclick = () => {
-    const k = p.dataset.k, v = p.dataset.v, patch = {[k]: v};
-    if (k === "genre") patch.style = "";
-    if (k === "decade") patch.year = "";
-    go(["music"], musicQ(q, patch));
-  });
+  $("#mfb").onclick = () => {
+    const bg = document.createElement("div"); bg.className = "sheet-bg";
+    bg.innerHTML = `<div class="sheet msheet fsheet"><button class="x" aria-label="Close">✕</button><h3>Filters</h3>${$("#mfrows").innerHTML}
+      <div class="fsfoot">${words.length ? `<a class="small" href="#/music${view !== "albums" ? "?view=" + view : ""}">Clear all</a>` : "<span></span>"}<button class="primary" id="mfdone">Done</button></div></div>`;
+    openSheet(bg);
+    bg.querySelector("#mfdone").onclick = () => bg._close && bg._close();
+    bg.querySelectorAll(".frow .pill").forEach(p => p.onclick = () => {
+      const k = p.dataset.k, v = p.dataset.v, patch = {[k]: v};
+      if (k === "genre") patch.style = "";
+      if (k === "decade") patch.year = "";
+      try { sessionStorage.setItem("mfopen", "1"); } catch {}      // keep the sheet open while refining (the page re-renders)
+      go(["music"], musicQ(q, patch));
+    });
+  };
+  try { if (sessionStorage.getItem("mfopen")) { sessionStorage.removeItem("mfopen"); $("#mfb").click(); } } catch {}
   artistSearch($("#as"), $("#sugg"));
   if (view === "torrents") return musicTorrents(q);
   if (view === "library") return musicLibrary(q, gen);
@@ -2016,7 +3302,7 @@ async function musicLibrary(q, gen){
     $("#mtot").textContent = `${al.length} albums · ${ar.length} artists`;
     $("#lib").innerHTML = `${ar.length ? `<h2>Artists</h2><div class="recent">${ar.slice(0, 80).map(a => `<a class="pill" href="${link(["artist", ""], {name: a.name})}">${esc(a.name)}<span class="n">${a.n}</span></a>`).join("")}</div>` : ""}
       <h2>Albums</h2><div class="agrid">${al.slice(0, 300).map((a, i) => `<div class="alb" data-li="${i}">${coverHtml(coverUrl(a.artist, a.album), a.album, a.artist)}<div class="at">${esc(a.album)}</div><div class="aa">${esc(a.artist)}</div><div class="ay">${a.year || ""}</div></div>`).join("") || `<div class="empty" style="grid-column:1/-1">Nothing in your library matches.</div>`}</div>`;
-    document.querySelectorAll("[data-li]").forEach(el => el.onclick = () => { const a = al[+el.dataset.li]; if (a.artist) go(["artist", ""], {name: a.artist}); });
+    document.querySelectorAll("[data-li]").forEach(el => el.onclick = () => openLibAlbum(al[+el.dataset.li].name));   // 2026-11-30: Album sheet (artist page is inside)
   };
   $("#lf").oninput = e => draw(e.target.value);
   draw(q.q);
@@ -2047,7 +3333,7 @@ function openSheet(bg){
     if (a && !e.metaKey && !e.ctrlKey) { e.preventDefault(); close(true); history.replaceState(null, "", a.getAttribute("href")); route(); }
   });
   bg._close = close;
-  const x = bg.querySelector(".x"); if (x) { x.onclick = () => close(); setTimeout(() => x.focus({preventScroll: true}), 30); }
+  const x = bg.querySelector(".x"); if (x) { x.onclick = () => close(); setTimeout(() => x.focus({preventScroll: true, focusVisible: false}), 30); }
   return close;
 }
 async function openAlbum(a, fmt){
@@ -2137,8 +3423,9 @@ async function viewMovies(q){
   const groups = cur && !q.q ? FC.groups.filter(g => g.items.includes(cur)) : FC.groups;
   m.innerHTML = `
     <form id="fsf" class="fsearch"><input class="filter" id="fs" type="search" enterkeyhint="search" placeholder="Search movies by title…" value="${esc(q.q || "")}" autocomplete="off" autocorrect="off" autocapitalize="off" spellcheck="false"></form>
-    <div class="mgroups">${groups.map(g => `<div class="mgrp"><b>${esc(g.name)}</b><div class="mchips">${g.items.map(c =>
-      `<a href="${link(["movies"], {c: c.key})}" class="${cur && cur.key === c.key ? "on" : ""}">${c.emoji} ${esc(c.label)}</a>`).join("")}</div></div>`).join("")}
+    <div class="mgroups">${(() => { const grp = g => `<div class="mgrp"><b>${esc(g.name)}</b><div class="mchips">${g.items.map(c =>
+      `<a href="${link(["movies"], {c: c.key})}" class="${cur && cur.key === c.key ? "on" : ""}">${esc(c.label)}</a>`).join("")}</div></div>`;
+      return groups.length > 1 ? grp(groups[0]) + `<details class="mmore"><summary>More collections</summary>${groups.slice(1).map(grp).join("")}</details>` : groups.map(grp).join(""); })()}
       <div class="mlinks">${cur && !q.q ? `<a class="small" href="#/movies">All categories</a>` : "<span></span>"}<a class="small" href="#/browse/movies">Latest movie torrents →</a></div></div>
     <div id="mv"></div>`;
   const on = m.querySelector(".mchips a.on");
@@ -2156,7 +3443,7 @@ async function viewMovies(q){
 function moviesHome(all){
   const mv = $("#mv");
   mv.innerHTML = FSHELVES.map(k => all.find(c => c.key === k)).filter(Boolean).map(c => `<section class="shelf" data-k="${c.key}">
-      <div class="shh"><h3>${c.emoji} ${esc(c.label)}</h3><a href="${link(["movies"], {c: c.key})}">See all</a></div>
+      <div class="shh"><h3>${esc(c.label)}</h3><a href="${link(["movies"], {c: c.key})}">See all</a></div>
       <div class="srow"><div class="spend"><span class="spin"></span></div></div></section>`).join("");
   const obs = new IntersectionObserver(ents => ents.forEach(en => { if (en.isIntersecting) { obs.unobserve(en.target); loadShelf(en.target); } }), {rootMargin: "400px"});
   mv.querySelectorAll(".shelf").forEach(s => obs.observe(s));

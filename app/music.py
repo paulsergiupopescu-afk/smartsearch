@@ -50,7 +50,23 @@ GENRES = {   # Discogs genre -> (torrent keyword, curated Discogs styles)
     "Folk, World, & Country": ("folk", ["Folk", "Country", "Bluegrass", "Celtic", "African", "Flamenco", "Fado", "Highlife",
                                         "Afrobeat", "Balkan", "Romani", "Chanson"]),
     "Stage & Screen": ("soundtrack", ["Soundtrack", "Score", "Musical", "Theme", "Video Game Music"]),
+    # not a Discogs genre: Discogs files it as style "Holiday"; the chips below narrow it by real Discogs genre (2026-11-30)
+    "Christmas": ("christmas", ["Jazz", "Pop", "Rock", "Soul", "Classical", "Choral", "Country", "Blues", "Kids"]),
 }
+XMAS_SUB = {"Jazz": ("Jazz", None), "Pop": ("Pop", None), "Rock": ("Rock", None), "Soul": ("Funk / Soul", None),
+            "Classical": ("Classical", None), "Choral": ("Classical", "Choral"), "Country": ("Folk, World, & Country", None),
+            "Blues": ("Blues", None), "Kids": ("Children's", None)}
+
+
+def kw(qs):
+    """Torrent/Soulseek keyword for the genre/style filters."""
+    if qs.get("genre") == "Christmas":
+        return " ".join(["christmas"] + ([qs["style"].lower()] if qs.get("style") in XMAS_SUB else []))
+    if qs.get("style"):
+        return qs["style"].lower().replace("-", " ")
+    if qs.get("genre") in GENRES:
+        return GENRES[qs["genre"]][0]
+    return ""
 DECADES = [1940, 1950, 1960, 1970, 1980, 1990, 2000, 2010, 2020]
 COUNTRIES = ["US", "UK", "Germany", "Japan", "France", "Italy", "Romania", "Jamaica", "Brazil", "Canada", "Netherlands",
              "Sweden", "USSR", "Europe", "Spain", "Australia"]
@@ -92,10 +108,19 @@ def catalog(qs):
     params = {"type": "master", "per_page": 48, "page": max(1, min(int(qs.get("page") or 1), 200))}
     sort = SORTS.get(qs.get("sort") or "popular", SORTS["popular"])
     params["sort"], params["sort_order"] = sort
-    if qs.get("genre") in GENRES:
-        params["genre"] = qs["genre"]
-    if qs.get("style"):
-        params["style"] = qs["style"][:60]
+    if qs.get("genre") == "Christmas":
+        params["style"] = "Holiday"
+        g2, st2 = XMAS_SUB.get(qs.get("style") or "", (None, None))
+        if g2:
+            params["genre"] = g2
+        if st2:
+            params["style"] = st2
+            params["q"] = "christmas"
+    else:
+        if qs.get("genre") in GENRES:
+            params["genre"] = qs["genre"]
+        if qs.get("style"):
+            params["style"] = qs["style"][:60]
     yr = year_range(qs)
     if yr:
         params["year"] = yr
@@ -105,7 +130,7 @@ def catalog(qs):
     if f and f[2]:
         params["format"] = f[2]
     if qs.get("q"):
-        params["q"] = qs["q"][:100]
+        params["q"] = (params.get("q", "") + " " + qs["q"][:100]).strip()
     d = S.dq(params) or {}
     items = []
     for r in d.get("results", []):
@@ -125,11 +150,7 @@ def catalog(qs):
 
 # ---------------------------------------------------------------- torrents (Jackett)
 def torrents(qs):
-    words = []
-    if qs.get("style"):
-        words.append(qs["style"].lower().replace("-", " "))
-    elif qs.get("genre") in GENRES:
-        words.append(GENRES[qs["genre"]][0])
+    words = [kw(qs)] if kw(qs) else []
     f = FMT.get(qs.get("fmt") or "")
     if f:
         words.append(f[3])
@@ -170,10 +191,8 @@ def slsk(qs):
     words = []
     if qs.get("q"):
         words.append(qs["q"][:100])
-    if qs.get("style"):
-        words.append(qs["style"].lower().replace("-", " "))
-    elif qs.get("genre") in GENRES:
-        words.append(GENRES[qs["genre"]][0])
+    if kw(qs):
+        words.append(kw(qs))
     f = FMT.get(qs.get("fmt") or "")
     if f:
         words.append(f[3] if f[0] != "hires" else "24bit")
@@ -701,9 +720,22 @@ def dr(qs):
     return drmod.lookup(qs.get("artist", ""), qs.get("title", ""), S.cached)
 
 
+def drartist(qs):
+    """every DR-database edition of an artist (search results are matched album by album in the app)"""
+    import dr as drmod
+    a = (qs.get("artist") or "").strip()
+    if not a:
+        return {"rows": []}
+    data = S.cached("dr:" + a.lower(), lambda: drmod.artist_entries(a))
+    an = re.sub(r"[^a-z0-9]+", " ", a.lower()).strip()
+    rows = [dict(r, url=f"{drmod.BASE}/album/view/{r['id']}") for r in data["rows"]
+            if an in re.sub(r"[^a-z0-9]+", " ", r["artist"].lower()) or re.sub(r"[^a-z0-9]+", " ", r["artist"].lower()).strip() in an]
+    return {"artist": a, "rows": rows, "artist_url": f"{drmod.BASE}/?artist={urllib.parse.quote(a)}"}
+
+
 ROUTES = {"facets": lambda qs: facets(), "catalog": catalog, "torrents": torrents, "album": album, "artist": artist,
           "artists": artists, "library": library, "discog": discog, "slsk": slsk,
-          "original": original, "dr": dr, "drq": drq}
+          "original": original, "dr": dr, "drq": drq, "drartist": drartist}
 
 
 def handle(sub, qs):
